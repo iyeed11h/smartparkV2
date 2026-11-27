@@ -187,11 +187,3 @@ find ./assets -type f -name '*.js' -exec node --check {} \;
 git ls-remote --heads origin
 ```
 
-| URL | Résultat attendu |
-| --- | --- |
-| `/` | 200, tour 3D visible |
-| `?page=login` | 200 |
-| `?page=admin/login` | 200 |
-| `?page=admin/users` (Conducteur) | 302 vers `admin/login` |
-| `?page=admin/users` (Admin) | 200 |
-| `?page=logout` | session vidée, plus de lien Admin |
