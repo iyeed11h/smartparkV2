@@ -144,12 +144,12 @@ HTTPS et journalisation à prévoir pour la production.
 
 | # | Module | Responsable | Branche | État sur `main` |
 | --- | --- | --- | --- | --- |
-| 1 | `user-database` | Adem | `feature/user-database` | ⏳ à fusionner |
-| 2 | `security-sessions` | Iyeed | `feature/security-sessions` | ✅ fusionné (`b1843b8`) |
-| 3 | `user-auth` | Maamoun | `feature/user-auth` | ⏳ à fusionner |
-| 4 | `user-profile` | Amen | `feature/user-profile` | ⏳ à fusionner |
-| 5 | `user-backoffice` | **Youcef Khoufy** | `feature/user-backoffice` | ⏳ à pousser par Youcef |
-| 6 | `user-validation` | Aziz | `feature/user-validation` | ⏳ à fusionner |
+| 1 | `user-database` | Adem | `feature/user-database` |
+| 2 | `security-sessions` | Iyeed | `feature/security-sessions` |
+| 3 | `user-auth` | Maamoun | `feature/user-auth` |
+| 4 | `user-profile` | Amen | `feature/user-profile` | 
+| 5 | `user-backoffice` | **Youcef Khoufy** | `feature/user-backoffice` | 
+| 6 | `user-validation` | Aziz | `feature/user-validation` |
 
 Ordre de fusion : `database → security → auth → profile → backoffice → validation`.
 
