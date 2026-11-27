@@ -66,26 +66,7 @@ configuration supplémentaire n'est requise.
 | Gestion des utilisateurs (Admin seulement) | `index.php?page=admin/users` |
 | Déconnexion front + back | `index.php?page=logout` |
 
-### Ancienne version statique (démo) — restaurée et rangée
 
-Les pages `localStorage` de la première version sont revenues, **sans revenir au
-désordre d'avant** :
-
-- pages front → `views/front/*.html` (accès : `index.php?page=legacy/index`,
-  `legacy/parking`, …) ;
-- pages back → `views/back/pages/admin.html` et `views/back/pages/users.html`
-  (accès : `index.php?page=legacy/admin`, `legacy/users` — **Admin uniquement**) ;
-- scripts → `assets/front/js/` et `assets/back/js/` ;
-- MVC JavaScript de la 1ʳᵉ version → `assets/js/user.model.js`,
-  `assets/js/user.view.js`, `assets/js/user.controller.js` ;
-- styles partagés → `assets/front/css/style.css` et `assets/front/css/app.css`.
-
-Tout passe par le **routeur unique** `index.php` : les routes `legacy/*` sont servies
-par `FrontController::legacy()` et la colonne « rôle » de `config/routes.php` applique
-le contrôle d'accès. Les liens `.html` ont été convertis en `index.php?page=legacy/...`,
-donc les pages restent fonctionnelles même dans un sous-dossier XAMPP.
-
----
 
 ## 2. Critères « gestion utilisateurs »
 
