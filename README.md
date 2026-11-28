@@ -1,4 +1,4 @@
-# SmartPark — Gestion des utilisateurs (MVC PHP)
+# SmartPark
 
 Application web de parking intelligent à Tunis, **uniquement en MVC PHP** :
 front office (utilisateur) / back office (administrateur), sessions PHP, mots de
