@@ -86,6 +86,61 @@ class FamilyModel extends Model
         return $out;
     }
 
+    /**
+     * Jointure SQL reelle entre users et families (exigence "2 entites liees").
+     * Retourne toutes les fiches avec le nom du proprietaire issu de users.
+     */
+    public static function allWithOwner()
+    {
+        if (db()) {
+            $rows = self::fetchAll(
+                'SELECT f.*, u.name AS owner_name_from_user
+                 FROM families f
+                 INNER JOIN users u ON u.id = f.owner_id
+                 ORDER BY f.id DESC'
+            );
+            $out = array();
+            foreach ($rows as $r) {
+                $row = self::normalize($r);
+                if (!empty($r['owner_name_from_user'])) {
+                    $row['owner_name'] = $r['owner_name_from_user'];
+                }
+                $out[] = $row;
+            }
+            return $out;
+        }
+        $out = array();
+        foreach (self::load() as $r) {
+            $out[] = self::normalize($r);
+        }
+        return $out;
+    }
+
+    /** Jointure SQL filtre pour l'espace Conducteur (front office). */
+    public static function forUserWithOwner($ownerId)
+    {
+        if (db()) {
+            $rows = self::fetchAll(
+                'SELECT f.*, u.name AS owner_name_from_user
+                 FROM families f
+                 INNER JOIN users u ON u.id = f.owner_id
+                 WHERE f.owner_id = :oid
+                 ORDER BY f.id DESC',
+                array(':oid' => $ownerId)
+            );
+            $out = array();
+            foreach ($rows as $r) {
+                $row = self::normalize($r);
+                if (!empty($r['owner_name_from_user'])) {
+                    $row['owner_name'] = $r['owner_name_from_user'];
+                }
+                $out[] = $row;
+            }
+            return $out;
+        }
+        return self::forUser($ownerId);
+    }
+
     public static function forUser($ownerId)
     {
         $out = array();

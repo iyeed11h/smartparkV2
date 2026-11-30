@@ -6,6 +6,7 @@
  */
 require_once __DIR__ . '/Controller.php';
 require_once __DIR__ . '/../models/UserModel.php';
+require_once __DIR__ . '/../models/FamilyModel.php';
 
 class AdminController extends Controller
 {
@@ -35,6 +36,19 @@ class AdminController extends Controller
             'users' => UserModel::all(),
             'q'     => isset($_GET['q']) ? trim((string) $_GET['q']) : '',
             'role'  => isset($_GET['role']) ? trim((string) $_GET['role']) : '',
+        ));
+    }
+
+    /**
+     * Les deux entites users / families sont presentees dans le back office
+     * grace a une jointure SQL (FamilyModel::allWithOwner()).
+     */
+    public function families()
+    {
+        $this->backLayout('views/back/pages/families.php', array(
+            'title'    => 'Familles — SmartPark',
+            'families' => FamilyModel::allWithOwner(),
+            'stats'    => FamilyModel::stats(),
         ));
     }
 

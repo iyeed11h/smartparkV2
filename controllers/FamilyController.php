@@ -19,7 +19,7 @@ class FamilyController extends Controller
         $this->requireLogin();
         $this->page('views/front/family.php', array(
             'title'     => 'Mes familles — SmartPark',
-            'families'  => FamilyModel::forUser(current_user()['id']),
+            'families'  => FamilyModel::forUserWithOwner(current_user()['id']),
             'stats'     => FamilyModel::stats(),
             'error'     => '',
         ));
@@ -56,7 +56,7 @@ class FamilyController extends Controller
         $this->requireLogin();
         $this->page('views/front/family.php', array(
             'title'    => 'Nouvelle famille — SmartPark',
-            'families' => FamilyModel::forUser(current_user()['id']),
+            'families' => FamilyModel::forUserWithOwner(current_user()['id']),
             'stats'    => FamilyModel::stats(),
             'showForm' => true,
             'error'    => '',
@@ -77,7 +77,7 @@ class FamilyController extends Controller
         if ($data['name'] === '') {
             $this->page('views/front/family.php', array(
                 'title'    => 'Nouvelle famille — SmartPark',
-                'families' => FamilyModel::forUser(current_user()['id']),
+                'families' => FamilyModel::forUserWithOwner(current_user()['id']),
                 'stats'    => FamilyModel::stats(),
                 'showForm' => true,
                 'error'    => 'Le nom de la famille est requis.',

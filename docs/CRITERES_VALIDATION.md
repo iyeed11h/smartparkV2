@@ -15,6 +15,12 @@ Correspondance entre les exigences et les fichiers livrés.
 | Update | `UserModel::update()` (rôle, statut, mot de passe) |
 | Delete | `UserModel::remove()` (dernier administrateur protégé) |
 
+**Deux entités liées par une jointure** : `users` ↔ `families` (`families.owner_id = users.id`).
+- Requêtes SQL : `FamilyModel::allWithOwner()` et `FamilyModel::forUserWithOwner()` (`INNER JOIN users`).
+- Front : `?page=family` affiche les fiches du conducteur avec le propriétaire issu de la jointure.
+- Back : `?page=admin/families` affiche toutes les fiches avec leur propriétaire (`Admin` uniquement).
+- Schéma : contrainte `fk_families_owner` dans `database.sql`.
+
 ### 1.2 Rôles et opérations métiers — 10 pts
 
 - Rôles : `Admin`, `Agent`, `Conducteur` — `permissions_matrix()` dans `config/routes.php`.

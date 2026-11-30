@@ -16,6 +16,7 @@ Questions/réponses courtes pour expliquer le projet à l'oral.
 | 6 | `?page=family/public&token=...` | « Carte publique avec QR code (`QrCode.php`). » |
 | 7 | `?page=admin/login` | « Connexion admin dédiée : un Conducteur est refusé avant la session. » |
 | 8 | `?page=admin/users` | « CRUD complet et contrôle de rôle centralisé. » |
+| 8b | `?page=admin/families` | « Deux entités liées : jointure SQL users ↔ families, visible dans le back. » |
 | 9 | `?page=logout` | « `session_destroy()`, cookie expiré, retour accueil. » |
 
 ---

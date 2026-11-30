@@ -30,6 +30,7 @@ function smartpark_routes()
         'admin'               => array('AdminController', 'dashboard',    array('Admin')),
         'admin/dashboard'     => array('AdminController', 'dashboard',    array('Admin')),
         'admin/users'         => array('AdminController', 'users',        array('Admin')),
+        'admin/families'      => array('AdminController', 'families',     array('Admin')),
         'admin/users/create'  => array('AdminController', 'userForm',     array('Admin')),
         'admin/users/edit'    => array('AdminController', 'userForm',     array('Admin')),
         'admin/users/save'    => array('AdminController', 'saveUser',     array('Admin')),
