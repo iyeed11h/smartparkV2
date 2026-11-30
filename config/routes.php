@@ -28,6 +28,12 @@ function smartpark_routes()
         'admin/users/toggle'  => array('AdminController', 'toggleUser',   array('Admin')),
 
         'avis'                => array('ComplaintController', 'index',        null),
+        /* CRUD Réclamation : front (propriétaire) + back office (Admin). */
+        'reclamations/manage'      => array('ComplaintController', 'manage',      array('Admin', 'Agent', 'Conducteur')),
+        'reclamations/save'        => array('ComplaintController', 'save',        array('Admin', 'Agent', 'Conducteur')),
+        'reclamations/delete'      => array('ComplaintController', 'delete',      array('Admin', 'Agent', 'Conducteur')),
+        'admin/reclamations'       => array('ComplaintController', 'adminManage', array('Admin')),
+
         /* Ancienne version statique (démo), servie par FrontController::legacy() */
         'legacy/index'        => array('FrontController', 'legacy', null),
         'legacy/login'        => array('FrontController', 'legacy', null),

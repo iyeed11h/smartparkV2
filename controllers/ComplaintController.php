@@ -3,10 +3,22 @@
  * controllers/ComplaintController.php — module Avis & réclamations (Youcef).
  */
 require_once __DIR__ . '/Controller.php';
+require_once __DIR__ . '/ModuleCrudController.php';
+require_once __DIR__ . '/../models/ComplaintRecordModel.php';
 require_once __DIR__ . '/../models/ComplaintModel.php';
 
-class ComplaintController extends Controller
+class ComplaintController extends ModuleCrudController
 {
+    protected static $model = 'ComplaintRecordModel';
+    protected static $label = 'Réclamation';
+    protected static $baseRoute = 'reclamations';
+    protected static $frontView = 'views/front/module_crud_front.php';
+    protected static $backView = 'views/back/module_crud_back.php';
+    protected static $ruleTexts = array(
+            'Validation : sujet ≥ 8 caractères, priorité et statut dans une liste fermée.',
+            'Règle métier : une réclamation non résolue ne peut pas être supprimée.',
+    );
+
     /** ?page=avis — avis et réclamations. */
     public function index()
     {
