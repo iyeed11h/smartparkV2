@@ -93,21 +93,25 @@ class FamilyModel extends Model
     public static function allWithOwner()
     {
         if (db()) {
-            $rows = self::fetchAll(
-                'SELECT f.*, u.name AS owner_name_from_user
-                 FROM families f
-                 INNER JOIN users u ON u.id = f.owner_id
-                 ORDER BY f.id DESC'
-            );
-            $out = array();
-            foreach ($rows as $r) {
-                $row = self::normalize($r);
-                if (!empty($r['owner_name_from_user'])) {
-                    $row['owner_name'] = $r['owner_name_from_user'];
+            try {
+                $rows = self::fetchAll(
+                    'SELECT f.*, u.name AS owner_name_from_user
+                     FROM families f
+                     INNER JOIN users u ON u.id = f.owner_id
+                     ORDER BY f.id DESC'
+                );
+                $out = array();
+                foreach ($rows as $r) {
+                    $row = self::normalize($r);
+                    if (!empty($r['owner_name_from_user'])) {
+                        $row['owner_name'] = $r['owner_name_from_user'];
+                    }
+                    $out[] = $row;
                 }
-                $out[] = $row;
+                return $out;
+            } catch (PDOException $e) {
+                /* Table families pas encore importee : repli sur storage/families.json. */
             }
-            return $out;
         }
         $out = array();
         foreach (self::load() as $r) {
@@ -120,23 +124,27 @@ class FamilyModel extends Model
     public static function forUserWithOwner($ownerId)
     {
         if (db()) {
-            $rows = self::fetchAll(
-                'SELECT f.*, u.name AS owner_name_from_user
-                 FROM families f
-                 INNER JOIN users u ON u.id = f.owner_id
-                 WHERE f.owner_id = :oid
-                 ORDER BY f.id DESC',
-                array(':oid' => $ownerId)
-            );
-            $out = array();
-            foreach ($rows as $r) {
-                $row = self::normalize($r);
-                if (!empty($r['owner_name_from_user'])) {
-                    $row['owner_name'] = $r['owner_name_from_user'];
+            try {
+                $rows = self::fetchAll(
+                    'SELECT f.*, u.name AS owner_name_from_user
+                     FROM families f
+                     INNER JOIN users u ON u.id = f.owner_id
+                     WHERE f.owner_id = :oid
+                     ORDER BY f.id DESC',
+                    array(':oid' => $ownerId)
+                );
+                $out = array();
+                foreach ($rows as $r) {
+                    $row = self::normalize($r);
+                    if (!empty($r['owner_name_from_user'])) {
+                        $row['owner_name'] = $r['owner_name_from_user'];
+                    }
+                    $out[] = $row;
                 }
-                $out[] = $row;
+                return $out;
+            } catch (PDOException $e) {
+                /* Jointure indisponible : repli sur la liste JSON filtree. */
             }
-            return $out;
         }
         return self::forUser($ownerId);
     }
