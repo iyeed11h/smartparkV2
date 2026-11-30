@@ -33,6 +33,10 @@
       <a class="admin-link" href="<?= url('admin/vehicule') ?>"><span class="nav-ico">◈</span> Gestion des véhicules</a>
     </div>
     <div class="nav-group">
+      <span class="nav-group-label">Module Avis / Réclamations</span>
+      <a class="admin-link" href="<?= url('admin/reclamations') ?>"><span class="nav-ico">◈</span> Gestion des réclamations</a>
+    </div>
+    <div class="nav-group">
       <span class="nav-group-label">Démonstration</span>
       <a class="admin-link" href="<?= url('legacy/admin') ?>"><span class="nav-ico">▦</span> Ancien tableau de bord</a>
     </div>

@@ -35,6 +35,7 @@ function nav_active($key, $current)
         <a class="nav-link<?= nav_active('service', $pageKey) ?>" href="<?= url('service/manage') ?>">Mes services</a>
         <a class="nav-link<?= nav_active('abonnements', $pageKey) ?>" href="<?= url('abonnements/manage') ?>">Mes abonnements</a>
         <a class="nav-link<?= nav_active('vehicule', $pageKey) ?>" href="<?= url('vehicule/manage') ?>">Mes véhicules</a>
+        <a class="nav-link<?= nav_active('reclamations', $pageKey) ?>" href="<?= url('reclamations/manage') ?>">Mes réclamations</a>
         <a class="nav-link<?= nav_active('profile', $pageKey) ?>" href="<?= url('profile') ?>">Mon profil</a>
       <a class="nav-link<?= nav_active('recherche', $pageKey) ?>" href="<?= url('recherche') ?>">Rechercher</a>
       <a class="nav-link<?= nav_active('reservations', $pageKey) ?>" href="<?= url('reservations') ?>">Réservations</a>
@@ -42,6 +43,7 @@ function nav_active($key, $current)
       <a class="nav-link<?= nav_active('services', $pageKey) ?>" href="<?= url('services') ?>">Services</a>
       <a class="nav-link<?= nav_active('abonnement', $pageKey) ?>" href="<?= url('abonnement') ?>">Abonnement</a>
       <a class="nav-link<?= nav_active('vehicules', $pageKey) ?>" href="<?= url('vehicules') ?>">Véhicules</a>
+      <a class="nav-link<?= nav_active('avis', $pageKey) ?>" href="<?= url('avis') ?>">Avis</a>
       <?php endif; ?>
     </nav>
 
