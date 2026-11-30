@@ -29,6 +29,10 @@
       <a class="admin-link" href="<?= url('admin/abonnements') ?>"><span class="nav-ico">◈</span> Gestion des abonnements</a>
     </div>
     <div class="nav-group">
+      <span class="nav-group-label">Module Véhicule</span>
+      <a class="admin-link" href="<?= url('admin/vehicule') ?>"><span class="nav-ico">◈</span> Gestion des véhicules</a>
+    </div>
+    <div class="nav-group">
       <span class="nav-group-label">Démonstration</span>
       <a class="admin-link" href="<?= url('legacy/admin') ?>"><span class="nav-ico">▦</span> Ancien tableau de bord</a>
     </div>

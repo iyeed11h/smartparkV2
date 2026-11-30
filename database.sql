@@ -70,6 +70,19 @@ CREATE TABLE IF NOT EXISTS subscription_records (
 INSERT IGNORE INTO subscription_records (id, user_id, plan, price, start, status) VALUES
   (1, 1, 'Mensuel', 120.00, '2026-11-01', 'Actif');
 
+-- Module Véhicules (Amen Allah) : entité liée à users via user_id.
+CREATE TABLE IF NOT EXISTS vehicle_records (
+  id      INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  plate   VARCHAR(20) NOT NULL UNIQUE,
+  brand   VARCHAR(120) NOT NULL,
+  type    VARCHAR(40) NOT NULL,
+  role    ENUM('Principal', 'Secondaire') NOT NULL DEFAULT 'Secondaire',
+  CONSTRAINT fk_vehicle_records_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+INSERT IGNORE INTO vehicle_records (id, user_id, plate, brand, type, role) VALUES
+  (1, 1, '123 TUN 4567', 'Peugeot 308', 'Citadine', 'Principal');
+
 -- Comptes de démonstration (mots de passe hachés avec bcrypt coût 12)
 INSERT INTO users (id, name, email, password_hash, role, status, created) VALUES
   (1, 'Admin SmartPark', 'admin@smartpark.tn',

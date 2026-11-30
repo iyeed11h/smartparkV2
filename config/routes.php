@@ -57,6 +57,13 @@ function smartpark_routes()
         'abonnements/delete'      => array('SubscriptionController', 'delete',      array('Admin', 'Agent', 'Conducteur')),
         'admin/abonnements'       => array('SubscriptionController', 'adminManage', array('Admin')),
 
+        'vehicules'           => array('VehicleController', 'index',         null),
+        /* CRUD Véhicule : front (propriétaire) + back office (Admin). */
+        'vehicule/manage'      => array('VehicleController', 'manage',      array('Admin', 'Agent', 'Conducteur')),
+        'vehicule/save'        => array('VehicleController', 'save',        array('Admin', 'Agent', 'Conducteur')),
+        'vehicule/delete'      => array('VehicleController', 'delete',      array('Admin', 'Agent', 'Conducteur')),
+        'admin/vehicule'       => array('VehicleController', 'adminManage', array('Admin')),
+
         /* Ancienne version statique (démo), servie par FrontController::legacy() */
         'legacy/index'        => array('FrontController', 'legacy', null),
         'legacy/login'        => array('FrontController', 'legacy', null),

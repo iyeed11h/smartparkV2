@@ -36,6 +36,7 @@ require_once __DIR__ . '/controllers/ParkingController.php';
 require_once __DIR__ . '/controllers/ReservationController.php';
 require_once __DIR__ . '/controllers/ServicesController.php';
 require_once __DIR__ . '/controllers/SubscriptionController.php';
+require_once __DIR__ . '/controllers/VehicleController.php';
 
 $page = isset($_GET['page']) ? trim((string) $_GET['page'], '/') : '';
 $definition = route_definition($page);
