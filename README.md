@@ -102,7 +102,7 @@ smartpark-html/
 │   ├── mail.example.php / mail.local.php
 │   └── lang/{fr,en,ar}.php
 ├── controllers/           # Controller, AuthController, AdminController, FrontController
-├── models/                # Model.php, UserModel.php
+├── models/                # Model.php, UserModel.php, ModuleCrudModel.php + modèles de module
 ├── views/
 │   ├── front/             # vues PHP, includes/ et pages *.html restaurées
 │   └── back/              # layout.php, pages/{login,dashboard,users,user_form}.php,
@@ -124,6 +124,7 @@ smartpark-html/
 - [`docs/DB_INSTALL.md`](docs/DB_INSTALL.md) — installer XAMPP / MySQL.
 - [`docs/ARCHITECTURE_EXPLICATION.md`](docs/ARCHITECTURE_EXPLICATION.md) — expliquer le MVC à l'oral.
 - [`docs/CRITERES_VALIDATION.md`](docs/CRITERES_VALIDATION.md) — correspondance avec la grille.
+- [`docs/REGLES_METIER.md`](docs/REGLES_METIER.md) — jointure `users`, validation et règles par module.
 - [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) / [`docs/PROJECT_BOARD.md`](docs/PROJECT_BOARD.md) — branches et suivi.
 - [`docs/PREPARATION_VALIDATION.md`](docs/PREPARATION_VALIDATION.md) — questions/réponses pour la soutenance.
 - [`docs/IA_TRANSPARENCE.md`](docs/IA_TRANSPARENCE.md) — usage de l'IA générative.
