@@ -15,8 +15,10 @@ Correspondance entre les exigences et les fichiers livrés.
 | Update | `UserModel::update()` (rôle, statut, mot de passe) |
 | Delete | `UserModel::remove()` (dernier administrateur protégé) |
 
-**Deux entités liées par une jointure** : apportées par le module de chaque étudiant
-(branches `01-…` à `06-…`) et détaillées dans `docs/REGLES_METIER.md`.
+**Deux entités liées par une jointure** : chaque module possède une table avec
+`user_id` → `users.id` et une requête `INNER JOIN users` (`ModuleCrudModel::allWithOwner()`).
+La jointure est visible dans le front (colonnes « Auteur ») et le back
+(« Propriétaire (jointure) »). Détail par module : `docs/REGLES_METIER.md`.
 
 ### 1.2 Rôles et opérations métiers — 10 pts
 
@@ -25,6 +27,8 @@ Correspondance entre les exigences et les fichiers livrés.
 - Inscription publique (`AuthController::register()`) → rôle forcé `Conducteur`.
 - Activer/désactiver, changer rôle, réinitialiser MDP depuis `views/back/pages/users.php`.
 - Scripts : `assets/back/js/users.js`, `assets/back/js/admin.js`.
+- SOCLE des modules : `models/ModuleCrudModel.php`, `controllers/ModuleCrudController.php`,
+  vues génériques front/back, `assets/js/module.validation.js`.
 
 ### 1.3 Sécurité, sessions, contrôle d'accès — 12 pts
 
@@ -45,7 +49,8 @@ Démo : `user@smartpark.tn / user123` puis `?page=admin/users` → redirection v
 
 ### 1.4 Compréhension & architecture — 8 pts
 
-Voir `ARCHITECTURE_EXPLICATION.md` (routeur, modèles, vues, contrôleurs, config, assets).
+Voir `ARCHITECTURE_EXPLICATION.md` (routeur, modèles, vues, contrôleurs, config, assets)
+et `docs/REGLES_METIER.md` (socle CRUD partagé, jointure `users`, règles par module).
 
 ---
 
@@ -55,14 +60,16 @@ Voir `ARCHITECTURE_EXPLICATION.md` (routeur, modèles, vues, contrôleurs, confi
 
 | Côté | Fichier |
 | --- | --- |
-| Client | `assets/front/js/form-validation.js` (`data-rule`) |
-| Serveur | `AdminController::saveUser()`, `AuthController::register()` |
+| Client | `assets/front/js/form-validation.js` (`data-rule`) + `assets/js/module.validation.js` (`data-module-form`) |
+| Serveur | `AdminController::saveUser()`, `AuthController::register()`, `<Module>RecordModel::validate()` |
+| Règles métiers | `<Module>RecordModel::canDelete()` — détail dans `docs/REGLES_METIER.md` |
 
 ### 2.2 Intégration, stabilité, UX — 15 pts
 
 - Une seule machine : XAMPP + MySQL, ou mode démo sans base (`storage/*.json`).
 - Front `assets/front/` et back `assets/back/` (Bootstrap + `labtrack.css` + thème).
-- Guides : `README.md`, `DB_INSTALL.md`, `CONTRIBUTING.md`, `PROJECT_BOARD.md`.
+- Guides : `README.md`, `DB_INSTALL.md`, `CONTRIBUTING.md`,
+  `docs/REGLES_METIER.md`, `docs/PREPARATION_VALIDATION.md`.
 
 ---
 
