@@ -3,10 +3,22 @@
  * controllers/VehicleController.php — module Mes véhicules (Amen Allah).
  */
 require_once __DIR__ . '/Controller.php';
+require_once __DIR__ . '/ModuleCrudController.php';
+require_once __DIR__ . '/../models/VehicleRecordModel.php';
 require_once __DIR__ . '/../models/VehicleModel.php';
 
-class VehicleController extends Controller
+class VehicleController extends ModuleCrudController
 {
+    protected static $model = 'VehicleRecordModel';
+    protected static $label = 'Véhicule';
+    protected static $baseRoute = 'vehicule';
+    protected static $frontView = 'views/front/module_crud_front.php';
+    protected static $backView = 'views/back/module_crud_back.php';
+    protected static $ruleTexts = array(
+            'Validation : plaque au format 123 TUN 4567, unique par conducteur.',
+            'Règle métier : le véhicule principal ne peut pas être supprimé.',
+    );
+
     /** ?page=vehicules — liste des véhicules du conducteur. */
     public function index()
     {
