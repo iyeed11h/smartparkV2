@@ -27,6 +27,7 @@ function smartpark_routes()
         'admin/users/delete'  => array('AdminController', 'deleteUser',   array('Admin')),
         'admin/users/toggle'  => array('AdminController', 'toggleUser',   array('Admin')),
 
+        'vehicules'           => array('VehicleController', 'index',         null),
         /* Ancienne version statique (démo), servie par FrontController::legacy() */
         'legacy/index'        => array('FrontController', 'legacy', null),
         'legacy/login'        => array('FrontController', 'legacy', null),
