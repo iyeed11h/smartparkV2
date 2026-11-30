@@ -57,6 +57,19 @@ CREATE TABLE IF NOT EXISTS service_records (
 INSERT IGNORE INTO service_records (id, user_id, name, category, price, duration) VALUES
   (1, 1, 'Lavage véhicule', 'Entretien', 12.00, '30 min');
 
+-- Module Abonnement (Adem) : entité liée à users via user_id.
+CREATE TABLE IF NOT EXISTS subscription_records (
+  id      INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  plan    VARCHAR(40) NOT NULL,
+  price   DECIMAL(8,2) NOT NULL,
+  start   DATE NOT NULL,
+  status  ENUM('Actif', 'Résilié', 'Expiré') NOT NULL DEFAULT 'Actif',
+  CONSTRAINT fk_subscription_records_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+INSERT IGNORE INTO subscription_records (id, user_id, plan, price, start, status) VALUES
+  (1, 1, 'Mensuel', 120.00, '2026-11-01', 'Actif');
+
 -- Comptes de démonstration (mots de passe hachés avec bcrypt coût 12)
 INSERT INTO users (id, name, email, password_hash, role, status, created) VALUES
   (1, 'Admin SmartPark', 'admin@smartpark.tn',

@@ -33,11 +33,13 @@ function nav_active($key, $current)
         <a class="nav-link<?= nav_active('parkings', $pageKey) ?>" href="<?= url('parkings/manage') ?>">Mes parkings</a>
         <a class="nav-link<?= nav_active('reservation', $pageKey) ?>" href="<?= url('reservation/manage') ?>">Mes réservations</a>
         <a class="nav-link<?= nav_active('service', $pageKey) ?>" href="<?= url('service/manage') ?>">Mes services</a>
+        <a class="nav-link<?= nav_active('abonnements', $pageKey) ?>" href="<?= url('abonnements/manage') ?>">Mes abonnements</a>
         <a class="nav-link<?= nav_active('profile', $pageKey) ?>" href="<?= url('profile') ?>">Mon profil</a>
       <a class="nav-link<?= nav_active('recherche', $pageKey) ?>" href="<?= url('recherche') ?>">Rechercher</a>
       <a class="nav-link<?= nav_active('reservations', $pageKey) ?>" href="<?= url('reservations') ?>">Réservations</a>
       <a class="nav-link<?= nav_active('paiement', $pageKey) ?>" href="<?= url('paiement') ?>">Paiement</a>
       <a class="nav-link<?= nav_active('services', $pageKey) ?>" href="<?= url('services') ?>">Services</a>
+      <a class="nav-link<?= nav_active('abonnement', $pageKey) ?>" href="<?= url('abonnement') ?>">Abonnement</a>
       <?php endif; ?>
     </nav>
 

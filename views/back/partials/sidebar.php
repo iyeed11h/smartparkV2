@@ -25,6 +25,10 @@
       <a class="admin-link" href="<?= url('admin/service') ?>"><span class="nav-ico">◈</span> Gestion des services</a>
     </div>
     <div class="nav-group">
+      <span class="nav-group-label">Module Abonnement</span>
+      <a class="admin-link" href="<?= url('admin/abonnements') ?>"><span class="nav-ico">◈</span> Gestion des abonnements</a>
+    </div>
+    <div class="nav-group">
       <span class="nav-group-label">Démonstration</span>
       <a class="admin-link" href="<?= url('legacy/admin') ?>"><span class="nav-ico">▦</span> Ancien tableau de bord</a>
     </div>
