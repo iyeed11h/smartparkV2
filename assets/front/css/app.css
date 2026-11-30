@@ -1,0 +1,458 @@
+/* ============================================================
+   assets/front/css/app.css — design system du front office MVC.
+   Chargé après style.css (base commune front + back).
+   ============================================================ */
+
+/* ---------- 1. Fondations ---------- */
+:root {
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 64px;
+  --shadow-sm: 0 6px 20px rgba(0, 0, 0, .18);
+  --shadow-md: 0 18px 50px rgba(0, 0, 0, .28);
+  --accent-soft: rgba(56, 232, 208, .10);
+  --accent-line: rgba(56, 232, 208, .28);
+}
+
+body.front { min-height: 100vh; }
+body.front::before {
+  background:
+    radial-gradient(900px 620px at 8% -8%, rgba(56,232,208,.10), transparent 62%),
+    radial-gradient(820px 620px at 92% 4%, rgba(139,124,255,.12), transparent 62%),
+    radial-gradient(700px 500px at 50% 110%, rgba(198,242,78,.05), transparent 65%);
+}
+.front-main { min-height: 60vh; }
+.narrow { width: min(920px, 100% - 40px); margin: 0 auto; }
+::selection { background: var(--mint); color: #06120f; }
+
+/* ---------- 2. Navigation ---------- */
+.navbar.front-nav { padding: 12px 0; }
+.navbar.front-nav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7,11,20,.75), transparent);
+  pointer-events: none;
+}
+.navbar.scrolled { background: rgba(7,11,20,.86); }
+.navbar.front-nav .nav-inner { position: relative; z-index: 1; }
+.logo { font-size: 19px; letter-spacing: -.02em; gap: 9px; }
+.logo .logo-mark { box-shadow: 0 6px 18px rgba(56,232,208,.25); }
+.logo small { display: block; font-size: 9px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
+.nav-link { position: relative; }
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 12px; right: 12px; bottom: 4px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--mint);
+  transform: scaleX(0);
+  transition: transform .2s ease;
+}
+.nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
+.nav-actions { gap: 8px; }
+.nav-user {
+  display: flex; align-items: center; gap: 9px;
+  padding: 5px 11px 5px 5px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.04);
+}
+.nav-user .avatar { width: 28px; height: 28px; font-size: 11px; }
+.nav-user b { font-size: 12px; display: block; line-height: 1.2; }
+.nav-user small { font-size: 9px; color: var(--mint); letter-spacing: .08em; text-transform: uppercase; }
+.icon-link {
+  width: 34px; height: 34px;
+  display: grid; place-items: center;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.04);
+  font-size: 15px;
+  transition: .2s ease;
+}
+.icon-link:hover { color: var(--mint); border-color: var(--accent-line); transform: translateY(-1px); }
+
+/* ---------- 3. Boutons ---------- */
+.btn { border-radius: 12px; font-size: 13px; letter-spacing: .01em; }
+.btn.lg { border-radius: 14px; }
+.btn.outline { border: 1px solid var(--line); }
+.btn.ghost { border: 1px solid rgba(255,255,255,.06); }
+.btn.danger { border: 1px solid rgba(255,107,107,.22); }
+.btn:active { transform: translateY(0) scale(.98); }
+
+/* ---------- 4. Cartes, badges, alertes ---------- */
+.card {
+  border-radius: 18px;
+  box-shadow: var(--shadow-sm);
+  background: linear-gradient(150deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+}
+.card:hover { box-shadow: var(--shadow-md); }
+.panel { border-radius: 18px; box-shadow: var(--shadow-sm); }
+.badge { border-radius: 8px; letter-spacing: .02em; }
+.alert {
+  border-radius: 12px;
+  padding: 12px 15px;
+  font-size: 13px;
+  border: 1px solid var(--line);
+}
+.alert-success { color: var(--mint); background: var(--accent-soft); border-color: var(--accent-line); }
+.alert-error { color: #ff9a9a; background: rgba(255,107,107,.09); border-color: rgba(255,107,107,.28); }
+.eyebrow { font-size: 10px; letter-spacing: .18em; }
+
+/* ---------- 5. Hero : scène 3D du parking ---------- */
+.hero { padding: 132px 0 70px; min-height: 660px; }
+.hero-inner { gap: 52px; }
+.hero h1 { font-size: clamp(38px, 4.4vw, 60px); line-height: 1.08; }
+.hero .desc { font-size: 16px; line-height: 1.75; }
+.trust { gap: 30px; padding-top: 22px; border-top: 1px solid var(--line); }
+.trust b { font-size: 22px; color: var(--text); }
+
+.scene {
+  min-height: 470px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: stretch;
+  perspective: 1100px;
+  perspective-origin: 50% 42%;
+  isolation: isolate;
+}
+.scene-notes { position: relative; z-index: 3; display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+.scene-notes span {
+  flex: 1;
+  min-width: 150px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255,255,255,.03);
+}
+.scene-notes b { display: block; font-size: 12px; color: var(--text); }
+.scene-notes small { display: block; font-size: 10px; color: var(--muted); margin-top: 3px; }
+
+/* Halo animé derrière le parking 3D. */
+.scene-glow {
+  position: absolute;
+  inset: 4% 0 16%;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 48%, rgba(56,232,208,.22), rgba(139,124,255,.13) 45%, transparent 72%);
+  filter: blur(26px);
+  animation: glow-breathe 7s ease-in-out infinite;
+}
+@keyframes glow-breathe { 50% { opacity: .55; transform: scale(1.07); } }
+
+/* Parking 3D : trois niveaux, bien au centre de la scène. */
+.tower-orbit {
+  position: absolute;
+  left: 50%; top: 47%;
+  width: 320px; height: 320px;
+  transform: translate(-50%, -50%);
+  transform-style: preserve-3d;
+  z-index: 1;
+  pointer-events: none;
+}
+.tower-orbit .tower { width: 260px; height: 260px; margin: 30px auto; }
+.tower-orbit .slab { border-color: rgba(56,232,208,.55); }
+.tower-orbit .slot { box-shadow: inset 0 0 8px rgba(56,232,208,.08); }
+.car.moving { animation: car-drive 9s ease-in-out infinite; }
+.car.delay { animation-delay: -4.5s; }
+@keyframes car-drive {
+  0%, 6%   { transform: translate3d(0, 0, 2px); opacity: .25; }
+  18%      { opacity: 1; }
+  44%, 56% { transform: translate3d(92px, 46px, 2px); opacity: 1; }
+  82%      { transform: translate3d(0, 0, 2px); opacity: 1; }
+  100%     { transform: translate3d(0, 0, 2px); opacity: .25; }
+}
+.scene:hover .car.moving { animation-play-state: paused; }
+
+/* Pastilles d'information au-dessus du parking. */
+.float-card {
+  z-index: 2;
+  display: grid;
+  gap: 2px;
+  min-width: 140px;
+  padding: 9px 12px;
+  line-height: 1.35;
+  box-shadow: var(--shadow-md);
+  pointer-events: none;
+}
+.float-card b { font-size: 16px; }
+.float-card.a { top: 2%; left: 0; bottom: auto; }
+.float-card.b { top: 2%; right: 0; bottom: auto; animation-delay: -3s; }
+
+/* Voyant "Live" qui clignote doucement. */
+.live-dot {
+  display: inline-block;
+  width: 6px; height: 6px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background: var(--mint);
+  vertical-align: middle;
+  animation: live-pulse 1.9s ease-out infinite;
+}
+@keyframes live-pulse {
+  0%       { box-shadow: 0 0 0 0 rgba(56,232,208,.55); }
+  70%,100% { box-shadow: 0 0 0 7px rgba(56,232,208,0); }
+}
+
+/* Ancres : la navbar est fixe, on décale le point d'arrivée. */
+section[id], [id="demarrer"] { scroll-margin-top: 88px; }
+
+/* ---------- 6. Sections & bento ---------- */
+.mb80 { margin-bottom: 80px; }
+.section-head h2 { margin-top: 14px; }
+.section-head p { margin-top: 12px; max-width: 640px; }
+.section-alt {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: rgba(255,255,255,.018);
+}
+.bento { gap: 18px; }
+.bento .card { padding: 26px; min-height: 176px; }
+.bento .card h3 { font-size: 18px; }
+.bento .card:hover { border-color: var(--accent-line); }
+
+/* Espace : même gabarit pour les trois cartes. */
+.space-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.space-card { display: flex; flex-direction: column; padding: 26px; text-decoration: none; }
+.space-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.space-ico {
+  width: 44px; height: 44px;
+  border-radius: 13px;
+  display: grid; place-items: center;
+  font-size: 20px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+}
+.space-card h3 { font-size: 20px; margin-top: 22px; }
+.space-card p { font-size: 13px; margin-top: 10px; }
+.space-list { display: grid; gap: 7px; margin: 22px 0; padding-top: 16px; border-top: 1px solid var(--line); }
+.space-list span { font-size: 11px; color: var(--muted); }
+.space-list span::first-letter { color: var(--mint); }
+.space-cta { margin-top: auto; font-size: 12px; font-weight: 800; color: var(--mint); }
+
+/* Parcours en étapes. */
+.step-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.step-grid.four { grid-template-columns: repeat(4, 1fr); }
+.step-card { padding: 28px; }
+
+/* Chiffres d'impact. */
+.impact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.impact-card { padding: 24px 26px; }
+.impact-card .price { font-size: 28px; }
+.step-num {
+  display: inline-grid; place-items: center;
+  min-width: 40px; height: 40px;
+  padding: 0 8px;
+  border-radius: 11px;
+  font-size: 13px; font-weight: 800;
+  color: var(--mint);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+}
+.step-card h3 { font-size: 17px; margin-top: 20px; }
+.step-card p { font-size: 13px; margin-top: 8px; }
+
+/* Bande d'appel à l'action. */
+.cta-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+  padding: 38px 40px;
+  border-color: var(--accent-line);
+  background:
+    radial-gradient(600px 300px at 90% 0%, rgba(56,232,208,.10), transparent 65%),
+    linear-gradient(150deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+}
+.cta-band h2 { font-size: clamp(24px, 3vw, 34px); }
+
+/* ---------- 7. Authentification ---------- */
+.page { padding-top: 120px; }
+.auth-card {
+  max-width: 460px;
+  padding: 34px;
+  border-radius: 22px;
+  box-shadow: var(--shadow-md);
+}
+.auth-card .logo-mark { box-shadow: 0 8px 24px rgba(56,232,208,.25); }
+.auth-card h1 { font-size: 26px; }
+.field label { font-size: 10px; letter-spacing: .12em; }
+.input { border-radius: 11px; padding: 12px 14px; }
+.input:focus { box-shadow: 0 0 0 3px var(--accent-soft); }
+.input.invalid { border-color: var(--red); background: rgba(255,107,107,.07); }
+.field-error { color: #ff9a9a; }
+.demo-list { display: grid; gap: 8px; }
+.demo-list li {
+  display: flex; justify-content: space-between; gap: 12px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255,255,255,.03);
+  font-size: 12px;
+}
+.demo-list code { color: var(--mint); font-size: 11px; }
+
+/* ---------- 8. Espace utilisateur & profil ---------- */
+.profile-list { grid-template-columns: 180px 1fr; gap: 14px 24px; }
+.profile-list dt { font-size: 10px; text-transform: uppercase; letter-spacing: .12em; }
+.profile-list dd { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.user-space .card, .bento a.card { text-decoration: none; }
+
+/* ---------- 9. Module famille ---------- */
+.family-card { position: relative; overflow: hidden; }
+.family-card::after {
+  content: '';
+  position: absolute;
+  width: 120px; height: 120px;
+  right: -45px; top: -55px;
+  border-radius: 50%;
+  background: var(--mint);
+  opacity: .07;
+}
+.family-card h3 { font-size: 18px; }
+.family-actions { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.qr { background: #fff; border-radius: 12px; padding: 8px; }
+.family-head { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.family-head h1 { font-size: 36px; }
+.member-list { margin-top: 14px; }
+
+/* ---------- 10. Tableaux ---------- */
+.table { border-radius: 14px; overflow: hidden; }
+.table th { background: rgba(255,255,255,.03); }
+
+/* ---------- 11. Footer ---------- */
+.footer { margin-top: 80px; padding-top: 52px; }
+.footer h4 { font-size: 11px; text-transform: uppercase; letter-spacing: .14em; color: var(--text); }
+.footer-grid { gap: 46px; }
+.footer-bottom { margin-top: 34px; }
+
+/* ---------- 12. Révélations ---------- */
+/* Sécurité : le contenu est visible même si le JS d'animation ne tourne pas.
+   L'animation reste facultative et ne descend jamais à opacity:0. */
+.reveal, .reveal.visible { opacity: 1; transform: none; }
+.reveal.visible { animation: reveal-in .55s ease backwards; }
+@keyframes reveal-in {
+  from { opacity: .88; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- 13. Finitions interactives ---------- */
+/* Légère inclinaison 3D au survol des cartes de l'accueil. */
+.bento .card, .space-card, .step-card, .impact-card {
+  transform-style: preserve-3d;
+  transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+}
+.bento .card:hover, .space-card:hover, .step-card:hover, .impact-card:hover {
+  transform: perspective(900px) rotateX(3deg) rotateY(-3deg) translateY(-6px);
+  border-color: var(--accent-line);
+  box-shadow: 0 22px 50px rgba(0,0,0,.34);
+}
+
+/* Barre de progression de défilement. */
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  width: 0; height: 3px;
+  z-index: 200;
+  background: linear-gradient(90deg, var(--mint), var(--lime) 55%, var(--violet));
+  box-shadow: 0 0 12px rgba(56,232,208,.55);
+  transition: width .08s linear;
+}
+
+/* Retour en haut de page. */
+.to-top {
+  position: fixed;
+  right: 22px; bottom: 22px;
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  border-radius: 14px;
+  border: 1px solid var(--accent-line);
+  background: rgba(12,20,36,.9);
+  color: var(--mint);
+  font-size: 18px;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(12px) scale(.9);
+  pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease, background .25s ease;
+  backdrop-filter: blur(10px);
+  z-index: 150;
+}
+.to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.to-top:hover { background: var(--mint); color: #06120f; transform: translateY(-3px); }
+
+/* Bouton d'ouverture du menu sur mobile. */
+.nav-toggle {
+  display: none;
+  width: 38px; height: 38px;
+  place-items: center;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.04);
+  color: var(--text);
+  font-size: 15px;
+  cursor: pointer;
+}
+.nav-toggle:hover { color: var(--mint); border-color: var(--accent-line); }
+
+/* ---------- 14. Adaptatif ---------- */
+@media (max-width: 1050px) {
+  .space-grid, .step-grid, .step-grid.four, .impact-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 1000px) {
+  .hero { min-height: auto; padding-top: 110px; }
+  .hero-inner { grid-template-columns: 1fr; }
+  .scene { min-height: 520px; }
+  .tower-orbit { top: 45%; }
+  .nav-user small { display: none; }
+}
+@media (max-width: 900px) {
+  .nav-toggle { display: grid; }
+  .nav-links {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 16px; right: 16px;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    padding: 10px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: rgba(9,14,25,.97);
+    box-shadow: var(--shadow-md);
+    backdrop-filter: blur(18px);
+  }
+  .nav-links.open { display: flex; }
+  .nav-links .nav-link { padding: 12px 14px; }
+}
+@media (max-width: 720px) {
+  .nav-user b { display: none; }
+  .nav-user { padding: 4px; border-radius: 50%; }
+  .auth-card { padding: 24px 20px; }
+  .hero h1 { font-size: 34px; }
+  .footer-grid { gap: 26px; }
+  .cta-band { padding: 26px 22px; }
+  .mb80 { margin-bottom: 48px; }
+  .scene { min-height: 480px; }
+  .tower-orbit { transform: translate(-50%, -50%) scale(.85); top: 44%; }
+  .float-card { min-width: 122px; padding: 7px 9px; }
+  .float-card b { font-size: 13px; }
+  .to-top { right: 14px; bottom: 14px; width: 40px; height: 40px; }
+}
+
+/* Respect des préférences d'accessibilité : on coupe les animations. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  .reveal, .reveal.visible { opacity: 1 !important; transform: none !important; }
+}
+

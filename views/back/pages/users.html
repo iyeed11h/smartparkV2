@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion des utilisateurs — SmartPark</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header id="site-nav" class="navbar"></header>
+
+<main class="container page">
+  <div class="flex between center wrap gap24 mb24">
+    <div>
+      <div class="eyebrow">Module transverse · MVC</div>
+      <h1 style="font-size:clamp(28px,4vw,44px)">Gestion des utilisateurs</h1>
+      <p class="muted small mt8">CRUD complet, rôles et contrôle d’accès.</p>
+    </div>
+    <div class="flex center gap8 wrap" id="session-bar"></div>
+  </div>
+
+  <div class="grid g4 mb24" id="user-stats"></div>
+
+  <div class="panel mb24">
+    <div class="flex between center wrap gap16">
+      <div class="flex center gap8 wrap">
+        <input class="input" id="user-search" placeholder="Rechercher un utilisateur…" style="width:240px">
+        <select class="input" id="role-filter" style="width:160px">
+          <option>Tous</option><option>Admin</option><option>Agent</option><option>Conducteur</option>
+        </select>
+      </div>
+      <button class="btn" id="add-user">+ Nouvel utilisateur</button>
+    </div>
+    <div class="divider"></div>
+    <p class="muted small mb16"><strong id="user-count" style="color:var(--text)">0</strong> utilisateur(s) affiché(s)</p>
+    <div id="user-table"></div>
+  </div>
+
+  <div id="form-box" class="panel mb24 hidden"></div>
+
+  <div id="detail" class="panel hidden">
+    <div class="flex between center"><h3>Fiche utilisateur</h3>
+      <button class="btn ghost sm" id="detail-close">Fermer</button></div>
+    <div class="divider"></div>
+    <div id="detail-box"></div>
+  </div>
+</main>
+
+<footer id="site-footer" class="footer"></footer>
+
+<script src="assets/front/js/data.js"></script>
+<script src="assets/front/js/common.js"></script>
+<script src="assets/front/js/validation.js"></script>
+<script src="assets/js/user.model.js"></script>
+<script src="assets/js/user.view.js"></script>
+<script src="assets/front/js/auth.js"></script>
+<script src="assets/js/user.controller.js"></script>
+<script>initPage();</script>
+</body>
+</html>
