@@ -17,6 +17,10 @@
       <a class="admin-link" href="<?= url('admin/parkings') ?>"><span class="nav-ico">◈</span> Gestion des parkings</a>
     </div>
     <div class="nav-group">
+      <span class="nav-group-label">Module Réservation / Paiement</span>
+      <a class="admin-link" href="<?= url('admin/reservation') ?>"><span class="nav-ico">◈</span> Gestion des réservations</a>
+    </div>
+    <div class="nav-group">
       <span class="nav-group-label">Démonstration</span>
       <a class="admin-link" href="<?= url('legacy/admin') ?>"><span class="nav-ico">▦</span> Ancien tableau de bord</a>
     </div>

@@ -31,8 +31,11 @@ function nav_active($key, $current)
       <?php if ($u): ?>
         <a class="nav-link<?= nav_active('user-space', $pageKey) ?>" href="<?= url('user-space') ?>">Mon espace</a>
         <a class="nav-link<?= nav_active('parkings', $pageKey) ?>" href="<?= url('parkings/manage') ?>">Mes parkings</a>
+        <a class="nav-link<?= nav_active('reservation', $pageKey) ?>" href="<?= url('reservation/manage') ?>">Mes réservations</a>
         <a class="nav-link<?= nav_active('profile', $pageKey) ?>" href="<?= url('profile') ?>">Mon profil</a>
       <a class="nav-link<?= nav_active('recherche', $pageKey) ?>" href="<?= url('recherche') ?>">Rechercher</a>
+      <a class="nav-link<?= nav_active('reservations', $pageKey) ?>" href="<?= url('reservations') ?>">Réservations</a>
+      <a class="nav-link<?= nav_active('paiement', $pageKey) ?>" href="<?= url('paiement') ?>">Paiement</a>
       <?php endif; ?>
     </nav>
 
