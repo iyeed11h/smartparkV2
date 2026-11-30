@@ -15,6 +15,8 @@ function nav_active($key, $current)
     return strpos($current, $key) === 0 ? ' active' : '';
 }
 ?>
+<!-- Le theme est applique dans head.php ; ici seulement le bouton de bascule. -->
+
 <header class="navbar front-nav">
   <div class="container nav-inner">
     <a class="logo" href="<?= $homeUrl ?>">
@@ -34,6 +36,9 @@ function nav_active($key, $current)
     </nav>
 
     <div class="nav-actions">
+      <!-- Bascule de theme : Admin, Conducteur, Agent ou visiteur. -->
+      <button class="icon-link theme-toggle" id="theme-toggle" type="button" title="Changer de thème" aria-label="Changer de thème">🌗</button>
+
       <!-- Le lien back office n'existe QUE pour le rôle Admin. -->
       <?php if ($isAdmin): ?>
         <a class="btn outline sm" href="<?= url('admin') ?>">⚙︎ <?= e(t('nav_backoffice')) ?></a>
