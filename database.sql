@@ -18,6 +18,20 @@ CREATE TABLE IF NOT EXISTS users (
   created       DATE NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Module Réservation/Paiement (Aziz) : entité liée à users via user_id.
+CREATE TABLE IF NOT EXISTS reservation_records (
+  id       INT AUTO_INCREMENT PRIMARY KEY,
+  user_id  INT NOT NULL,
+  parking  VARCHAR(120) NOT NULL,
+  spot     VARCHAR(10) NOT NULL,
+  date     DATE NOT NULL,
+  amount   DECIMAL(8,2) NOT NULL,
+  payment  ENUM('Payé', 'À régler', 'Remboursé') NOT NULL DEFAULT 'À régler',
+  CONSTRAINT fk_reservation_records_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+INSERT IGNORE INTO reservation_records (id, user_id, parking, spot, date, amount, payment) VALUES
+  (1, 1, 'Lafayette', 'B04', '2026-12-15', 3.50, 'Payé');
+
 -- Comptes de démonstration (mots de passe hachés avec bcrypt coût 12)
 INSERT INTO users (id, name, email, password_hash, role, status, created) VALUES
   (1, 'Admin SmartPark', 'admin@smartpark.tn',

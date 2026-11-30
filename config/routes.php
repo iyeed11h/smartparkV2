@@ -29,6 +29,12 @@ function smartpark_routes()
 
         'reservations'        => array('ReservationController', 'index',      null),
         'paiement'            => array('ReservationController', 'payment',    null),
+        /* CRUD Réservation : front (propriétaire) + back office (Admin). */
+        'reservation/manage'      => array('ReservationController', 'manage',      array('Admin', 'Agent', 'Conducteur')),
+        'reservation/save'        => array('ReservationController', 'save',        array('Admin', 'Agent', 'Conducteur')),
+        'reservation/delete'      => array('ReservationController', 'delete',      array('Admin', 'Agent', 'Conducteur')),
+        'admin/reservation'       => array('ReservationController', 'adminManage', array('Admin')),
+
         /* Ancienne version statique (démo), servie par FrontController::legacy() */
         'legacy/index'        => array('FrontController', 'legacy', null),
         'legacy/login'        => array('FrontController', 'legacy', null),

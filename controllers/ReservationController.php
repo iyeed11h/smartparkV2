@@ -3,10 +3,22 @@
  * controllers/ReservationController.php — module Réservation & Paiement (Aziz).
  */
 require_once __DIR__ . '/Controller.php';
+require_once __DIR__ . '/ModuleCrudController.php';
+require_once __DIR__ . '/../models/ReservationRecordModel.php';
 require_once __DIR__ . '/../models/ReservationModel.php';
 
-class ReservationController extends Controller
+class ReservationController extends ModuleCrudController
 {
+    protected static $model = 'ReservationRecordModel';
+    protected static $label = 'Réservation';
+    protected static $baseRoute = 'reservation';
+    protected static $frontView = 'views/front/module_crud_front.php';
+    protected static $backView = 'views/back/module_crud_back.php';
+    protected static $ruleTexts = array(
+            'Validation : place A01–D10, date future, montant > 0, paiement admis.',
+            'Règle métier : une réservation déjà payée ne peut pas être supprimée.',
+    );
+
     private function front($view, $data)
     {
         $data['title'] = isset($data['title']) ? $data['title'] : 'SmartPark — Réservation';
