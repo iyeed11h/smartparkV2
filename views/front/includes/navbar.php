@@ -31,6 +31,7 @@ function nav_active($key, $current)
       <?php if ($u): ?>
         <a class="nav-link<?= nav_active('user-space', $pageKey) ?>" href="<?= url('user-space') ?>">Mon espace</a>
         <a class="nav-link<?= nav_active('profile', $pageKey) ?>" href="<?= url('profile') ?>">Mon profil</a>
+      <a class="nav-link<?= nav_active('services', $pageKey) ?>" href="<?= url('services') ?>">Services</a>
       <?php endif; ?>
     </nav>
 
