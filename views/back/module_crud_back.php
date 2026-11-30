@@ -12,6 +12,7 @@ $edit      = isset($edit) ? $edit : null;
 $saveUrl   = isset($saveUrl) ? $saveUrl : '';
 $deleteUrl = isset($deleteUrl) ? $deleteUrl : '';
 $manageUrl = isset($manageUrl) ? $manageUrl : '';
+$adminUrl  = isset($adminUrl) ? $adminUrl : $manageUrl;
 $stats     = isset($stats) ? $stats : array('total' => 0);
 ?>
 <div class="page-head">
@@ -76,7 +77,7 @@ $stats     = isset($stats) ? $stats : array('total' => 0);
           <?php foreach ($fields as $key => $field): ?><td><?= e(isset($row[$key]) ? $row[$key] : '') ?></td><?php endforeach; ?>
           <td><?= e(isset($row['owner_name']) ? $row['owner_name'] : '') ?></td>
           <td style="white-space:nowrap">
-            <a class="btn outline sm" href="<?= e($manageUrl) ?>&id=<?= e($row['id']) ?>">Modifier</a>
+            <a class="btn outline sm" href="<?= e($adminUrl) ?>&id=<?= e($row['id']) ?>">Modifier</a>
             <form method="post" action="<?= e($deleteUrl) ?>" class="inline-form" data-confirm="Supprimer cet enregistrement ?">
               <?= csrf_field() ?>
               <input type="hidden" name="context" value="admin">

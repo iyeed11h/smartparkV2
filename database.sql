@@ -1,5 +1,5 @@
 -- ============================================================
---  database.sql — base SmartPark (gestion des utilisateurs)
+--  database.sql — base SmartPark (utilisateurs + 6 modules)
 --  À importer dans phpMyAdmin (XAMPP) ou via :
 --    mysql -u root < database.sql
 -- ============================================================
@@ -8,6 +8,9 @@ CREATE DATABASE IF NOT EXISTS smartpark
   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE smartpark;
 
+-- ------------------------------------------------------------
+--  1. Table des utilisateurs (socle commun)
+-- ------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS users (
   id            INT AUTO_INCREMENT PRIMARY KEY,
   name          VARCHAR(120) NOT NULL,
@@ -18,7 +21,11 @@ CREATE TABLE IF NOT EXISTS users (
   created       DATE NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Module Parking (Maamoun) : entité liée à users via user_id.
+-- ------------------------------------------------------------
+--  2. Tables des modules (jointure user_id -> users.id)
+-- ------------------------------------------------------------
+
+-- Module Parking (Maamoun)
 CREATE TABLE IF NOT EXISTS parking_records (
   id       INT AUTO_INCREMENT PRIMARY KEY,
   user_id  INT NOT NULL,
@@ -27,10 +34,8 @@ CREATE TABLE IF NOT EXISTS parking_records (
   capacity INT NOT NULL DEFAULT 1,
   CONSTRAINT fk_parking_records_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-INSERT IGNORE INTO parking_records (id, user_id, name, city, capacity) VALUES
-  (1, 1, 'Parking Lafayette', 'Tunis', 60);
 
--- Module Réservation/Paiement (Aziz) : entité liée à users via user_id.
+-- Module Réservation/Paiement (Aziz)
 CREATE TABLE IF NOT EXISTS reservation_records (
   id       INT AUTO_INCREMENT PRIMARY KEY,
   user_id  INT NOT NULL,
@@ -41,10 +46,8 @@ CREATE TABLE IF NOT EXISTS reservation_records (
   payment  ENUM('Payé', 'À régler', 'Remboursé') NOT NULL DEFAULT 'À régler',
   CONSTRAINT fk_reservation_records_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-INSERT IGNORE INTO reservation_records (id, user_id, parking, spot, date, amount, payment) VALUES
-  (1, 1, 'Lafayette', 'B04', '2026-12-15', 3.50, 'Payé');
 
--- Module Services (Iyeed) : entité liée à users via user_id.
+-- Module Services (Iyeed)
 CREATE TABLE IF NOT EXISTS service_records (
   id        INT AUTO_INCREMENT PRIMARY KEY,
   user_id   INT NOT NULL,
@@ -54,10 +57,8 @@ CREATE TABLE IF NOT EXISTS service_records (
   duration  VARCHAR(40) NOT NULL,
   CONSTRAINT fk_service_records_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-INSERT IGNORE INTO service_records (id, user_id, name, category, price, duration) VALUES
-  (1, 1, 'Lavage véhicule', 'Entretien', 12.00, '30 min');
 
--- Module Abonnement (Adem) : entité liée à users via user_id.
+-- Module Abonnement (Adem)
 CREATE TABLE IF NOT EXISTS subscription_records (
   id      INT AUTO_INCREMENT PRIMARY KEY,
   user_id INT NOT NULL,
@@ -67,10 +68,8 @@ CREATE TABLE IF NOT EXISTS subscription_records (
   status  ENUM('Actif', 'Résilié', 'Expiré') NOT NULL DEFAULT 'Actif',
   CONSTRAINT fk_subscription_records_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-INSERT IGNORE INTO subscription_records (id, user_id, plan, price, start, status) VALUES
-  (1, 1, 'Mensuel', 120.00, '2026-11-01', 'Actif');
 
--- Module Véhicules (Amen Allah) : entité liée à users via user_id.
+-- Module Véhicules (Amen Allah)
 CREATE TABLE IF NOT EXISTS vehicle_records (
   id      INT AUTO_INCREMENT PRIMARY KEY,
   user_id INT NOT NULL,
@@ -80,10 +79,8 @@ CREATE TABLE IF NOT EXISTS vehicle_records (
   role    ENUM('Principal', 'Secondaire') NOT NULL DEFAULT 'Secondaire',
   CONSTRAINT fk_vehicle_records_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-INSERT IGNORE INTO vehicle_records (id, user_id, plate, brand, type, role) VALUES
-  (1, 1, '123 TUN 4567', 'Peugeot 308', 'Citadine', 'Principal');
 
--- Module Avis/Réclamations (Youcef) : entité liée à users via user_id.
+-- Module Avis/Réclamations (Youcef)
 CREATE TABLE IF NOT EXISTS complaint_records (
   id       INT AUTO_INCREMENT PRIMARY KEY,
   user_id  INT NOT NULL,
@@ -93,10 +90,11 @@ CREATE TABLE IF NOT EXISTS complaint_records (
   status   ENUM('À traiter', 'En cours', 'Résolu') NOT NULL DEFAULT 'À traiter',
   CONSTRAINT fk_complaint_records_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-INSERT IGNORE INTO complaint_records (id, user_id, subject, parking, priority, status) VALUES
-  (1, 1, 'Éclairage insuffisant niveau 2', 'Lafayette', 'Haute', 'À traiter');
 
--- Comptes de démonstration (mots de passe hachés avec bcrypt coût 12)
+-- ------------------------------------------------------------
+--  3. Données de démonstration
+--     (les utilisateurs d'abord : les modules référencent users.id)
+-- ------------------------------------------------------------
 INSERT INTO users (id, name, email, password_hash, role, status, created) VALUES
   (1, 'Admin SmartPark', 'admin@smartpark.tn',
    '$2b$12$8eVGIAaD0liB5pxcmFJz3e8e6bP6FfDJNJsq7clE968lv17f4A2LC',
@@ -108,3 +106,21 @@ INSERT INTO users (id, name, email, password_hash, role, status, created) VALUES
    '$2b$12$fJO43CvX0sQm/k6aIj3kY.MQ2pGZp4vCUIjJI6J3Miri7dq99YyEO',
    'Conducteur', 'Active', '2026-01-10')
 ON DUPLICATE KEY UPDATE id = id;
+
+INSERT IGNORE INTO parking_records (id, user_id, name, city, capacity) VALUES
+  (1, 1, 'Parking Lafayette', 'Tunis', 60);
+
+INSERT IGNORE INTO reservation_records (id, user_id, parking, spot, date, amount, payment) VALUES
+  (1, 1, 'Lafayette', 'B04', '2026-12-15', 3.50, 'Payé');
+
+INSERT IGNORE INTO service_records (id, user_id, name, category, price, duration) VALUES
+  (1, 1, 'Lavage véhicule', 'Entretien', 12.00, '30 min');
+
+INSERT IGNORE INTO subscription_records (id, user_id, plan, price, start, status) VALUES
+  (1, 1, 'Mensuel', 120.00, '2026-11-01', 'Actif');
+
+INSERT IGNORE INTO vehicle_records (id, user_id, plate, brand, type, role) VALUES
+  (1, 1, '123 TUN 4567', 'Peugeot 308', 'Citadine', 'Principal');
+
+INSERT IGNORE INTO complaint_records (id, user_id, subject, parking, priority, status) VALUES
+  (1, 1, 'Éclairage insuffisant niveau 2', 'Lafayette', 'Haute', 'À traiter');
