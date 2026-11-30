@@ -15,11 +15,8 @@ Correspondance entre les exigences et les fichiers livrés.
 | Update | `UserModel::update()` (rôle, statut, mot de passe) |
 | Delete | `UserModel::remove()` (dernier administrateur protégé) |
 
-**Deux entités liées par une jointure** : `users` ↔ `families` (`families.owner_id = users.id`).
-- Requêtes SQL : `FamilyModel::allWithOwner()` et `FamilyModel::forUserWithOwner()` (`INNER JOIN users`).
-- Front : `?page=family` affiche les fiches du conducteur avec le propriétaire issu de la jointure.
-- Back : `?page=admin/families` affiche toutes les fiches avec leur propriétaire (`Admin` uniquement).
-- Schéma : contrainte `fk_families_owner` dans `database.sql`.
+**Deux entités liées par une jointure** : apportées par le module de chaque étudiant
+(branches `01-…` à `06-…`) et détaillées dans `docs/REGLES_METIER.md`.
 
 ### 1.2 Rôles et opérations métiers — 10 pts
 
@@ -28,7 +25,6 @@ Correspondance entre les exigences et les fichiers livrés.
 - Inscription publique (`AuthController::register()`) → rôle forcé `Conducteur`.
 - Activer/désactiver, changer rôle, réinitialiser MDP depuis `views/back/pages/users.php`.
 - Scripts : `assets/back/js/users.js`, `assets/back/js/admin.js`.
-- Module famille : `FamilyModel.php`, `FamilyController.php`, `views/front/family*.php`.
 
 ### 1.3 Sécurité, sessions, contrôle d'accès — 12 pts
 
@@ -60,7 +56,7 @@ Voir `ARCHITECTURE_EXPLICATION.md` (routeur, modèles, vues, contrôleurs, confi
 | Côté | Fichier |
 | --- | --- |
 | Client | `assets/front/js/form-validation.js` (`data-rule`) |
-| Serveur | `AdminController::saveUser()`, `AuthController::register()`, `FamilyController::save()` |
+| Serveur | `AdminController::saveUser()`, `AuthController::register()` |
 
 ### 2.2 Intégration, stabilité, UX — 15 pts
 

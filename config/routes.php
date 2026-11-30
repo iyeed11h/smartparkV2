@@ -16,26 +16,11 @@ function smartpark_routes()
         'profile'             => array('FrontController', 'profile',       array('Admin', 'Agent', 'Conducteur')),
         'user-space'          => array('FrontController', 'userSpace',     array('Admin', 'Agent', 'Conducteur')),
 
-        /* Module famille */
-        'family'              => array('FamilyController', 'index',        array('Admin', 'Agent', 'Conducteur')),
-        'family/view'         => array('FamilyController', 'view',         array('Admin', 'Agent', 'Conducteur')),
-        'family/create'       => array('FamilyController', 'create',       array('Admin', 'Agent', 'Conducteur')),
-        'family/edit'         => array('FamilyController', 'edit',         array('Admin', 'Agent', 'Conducteur')),
-        'family/update'       => array('FamilyController', 'update',       array('Admin', 'Agent', 'Conducteur')),
-        'family/save'         => array('FamilyController', 'save',         array('Admin', 'Agent', 'Conducteur')),
-        'family/delete'       => array('FamilyController', 'delete',       array('Admin', 'Agent', 'Conducteur')),
-        'family/member/add'   => array('FamilyController', 'addMember',    array('Admin', 'Agent', 'Conducteur')),
-        'family/public'       => array('FamilyController', 'publicCard',   null),
-
         /* Back office — Admin uniquement */
         'admin/login'         => array('AuthController', 'adminLoginForm', null),
         'admin'               => array('AdminController', 'dashboard',    array('Admin')),
         'admin/dashboard'     => array('AdminController', 'dashboard',    array('Admin')),
         'admin/users'         => array('AdminController', 'users',        array('Admin')),
-        'admin/families'      => array('AdminController', 'families',     array('Admin')),
-        'admin/families/edit' => array('AdminController', 'editFamily',   array('Admin')),
-        'admin/families/update'=> array('AdminController', 'updateFamily', array('Admin')),
-        'admin/families/delete'=> array('AdminController', 'deleteFamily', array('Admin')),
         'admin/users/create'  => array('AdminController', 'userForm',     array('Admin')),
         'admin/users/edit'    => array('AdminController', 'userForm',     array('Admin')),
         'admin/users/save'    => array('AdminController', 'saveUser',     array('Admin')),
@@ -172,8 +157,8 @@ function permissions_matrix()
 {
     return array(
         'Admin'      => array('view', 'create', 'edit', 'delete', 'changeRole', 'toggleStatus', 'resetPassword', 'accessAdmin'),
-        'Agent'      => array('view', 'family'),
-        'Conducteur' => array('view', 'family'),
+        'Agent'      => array('view'),
+        'Conducteur' => array('view'),
     );
 }
 

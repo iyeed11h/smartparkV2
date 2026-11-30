@@ -12,12 +12,10 @@ Questions/réponses courtes pour expliquer le projet à l'oral.
 | 2 | `?page=register` | « Inscription publique : le rôle est forcé à Conducteur. » |
 | 3 | `?page=login` | « Connexion utilisateur : `password_verify()`, session PHP, CSRF. » |
 | 4 | `?page=user-space` | « Espace Conducteur/Agent : aucun lien d'administration. » |
-| 5 | `?page=family` | « Module famille : créer une fiche, ajouter des membres. » |
-| 6 | `?page=family/public&token=...` | « Carte publique avec QR code (`QrCode.php`). » |
-| 7 | `?page=admin/login` | « Connexion admin dédiée : un Conducteur est refusé avant la session. » |
-| 8 | `?page=admin/users` | « CRUD complet et contrôle de rôle centralisé. » |
-| 8b | `?page=admin/families` | « Deux entités liées : jointure SQL users ↔ families, visible dans le back. » |
-| 9 | `?page=logout` | « `session_destroy()`, cookie expiré, retour accueil. » |
+| 5 | `?page=admin/login` | « Connexion admin dédiée : un Conducteur est refusé avant la session. » |
+| 6 | `?page=admin/users` | « CRUD complet et contrôle de rôle centralisé. » |
+| 7 | `?page=<module>` | « Chaque branche apporte son module MVC et ses règles métiers. » |
+| 8 | `?page=logout` | « `session_destroy()`, cookie expiré, retour accueil. » |
 
 ---
 
@@ -37,7 +35,6 @@ Questions/réponses courtes pour expliquer le projet à l'oral.
 - Trois rôles : Admin, Agent, Conducteur.
 - Admin seul accède au back office ; Agent et Conducteur restent dans le front.
 - Même en tapant directement `?page=admin/users`, `index.php` redirige vers `?page=admin/login`.
-- Module famille : chaque utilisateur gère ses propres fiches ; un Admin peut aussi les modifier.
 
 ---
 
@@ -46,7 +43,7 @@ Questions/réponses courtes pour expliquer le projet à l'oral.
 - `session_regenerate_id(true)` après login (anti fixation de session).
 - `password_hash()` / `password_verify()` ; le hash n'est jamais envoyé aux vues (`public_user()`).
 - Jeton CSRF sur tous les POST ; `e()` contre le XSS ; requêtes PDO préparées.
-- Repli JSON (`storage/users.json`, `storage/families.json`) si MySQL est éteint.
+- Repli JSON (`storage/users.json`) si MySQL est éteint.
 
 ---
 
@@ -74,4 +71,4 @@ le back office utilise Bootstrap et `assets/back/css/labtrack.css`. »
 - [ ] Je sais expliquer `session_regenerate_id()`
 - [ ] Je sais montrer le jeton CSRF dans un formulaire
 - [ ] Je sais dire où est `public_user()` et pourquoi
-- [ ] Je sais montrer les tables `users` et `families` dans phpMyAdmin
+- [ ] Je sais montrer la table `users` dans phpMyAdmin

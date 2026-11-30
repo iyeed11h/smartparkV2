@@ -3,10 +3,9 @@
     <div class="login-aside-inner">
       <span class="logo-mark lg-mark">P</span>
       <h2>SmartPark<br><span class="grad">Espace conducteur</span></h2>
-      <p class="muted">Un seul compte pour votre espace personnel, vos fiches famille et vos accès. Sessions PHP et mots de passe hachés.</p>
+      <p class="muted">Un seul compte pour votre espace personnel et vos accès. Sessions PHP et mots de passe hachés.</p>
       <div class="login-points">
         <span><i>✓</i> Espace personnel</span>
-        <span><i>✓</i> Module famille & QR code</span>
         <span><i>✓</i> Accès réservé par rôle</span>
       </div>
     </div>

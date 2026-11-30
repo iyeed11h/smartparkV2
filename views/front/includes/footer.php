@@ -14,7 +14,6 @@
         <h4 class="mb16">Compte</h4>
         <?php if (is_logged_in()): ?>
           <a href="<?= url('user-space') ?>">Mon espace</a>
-          <a href="<?= url('family') ?>">Familles</a>
           <a href="<?= url('profile') ?>">Mon profil</a>
           <a href="<?= url('logout') ?>">Déconnexion</a>
         <?php else: ?>

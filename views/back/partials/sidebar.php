@@ -11,7 +11,6 @@
       <a class="admin-link" href="<?= url('admin') ?>"><span class="nav-ico">◫</span> Vue d’ensemble</a>
       <a class="admin-link" href="<?= url('admin/users') ?>"><span class="nav-ico">♙</span> Utilisateurs</a>
       <a class="admin-link" href="<?= url('admin/users/create') ?>"><span class="nav-ico">＋</span> Nouvel utilisateur</a>
-      <a class="admin-link" href="<?= url('admin/families') ?>"><span class="nav-ico">♧</span> Familles (jointure)</a>
     </div>
     <div class="nav-group">
       <span class="nav-group-label">Démonstration</span>
@@ -20,7 +19,6 @@
     <div class="nav-group">
       <span class="nav-group-label">Espaces</span>
       <a class="admin-link" href="<?= url('') ?>"><span class="nav-ico">⌂</span> Retour au site</a>
-      <a class="admin-link" href="<?= url('family') ?>"><span class="nav-ico">♧</span> Module famille</a>
     </div>
   </nav>
 

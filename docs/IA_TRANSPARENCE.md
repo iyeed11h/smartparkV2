@@ -46,7 +46,7 @@ corrigé et testé localement. Elle n'a pas remplacé la réflexion du groupe.
 | Pas de CSRF | `csrf_field()` + `verify_csrf()` sur tous les POST |
 | Doublons (API JSON, ancien SQL) | Supprimés : une seule base PHP (`database.sql`) |
 | Retour de l'ancienne version statique | Restaurée puis intégrée dans la nouvelle arborescence (`views/front/*.html`, `views/back/pages/*.html`, `assets/js/user.*.js`) et servie par `FrontController::legacy()` ; liens `.html` convertis en `?page=legacy/...` |
-| Nouvelle arborescence demandée | `assets/back/{css,js}/vendor`, `config/{Mailer,QrCode,mail.*}`, `controllers/FamilyController.php`, `views/back/{pages,partials}`, `views/front/family*`, `LICENSE` |
+| Nouvelle arborescence demandée | `assets/back/{css,js}/vendor`, `config/{Mailer,mail.*}`, `views/back/{pages,partials}`, `LICENSE` |
 | Agent autorisé dans l'ancien back office JS | Retiré de `auth.js` (`Agent: ['view']`) et garde `Auth.guard(['Admin'])` |
 | Syntaxe | Vérifiée avec `php -l` et `node --check` : 0 erreur |
 

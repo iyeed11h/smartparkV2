@@ -6,7 +6,6 @@ $isAdmin    = has_role(array('Admin'));
 
 $accountUrl   = url($isLoggedIn ? 'user-space' : 'login');
 $accountLabel = $isLoggedIn ? 'Mon espace' : 'Se connecter';
-$familyUrl    = url($isLoggedIn ? 'family' : 'login');
 $teamUrl      = url($isAdmin ? 'admin' : 'admin/login');
 ?>
 <?= flash_html() ?>
@@ -180,17 +179,9 @@ $teamUrl      = url($isAdmin ? 'admin' : 'admin/login');
     <a class="card space-card reveal" href="<?= $accountUrl ?>">
       <div class="space-top"><span class="badge mint">Conducteur</span><span class="space-ico">🚗</span></div>
       <h3>Votre espace personnel</h3>
-      <p class="muted">Réservations, historique, profil et fiches famille. Tout ce qu’il faut pour garer sans chercher.</p>
-      <div class="space-list"><span>✓ Réserver une place</span><span>✓ Suivre ses réservations</span><span>✓ Fiches famille & QR code</span></div>
+      <p class="muted">Réservations, historique et profil. Tout ce qu’il faut pour garer sans chercher.</p>
+      <div class="space-list"><span>✓ Réserver une place</span><span>✓ Suivre ses réservations</span><span>✓ Gestion du profil</span></div>
       <span class="space-cta">Ouvrir mon espace →</span>
-    </a>
-
-    <a class="card space-card reveal" href="<?= $familyUrl ?>">
-      <div class="space-top"><span class="badge violet">Familles</span><span class="space-ico">♧</span></div>
-      <h3>Les fiches famille</h3>
-      <p class="muted">Regroupez les membres, partagez une carte publique et retrouvez tout le monde au même endroit.</p>
-      <div class="space-list"><span>✓ CRUD fiche famille</span><span>✓ Membres & QR code</span><span>✓ Lien public par jeton</span></div>
-      <span class="space-cta">Gérer les familles →</span>
     </a>
 
     <?php if (!$isLoggedIn || $isAdmin): ?>

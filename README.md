@@ -99,10 +99,9 @@ smartpark-html/
 │   ├── database.php       # PDO / MySQL + repli JSON
 │   ├── routes.php         # table des routes ?page= + helpers (url, e, CSRF, rôles, flash)
 │   ├── Mailer.php         # mails simulés -> storage/mail.log
-│   ├── QrCode.php
 │   ├── mail.example.php / mail.local.php
 │   └── lang/{fr,en,ar}.php
-├── controllers/           # Controller, AuthController, AdminController, FrontController, FamilyController
+├── controllers/           # Controller, AuthController, AdminController, FrontController
 ├── models/                # Model.php, UserModel.php
 ├── views/
 │   ├── front/             # vues PHP, includes/ et pages *.html restaurées
@@ -111,15 +110,12 @@ smartpark-html/
 ├── docs/                  # DB_INSTALL, ARCHITECTURE_EXPLICATION, CRITERES_VALIDATION,
 │                          # CONTRIBUTING, PROJECT_BOARD, PREPARATION_VALIDATION,
 │                          # IA_TRANSPARENCE, contributors
-├── storage/               # généré : users.json, families.json, mail.log — jamais commité
+├── storage/               # généré : users.json, mail.log — jamais commité
 ├── index.php              # routeur unique (session, langue, filtre de rôle)
 ├── database.sql
 ├── LICENSE
 └── README.md
 ```
-
-> Le module « famille » (`FamilyController`, `FamilyModel`, `views/front/family*`) est
-> déjà livré et **hors périmètre** de la répartition « gestion des utilisateurs ».
 
 ---
 

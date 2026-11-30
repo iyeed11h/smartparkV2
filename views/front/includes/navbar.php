@@ -30,7 +30,6 @@ function nav_active($key, $current)
       <a class="nav-link" href="<?= $homeUrl ?>#comment-ca-marche">Parcours</a>
       <?php if ($u): ?>
         <a class="nav-link<?= nav_active('user-space', $pageKey) ?>" href="<?= url('user-space') ?>">Mon espace</a>
-        <a class="nav-link<?= nav_active('family', $pageKey) ?>" href="<?= url('family') ?>">Familles</a>
         <a class="nav-link<?= nav_active('profile', $pageKey) ?>" href="<?= url('profile') ?>">Mon profil</a>
       <?php endif; ?>
     </nav>

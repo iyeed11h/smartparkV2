@@ -302,24 +302,6 @@ section[id], [id="demarrer"] { scroll-margin-top: 88px; }
 .profile-list dd { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
 .user-space .card, .bento a.card { text-decoration: none; }
 
-/* ---------- 9. Module famille ---------- */
-.family-card { position: relative; overflow: hidden; }
-.family-card::after {
-  content: '';
-  position: absolute;
-  width: 120px; height: 120px;
-  right: -45px; top: -55px;
-  border-radius: 50%;
-  background: var(--mint);
-  opacity: .07;
-}
-.family-card h3 { font-size: 18px; }
-.family-actions { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
-.qr { background: #fff; border-radius: 12px; padding: 8px; }
-.family-head { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-.family-head h1 { font-size: 36px; }
-.member-list { margin-top: 14px; }
-
 /* ---------- 10. Tableaux ---------- */
 .table { border-radius: 14px; overflow: hidden; }
 .table th { background: rgba(255,255,255,.03); }

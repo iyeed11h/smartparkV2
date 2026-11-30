@@ -6,7 +6,6 @@
       <p class="muted">Inscription publique : le rôle « Conducteur » est attribué automatiquement. Aucun outil d’administration n’est accessible.</p>
       <div class="login-points">
         <span><i>✓</i> Espace personnel immédiat</span>
-        <span><i>✓</i> Fiches famille & QR code</span>
         <span><i>✓</i> Mot de passe haché (bcrypt)</span>
       </div>
     </div>

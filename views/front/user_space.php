@@ -18,7 +18,6 @@
 
   <div class="bento mt32">
     <a class="card" href="<?= url('profile') ?>"><h3>👤 Mon profil</h3><p class="muted">Voir mes informations de compte.</p></a>
-    <a class="card" href="<?= url('family') ?>"><h3>👨‍👩‍👧 Familles</h3><p class="muted">Créer et partager une fiche famille.</p></a>
     <a class="card" href="<?= url('forgot-password') ?>"><h3>🔑 Mot de passe</h3><p class="muted">Demander une réinitialisation.</p></a>
     <a class="card" href="<?= url('logout') ?>"><h3>🚪 Déconnexion</h3><p class="muted">Fermer ma session en sécurité.</p></a>
   </div>

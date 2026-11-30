@@ -30,21 +30,3 @@ INSERT INTO users (id, name, email, password_hash, role, status, created) VALUES
    '$2b$12$fJO43CvX0sQm/k6aIj3kY.MQ2pGZp4vCUIjJI6J3Miri7dq99YyEO',
    'Conducteur', 'Active', '2026-01-10')
 ON DUPLICATE KEY UPDATE id = id;
-
--- Module famille (démo MVC) -------------------------------------------------
-CREATE TABLE IF NOT EXISTS families (
-  id            INT AUTO_INCREMENT PRIMARY KEY,
-  owner_id      INT          NOT NULL DEFAULT 0,
-  owner_name    VARCHAR(120) NOT NULL DEFAULT '',
-  name          VARCHAR(120) NOT NULL,
-  email         VARCHAR(190) DEFAULT NULL,
-  phone         VARCHAR(40)  DEFAULT NULL,
-  address       VARCHAR(190) DEFAULT NULL,
-  members       TEXT         DEFAULT NULL,
-  public_token  VARCHAR(32)  NOT NULL UNIQUE,
-  created       DATE NOT NULL,
-  CONSTRAINT fk_families_owner FOREIGN KEY (owner_id) REFERENCES users(id) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- Jointure users <-> families utilisee dans le front (Mes familles) et le back
--- (Administration > Familles) : voir FamilyModel::allWithOwner() / forUserWithOwner().

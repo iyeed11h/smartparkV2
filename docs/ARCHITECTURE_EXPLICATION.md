@@ -16,7 +16,7 @@ PDO/MySQL avec repli JSON, sessions PHP, et un peu de JavaScript pour la validat
 | Couche | Fichiers | Rôle |
 | --- | --- | --- |
 | Front controller | `index.php` + `config/routes.php` | `?page=...` → contrôleur + rôle requis |
-| Modèles | `models/Model.php`, `UserModel.php`, `FamilyModel.php` | CRUD, auth, hachage, PDO ou JSON |
+| Modèles | `models/Model.php`, `UserModel.php` | CRUD, auth, hachage, PDO ou JSON |
 | Vues | `views/front/*`, `views/back/{layout,pages,partials}` | HTML échappé avec `e()` |
 | Contrôleurs | `controllers/*.php` | Requête, rôle, CSRF, appel modèle, rendu vue |
 
@@ -49,13 +49,6 @@ Ces écrans et la connexion admin partagent la même feuille `assets/front/css/a
 (écran splitté : panneau d’information à gauche, formulaire à droite). Les jetons
 `--auth-*` sont remappés sur le thème clair/sombre par `labtrack.css`.
 
-### Module famille
-
-`FamilyController` appelle `FamilyModel` (PDO ou `storage/families.json`) :
-création d'une fiche, ajout de membres, suppression, et carte publique par jeton
-(`?page=family/public&token=...`) avec QR code (`config/QrCode.php`).
-Les vues sont `views/front/family*.php` et les partiels dans `views/front/family/`.
-
 ---
 
 ## 3. Sécurité
@@ -80,7 +73,6 @@ Les vues sont `views/front/family*.php` et les partiels dans `views/front/family
 | Données | Où |
 | --- | --- |
 | Utilisateurs | `smartpark.users` ou `storage/users.json` |
-| Familles | `smartpark.families` ou `storage/families.json` |
 | Session | `$_SESSION['user']` |
 | Mails simulés | `storage/mail.log` (`config/Mailer.php` + `mail.local.php`) |
 | Erreurs PDO | `storage/db-error.log` |
@@ -90,7 +82,7 @@ Les vues sont `views/front/family*.php` et les partiels dans `views/front/family
 ## 5. Validation
 
 - Client : `assets/front/js/form-validation.js` (`data-rule="required email name password"`).
-- Serveur : `AdminController::saveUser()`, `AuthController::register()`, `FamilyController::save()`.
+- Serveur : `AdminController::saveUser()`, `AuthController::register()`.
 - Back office : `assets/back/js/users.js` (confirmations) et `admin.js` (onglets de la démo statique).
 
 ---
@@ -99,5 +91,4 @@ Les vues sont `views/front/family*.php` et les partiels dans `views/front/family
 
 - Paiement simulé ; mails non envoyés (écrits dans `storage/mail.log`).
 - Réinitialisation sans token signé.
-- QR local = visuel de démonstration ; `QrCode::url()` dépend d'un service externe.
 - HTTPS et limitation des tentatives de connexion à prévoir en production.
