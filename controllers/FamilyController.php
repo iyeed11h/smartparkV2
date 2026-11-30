@@ -29,7 +29,7 @@ class FamilyController extends Controller
     {
         $this->requireLogin();
         $id = isset($_GET['id']) ? (string) $_GET['id'] : '';
-        $family = FamilyModel::find($id);
+        $family = FamilyModel::findWithOwner($id);
         if (!$family) {
             set_flash('Fiche famille introuvable.', 'error');
             redirect('family');

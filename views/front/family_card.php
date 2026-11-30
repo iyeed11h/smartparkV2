@@ -5,6 +5,9 @@
   </div>
   <h3 class="mt16"><?= e($f['name']) ?></h3>
   <p class="muted small mt8"><?= e($f['address']) ?> · <?= e($f['phone']) ?></p>
+  <?php if (!empty($f['owner_name'])): ?>
+    <p class="tiny muted mt8">Propriétaire (jointure users) : <strong><?= e($f['owner_name']) ?></strong></p>
+  <?php endif; ?>
   <div class="family-actions flex gap8 wrap">
     <a class="btn sm" href="<?= url('family/view&id=' . rawurlencode($f['id'])) ?>">Voir la fiche →</a>
     <a class="btn outline sm" href="<?= url('family/public&token=' . rawurlencode($f['token'])) ?>">Carte publique</a>

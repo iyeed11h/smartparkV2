@@ -160,6 +160,32 @@ class FamilyModel extends Model
         return $out;
     }
 
+    /** Fiche individuelle avec le nom du proprietaire issu de users (jointure). */
+    public static function findWithOwner($id)
+    {
+        if (db()) {
+            try {
+                $row = self::fetchOne(
+                    'SELECT f.*, u.name AS owner_name_from_user
+                     FROM families f
+                     INNER JOIN users u ON u.id = f.owner_id
+                     WHERE f.id = :id LIMIT 1',
+                    array(':id' => $id)
+                );
+                if ($row) {
+                    $family = self::normalize($row);
+                    if (!empty($row['owner_name_from_user'])) {
+                        $family['owner_name'] = $row['owner_name_from_user'];
+                    }
+                    return $family;
+                }
+            } catch (PDOException $e) {
+                /* Repli : lecture simple ci-dessous. */
+            }
+        }
+        return self::find($id);
+    }
+
     public static function find($id)
     {
         if (db()) {

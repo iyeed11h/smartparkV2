@@ -7,6 +7,9 @@
       <div class="eyebrow">Fiche famille</div>
       <h1><?= e($family['name']) ?></h1>
       <p class="muted mt8"><?= e($family['address']) ?> · <?= e($family['phone']) ?> · <?= e($family['email']) ?></p>
+      <?php if (!empty($family['owner_name'])): ?>
+        <p class="small mt8">Propriétaire (jointure <code>users</code>) : <strong><?= e($family['owner_name']) ?></strong></p>
+      <?php endif; ?>
     </div>
     <div><?= QrCode::svg('smartpark-family:' . $family['token'], 120) ?></div>
   </div>
