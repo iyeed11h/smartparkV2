@@ -50,10 +50,10 @@ $stats     = isset($stats) ? $stats : array('total' => 0);
       <label class="field" style="display:block;margin-bottom:14px">
         <span class="muted" style="display:block;margin-bottom:6px"><?= e($lib) ?><?= $req ? ' *' : '' ?></span>
         <?php if ($type === 'textarea'): ?>
-          <textarea class="input" name="<?= e($key) ?>" rows="3" style="width:100%" <?= $req ? 'required' : '' ?>><?= e($val) ?></textarea>
+          <textarea class="input" name="<?= e($key) ?>" data-validate-field rows="3" style="width:100%" <?= $req ? 'required' : '' ?>><?= e($val) ?></textarea>
         <?php else: ?>
           <input class="input" type="<?= e($type === 'number' ? 'number' : ($type === 'date' ? 'date' : 'text')) ?>"
-                 name="<?= e($key) ?>" value="<?= e($val) ?>" style="width:100%"
+                 name="<?= e($key) ?>" data-validate-field value="<?= e($val) ?>" style="width:100%"
                  <?= $req ? 'required' : '' ?> <?= $type === 'number' ? 'min="1"' : '' ?>>
         <?php endif; ?>
       </label>
@@ -90,3 +90,4 @@ $stats     = isset($stats) ? $stats : array('total' => 0);
   </table>
   <?php endif; ?>
 </div>
+<script src="<?= url('assets/js/module.validation.js') ?>"></script>
