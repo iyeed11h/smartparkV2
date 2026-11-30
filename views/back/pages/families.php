@@ -20,10 +20,10 @@
   <div class="divider"></div>
   <div class="table-wrap">
     <table id="families-table">
-      <thead><tr><th>ID</th><th>Fiche</th><th>Propriétaire (jointure)</th><th>Membres</th><th>Contact</th><th>Créée le</th><th>Carte publique</th></tr></thead>
+      <thead><tr><th>ID</th><th>Fiche</th><th>Propriétaire (jointure)</th><th>Membres</th><th>Contact</th><th>Créée le</th><th>Carte publique</th><th>Actions</th></tr></thead>
       <tbody>
       <?php if (empty($families)): ?>
-        <tr><td colspan="7" class="table-empty">Aucune fiche famille pour le moment.</td></tr>
+        <tr><td colspan="8" class="table-empty">Aucune fiche famille pour le moment.</td></tr>
       <?php endif; ?>
       <?php foreach ($families as $f): ?>
         <tr>
@@ -39,6 +39,14 @@
             <?php else: ?>
               <span class="muted">—</span>
             <?php endif; ?>
+          </td>
+          <td class="flex gap8 wrap">
+            <a class="btn outline sm" href="<?= url('admin/families/edit&id=' . rawurlencode($f['id'])) ?>">Modifier</a>
+            <form method="post" action="<?= url('admin/families/delete') ?>" onsubmit="return confirm('Supprimer cette fiche ?');">
+              <?= csrf_field() ?>
+              <input type="hidden" name="id" value="<?= e($f['id']) ?>">
+              <button class="btn ghost sm" type="submit">Supprimer</button>
+            </form>
           </td>
         </tr>
       <?php endforeach; ?>

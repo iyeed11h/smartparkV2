@@ -63,6 +63,56 @@ class FamilyController extends Controller
         ));
     }
 
+    /** Formulaire d'édition (U du CRUD front). */
+    public function edit()
+    {
+        $this->requireLogin();
+        $id = isset($_GET['id']) ? (string) $_GET['id'] : '';
+        $family = FamilyModel::findWithOwner($id);
+        if (!$family) {
+            set_flash('Fiche famille introuvable.', 'error');
+            redirect('family');
+        }
+        if ((string) $family['owner_id'] !== (string) current_user()['id'] && !has_role(array('Admin'))) {
+            set_flash('Accès refusé à cette fiche.', 'error');
+            redirect('family');
+        }
+        $this->page('views/front/family.php', array(
+            'title'    => 'Modifier la famille — SmartPark',
+            'families' => FamilyModel::forUserWithOwner(current_user()['id']),
+            'stats'    => FamilyModel::stats(),
+            'showForm' => true,
+            'editing'  => $family,
+            'error'    => '',
+        ));
+    }
+
+    /** Traitement de l'édition avec validation PHP et CSRF. */
+    public function update()
+    {
+        $this->requireLogin();
+        $this->checkCsrf();
+        $id = isset($_POST['id']) ? (string) $_POST['id'] : '';
+        $family = FamilyModel::find($id);
+        if (!$family || ((string) $family['owner_id'] !== (string) current_user()['id'] && !has_role(array('Admin')))) {
+            set_flash('Accès refusé à cette fiche.', 'error');
+            redirect('family');
+        }
+        $email = trim($this->post('email'));
+        if ($this->post('name') === '' || ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL))) {
+            set_flash('Nom requis et e-mail invalide.', 'error');
+            redirect('family/edit&id=' . rawurlencode($id));
+        }
+        $updated = FamilyModel::update($id, array(
+            'name'    => $this->post('name'),
+            'email'   => $email,
+            'phone'   => $this->post('phone'),
+            'address' => $this->post('address'),
+        ));
+        set_flash($updated ? 'Fiche famille mise à jour.' : 'Mise à jour impossible.', $updated ? 'success' : 'error');
+        redirect($updated ? 'family/view&id=' . rawurlencode($id) : 'family/edit&id=' . rawurlencode($id));
+    }
+
     public function save()
     {
         $this->requireLogin();
@@ -74,6 +124,16 @@ class FamilyController extends Controller
             'phone'   => $this->post('phone'),
             'address' => $this->post('address'),
         );
+        if ($data['email'] !== '' && !filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
+            $this->page('views/front/family.php', array(
+                'title'    => 'Nouvelle famille — SmartPark',
+                'families' => FamilyModel::forUserWithOwner(current_user()['id']),
+                'stats'    => FamilyModel::stats(),
+                'showForm' => true,
+                'error'    => 'Adresse e-mail invalide.',
+            ));
+            return;
+        }
         if ($data['name'] === '') {
             $this->page('views/front/family.php', array(
                 'title'    => 'Nouvelle famille — SmartPark',

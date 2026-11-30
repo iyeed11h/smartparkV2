@@ -52,6 +52,49 @@ class AdminController extends Controller
         ));
     }
 
+    /** Édition d'une famille depuis le back office (CRUD des 2 entités). */
+    public function editFamily()
+    {
+        $id = isset($_GET['id']) ? (string) $_GET['id'] : '';
+        $family = FamilyModel::findWithOwner($id);
+        if (!$family) {
+            set_flash('Fiche famille introuvable.', 'error');
+            redirect('admin/families');
+        }
+        $this->backLayout('views/back/pages/family_form.php', array(
+            'title'  => 'Modifier la famille — SmartPark',
+            'family' => $family,
+            'error'  => '',
+        ));
+    }
+
+    public function updateFamily()
+    {
+        $this->checkCsrf();
+        $id = $this->post('id');
+        $email = trim($this->post('email'));
+        if ($this->post('name') === '' || ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL))) {
+            set_flash('Nom requis et e-mail invalide.', 'error');
+            redirect('admin/families/edit&id=' . rawurlencode($id));
+        }
+        $updated = FamilyModel::update($id, array(
+            'name'    => $this->post('name'),
+            'email'   => $email,
+            'phone'   => $this->post('phone'),
+            'address' => $this->post('address'),
+        ));
+        set_flash($updated ? 'Fiche famille mise à jour.' : 'Mise à jour impossible.', $updated ? 'success' : 'error');
+        redirect('admin/families');
+    }
+
+    public function deleteFamily()
+    {
+        $this->checkCsrf();
+        $removed = FamilyModel::remove($this->post('id'));
+        set_flash($removed ? 'Fiche famille supprimée.' : 'Suppression impossible.', $removed ? 'success' : 'error');
+        redirect('admin/families');
+    }
+
     public function userForm()
     {
         $id = isset($_GET['id']) ? (string) $_GET['id'] : '';

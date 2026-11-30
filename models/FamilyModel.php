@@ -254,6 +254,40 @@ class FamilyModel extends Model
         return self::normalize($row);
     }
 
+    /** Mise à jour (U du CRUD) d'une fiche famille. */
+    public static function update($id, $data)
+    {
+        $family = self::find($id);
+        if (!$family) {
+            return null;
+        }
+        $row = array(
+            'name'    => trim(isset($data['name']) ? $data['name'] : ''),
+            'email'   => trim(isset($data['email']) ? $data['email'] : ''),
+            'phone'   => trim(isset($data['phone']) ? $data['phone'] : ''),
+            'address' => trim(isset($data['address']) ? $data['address'] : ''),
+        );
+        if ($row['name'] === '') {
+            return null;
+        }
+        if (db()) {
+            self::run(
+                'UPDATE families SET name = :name, email = :email, phone = :phone, address = :address WHERE id = :id',
+                array(':name' => $row['name'], ':email' => $row['email'],
+                      ':phone' => $row['phone'], ':address' => $row['address'], ':id' => $id)
+            );
+        } else {
+            $list = self::load();
+            foreach ($list as $i => $r) {
+                if ((string) $r['id'] === (string) $id) {
+                    foreach ($row as $k => $v) { $list[$i][$k] = $v; }
+                }
+            }
+            self::save($list);
+        }
+        return self::find($id);
+    }
+
     public static function addMember($id, $data)
     {
         $family = self::find($id);
