@@ -27,6 +27,14 @@ function smartpark_routes()
         'admin/users/delete'  => array('AdminController', 'deleteUser',   array('Admin')),
         'admin/users/toggle'  => array('AdminController', 'toggleUser',   array('Admin')),
 
+        'recherche'           => array('ParkingController', 'search',       null),
+        'parking'             => array('ParkingController', 'show',         null),
+        /* CRUD Parking : front (propriétaire) + back office (Admin). */
+        'parkings/manage'      => array('ParkingController', 'manage',      array('Admin', 'Agent', 'Conducteur')),
+        'parkings/save'        => array('ParkingController', 'save',        array('Admin', 'Agent', 'Conducteur')),
+        'parkings/delete'      => array('ParkingController', 'delete',      array('Admin', 'Agent', 'Conducteur')),
+        'admin/parkings'       => array('ParkingController', 'adminManage', array('Admin')),
+
         /* Ancienne version statique (démo), servie par FrontController::legacy() */
         'legacy/index'        => array('FrontController', 'legacy', null),
         'legacy/login'        => array('FrontController', 'legacy', null),
