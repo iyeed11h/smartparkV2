@@ -4,9 +4,10 @@ Application web de parking intelligent à Tunis, **uniquement en MVC PHP** :
 front office (utilisateur) / back office (administrateur), sessions PHP, mots de
 passe hachés (bcrypt), rôles, CRUD utilisateurs et contrôle d'accès centralisé.
 
-> **État du dépôt** : ce README décrit l'application **cible**. Pour l'instant, `main`
-> contient le socle initial et le module **02 · security-sessions**. Les autres modules
-> sont en cours d'intégration (tableau d'avancement en §5).
+> **État du dépôt** : les **6 modules métiers sont intégrés dans `main`** (parking,
+> réservation/paiement, services, abonnement, véhicules, avis/réclamations). Chaque
+> module expose un CRUD complet lié à `users` par jointure, en front office et en back
+> office (voir §5 et [`docs/REGLES_METIER.md`](docs/REGLES_METIER.md)).
 
 ---
 
@@ -64,7 +65,13 @@ configuration supplémentaire n'est requise.
 | Connexion utilisateur | `index.php?page=login` |
 | Connexion admin | `index.php?page=admin/login` |
 | Gestion des utilisateurs (Admin seulement) | `index.php?page=admin/users` |
+| Modules d'un utilisateur connecté | `index.php?page=user-space` |
+| CRUD d'un module (ex. services) | `index.php?page=service/manage` |
+| CRUD du même module en back office | `index.php?page=admin/service` |
 | Déconnexion front + back | `index.php?page=logout` |
+
+> Les modules sont **invisibles pour un visiteur** : toute route métier exige une
+> session (`Admin`, `Agent` ou `Conducteur`).
 
 
 
@@ -141,14 +148,25 @@ HTTPS et journalisation à prévoir pour la production.
 
 | # | Module | Responsable | Branche | État sur `main` |
 | --- | --- | --- | --- | --- |
-| 1 | `user-database` | Adem | `feature/user-database` |
-| 2 | `security-sessions` | Iyeed | `feature/security-sessions` |
-| 3 | `user-auth` | Maamoun | `feature/user-auth` |
-| 4 | `user-profile` | Amen | `feature/user-profile` | 
-| 5 | `user-backoffice` | **Youcef Khoufy** | `feature/user-backoffice` | 
-| 6 | `user-validation` | Aziz | `feature/user-validation` |
+| 1 | Parking | Maamoun | `01-Maamoun-Parking` | ✅ fusionné (`2622d7a`) |
+| 2 | Réservation / Paiement | Aziz | `02-Aziz-Reservation-Paiement` | ✅ fusionné (`5e072a1`) |
+| 3 | Services | Iyeed | `03-Iyeed-Services` | ✅ fusionné (`5d0e5ab`) |
+| 4 | Abonnement | Adem | `04-Adem-Abonnement` | ✅ fusionné (`9d45230`) |
+| 5 | Véhicules | Amen Allah | `05-AmenAllah-Vehicules` | ✅ fusionné (`11ee37d`) |
+| 6 | Avis / Réclamations | Youcef | `06-Youcef-Avis-Reclamations` | ✅ fusionné (`1106bf5`) |
 
-Ordre de fusion : `database → security → auth → profile → backoffice → validation`.
+Chaque module suit le même contrat :
+
+- **deux entités liées** : `users` et `<module>_records`, jointure `user_id → users.id`
+  (`INNER JOIN users` dans `ModuleCrudModel::allWithOwner()` / `forUserWithOwner()`) ;
+- **CRUD complet** en front office (`?page=<module>/manage`) et en back office
+  (`?page=admin/<module>`, Admin seulement) ;
+- **validation** HTML5 + JavaScript (`assets/js/module.validation.js`) + PHP
+  (`<Module>RecordModel::validate()`) ;
+- **règle métier** de suppression (`<Module>RecordModel::canDelete()`) et contrôle de
+  propriété (`ModuleCrudController::owned()`).
+
+Détail des règles : [`docs/REGLES_METIER.md`](docs/REGLES_METIER.md).
 
 Règles Git (Git Bash) :
 
