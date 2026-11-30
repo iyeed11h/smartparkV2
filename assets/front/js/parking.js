@@ -127,7 +127,7 @@ document.getElementById('continue').addEventListener('click', function () {
     duration: selectedDuration,
     hours: hoursCount()
   });
-  window.location.href = 'index.php?page=legacy/paiement?' + params.toString();
+  window.location.href = '?page=paiement&' + params.toString();
 });
 
 drawSpots();
