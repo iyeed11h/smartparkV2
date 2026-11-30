@@ -28,6 +28,12 @@ function smartpark_routes()
         'admin/users/toggle'  => array('AdminController', 'toggleUser',   array('Admin')),
 
         'services'            => array('ServicesController', 'index',        null),
+        /* CRUD Service : front (propriétaire) + back office (Admin). */
+        'service/manage'      => array('ServicesController', 'manage',      array('Admin', 'Agent', 'Conducteur')),
+        'service/save'        => array('ServicesController', 'save',        array('Admin', 'Agent', 'Conducteur')),
+        'service/delete'      => array('ServicesController', 'delete',      array('Admin', 'Agent', 'Conducteur')),
+        'admin/service'       => array('ServicesController', 'adminManage', array('Admin')),
+
         /* Ancienne version statique (démo), servie par FrontController::legacy() */
         'legacy/index'        => array('FrontController', 'legacy', null),
         'legacy/login'        => array('FrontController', 'legacy', null),

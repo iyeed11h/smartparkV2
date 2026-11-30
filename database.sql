@@ -18,6 +18,19 @@ CREATE TABLE IF NOT EXISTS users (
   created       DATE NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Module Services (Iyeed) : entité liée à users via user_id.
+CREATE TABLE IF NOT EXISTS service_records (
+  id        INT AUTO_INCREMENT PRIMARY KEY,
+  user_id   INT NOT NULL,
+  name      VARCHAR(120) NOT NULL,
+  category  VARCHAR(40) NOT NULL,
+  price     DECIMAL(8,2) NOT NULL,
+  duration  VARCHAR(40) NOT NULL,
+  CONSTRAINT fk_service_records_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+INSERT IGNORE INTO service_records (id, user_id, name, category, price, duration) VALUES
+  (1, 1, 'Lavage véhicule', 'Entretien', 12.00, '30 min');
+
 -- Comptes de démonstration (mots de passe hachés avec bcrypt coût 12)
 INSERT INTO users (id, name, email, password_hash, role, status, created) VALUES
   (1, 'Admin SmartPark', 'admin@smartpark.tn',

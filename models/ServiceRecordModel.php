@@ -1,0 +1,53 @@
+<?php
+/**
+ * models/ServiceRecordModel.php — entité CRUD du module Service.
+ * Deux entités liées : service_records.user_id -> users.id (jointure SQL).
+ */
+require_once __DIR__ . '/ModuleCrudModel.php';
+
+class ServiceRecordModel extends ModuleCrudModel
+{
+    protected static $table = 'service_records';
+    protected static $jsonFile = 'service_records';
+
+    protected static $fields = array(
+        'name' => array('label' => 'Nom du service', 'type' => 'text', 'required' => true),
+        'category' => array('label' => 'Catégorie', 'type' => 'text', 'required' => true),
+        'price' => array('label' => 'Prix (DT)', 'type' => 'number', 'required' => true),
+        'duration' => array('label' => 'Durée', 'type' => 'text', 'required' => true),
+    );
+
+    protected static function seeds()
+    {
+        return array(
+            array('id' => 1, 'user_id' => 1, 'name' => 'Lavage véhicule', 'category' => 'Entretien', 'price' => 12, 'duration' => '30 min'),
+        );
+    }
+
+    /** Validation serveur : doublage de la validation HTML5 du formulaire. */
+    public static function validate($data, $id = null)
+    {
+        $errors = array();
+        if (mb_strlen(trim(isset($data['name']) ? $data['name'] : '')) < 3) {
+            $errors[] = 'Le nom du service doit contenir au moins 3 caractères.';
+        }
+        if (!in_array(isset($data['category']) ? $data['category'] : '', array('Entretien', 'Énergie', 'Nettoyage'), true)) {
+            $errors[] = 'Catégorie invalide (Entretien, Énergie ou Nettoyage).';
+        }
+        $price = isset($data['price']) ? (float) $data['price'] : 0;
+        if ($price <= 0 || $price > 500) {
+            $errors[] = 'Le prix doit être compris entre 0 et 500 DT.';
+        }
+        if (trim(isset($data['duration']) ? $data['duration'] : '') === '') {
+            $errors[] = 'La durée est obligatoire.';
+        }
+        return $errors;
+    }
+
+    /** Règle métier de suppression. */
+    public static function canDelete($record)
+    {
+        // Règle avancée : les prestations énergie font l'objet d'un contrat, non supprimable.
+        return !isset($record['category']) || $record['category'] !== 'Énergie';
+    }
+}
