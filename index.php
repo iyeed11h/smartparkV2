@@ -32,6 +32,7 @@ require_once __DIR__ . '/controllers/Controller.php';
 require_once __DIR__ . '/controllers/FrontController.php';
 require_once __DIR__ . '/controllers/AuthController.php';
 require_once __DIR__ . '/controllers/AdminController.php';
+require_once __DIR__ . '/controllers/UserController.php';
 require_once __DIR__ . '/controllers/ParkingController.php';
 require_once __DIR__ . '/controllers/ReservationController.php';
 require_once __DIR__ . '/controllers/ServicesController.php';

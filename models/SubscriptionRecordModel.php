@@ -11,10 +11,12 @@ class SubscriptionRecordModel extends ModuleCrudModel
     protected static $jsonFile = 'subscription_records';
 
     protected static $fields = array(
-        'plan' => array('label' => 'Formule', 'type' => 'text', 'required' => true),
-        'price' => array('label' => 'Prix (DT)', 'type' => 'number', 'required' => true),
+        'plan' => array('label' => 'Formule', 'type' => 'select', 'required' => true,
+            'options' => array('Mensuel', 'Trimestriel', 'Annuel')),
+        'price' => array('label' => 'Prix (DT)', 'type' => 'number', 'required' => true, 'min' => 0.01, 'max' => 5000),
         'start' => array('label' => 'Début', 'type' => 'date', 'required' => true),
-        'status' => array('label' => 'Statut', 'type' => 'text', 'required' => true),
+        'status' => array('label' => 'Statut', 'type' => 'select', 'required' => true,
+            'options' => array('Actif', 'Résilié', 'Expiré')),
     );
 
     protected static function seeds()

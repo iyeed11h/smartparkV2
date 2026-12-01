@@ -11,10 +11,12 @@ class ComplaintRecordModel extends ModuleCrudModel
     protected static $jsonFile = 'complaint_records';
 
     protected static $fields = array(
-        'subject' => array('label' => 'Sujet', 'type' => 'textarea', 'required' => true),
-        'parking' => array('label' => 'Parking concerné', 'type' => 'text', 'required' => true),
-        'priority' => array('label' => 'Priorité', 'type' => 'text', 'required' => true),
-        'status' => array('label' => 'Statut', 'type' => 'text', 'required' => true),
+        'subject' => array('label' => 'Sujet', 'type' => 'textarea', 'required' => true, 'minlength' => 8, 'maxlength' => 255),
+        'parking' => array('label' => 'Parking concerné', 'type' => 'text', 'required' => true, 'minlength' => 2, 'maxlength' => 80),
+        'priority' => array('label' => 'Priorité', 'type' => 'select', 'required' => true,
+            'options' => array('Basse', 'Moyenne', 'Haute')),
+        'status' => array('label' => 'Statut', 'type' => 'select', 'required' => true,
+            'options' => array('À traiter', 'En cours', 'Résolu')),
     );
 
     protected static function seeds()

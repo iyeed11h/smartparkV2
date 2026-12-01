@@ -4,14 +4,13 @@ Colonnes : **To do → In progress → In review → Done**.
 
 ## Board GitHub
 
-Le tableau officiel se crée depuis GitHub :
-`https://github.com/iyeed11h/smartparkV2/projects` → **New project** → modèle
-« Board » → colonnes `To do / In progress / In review / Done`.
+Le tableau officiel est sur GitHub :
+`https://github.com/iyeed11h/smartparkV2/projects` → modèle « Board » → colonnes
+`To do / In progress / In review / Done`.
 
-Y glisser les cartes ci-dessous (une carte = une issue ou une ligne du board).
-
-Chaque membre crée ensuite **sa propre vue** (`Vue — Maamoun`, `Vue — Aziz`, …),
-groupée par `Status`, et y écrit ce qu’il a fait, ce qui fonctionne et ce qui reste.
+Le Project Board contient déjà **six vues, une par membre** (`Vue — Maamoun`,
+`Vue — Aziz`, `Vue — Iyeed`, `Vue — Adem`, `Vue — Amen`, `Vue — Youcef`), groupées
+par `Status`. Chaque membre y écrit ce qu’il a fait, ce qui fonctionne et ce qui reste.
 Le détail des filtres, des libellés et des cartes pré-remplies est dans
 [`BOARD_VUES_PAR_MEMBRE.md`](BOARD_VUES_PAR_MEMBRE.md).
 
@@ -28,6 +27,8 @@ Le détail des filtres, des libellés et des cartes pré-remplies est dans
 | Intégration finale (routes, rôles, sidebar, navbar, `database.sql`) | Iyeed | `main` | Done |
 | Validation JS + PHP des formulaires CRUD | Tous | `assets/js/module.validation.js` | Done |
 | Accès aux modules réservé aux utilisateurs connectés | Iyeed | `main` | Done |
+| Module Utilisateurs — MVC dédié (`UserController` + vues `modules/users`) | Iyeed | `main` | Done |
+| Six vues Project Board — une par membre | Tous | Project GitHub | Done |
 
 ## Socle (travaux antérieurs, déjà sur `main`)
 

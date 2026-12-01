@@ -26,7 +26,7 @@ passe hachés (bcrypt), rôles, CRUD utilisateurs et contrôle d'accès centrali
 
 ### XAMPP (recommandé)
 
-1. Copier le dossier dans `C:\xampp\htdocs\smartpark-html`.
+1. Copier le dossier dans `C:\xampp\htdocs\smartpark`.
 2. Démarrer **Apache** et **MySQL**.
 3. Importer [`database.sql`](database.sql) via phpMyAdmin ou en ligne de commande :
 
@@ -34,7 +34,7 @@ passe hachés (bcrypt), rôles, CRUD utilisateurs et contrôle d'accès centrali
    mysql -u root < database.sql
    ```
 
-4. Ouvrir <http://localhost/smartpark-html/>.
+4. Ouvrir <http://localhost/smartpark/>.
 
 ### Serveur PHP intégré (sans XAMPP)
 
@@ -82,9 +82,16 @@ configuration supplémentaire n'est requise.
 | Logout utilisateur | route `logout` dans `config/routes.php` + `AuthController::logout()` (`session_destroy()` et cookie expiré) |
 | Login admin + logout | `controllers/AuthController.php`, `views/back/pages/login.php` |
 | Utilisateur ne voit rien de l'admin | `index.php` (filtre de rôle avant le contrôleur), `AdminController::__construct()`, `views/front/includes/{navbar,footer}.php`, `views/front/user_space.php` |
-| CRUD | `models/UserModel.php`, `AdminController`, `views/back/pages/{users,user_form}.php` |
+| CRUD | `models/UserModel.php`, `controllers/UserController.php`, `views/back/modules/users/{manage,form}.php`, `assets/back/js/users.js` |
 | Rôles | `Admin`, `Agent`, `Conducteur` — matrice dans `config/routes.php` (`has_role()`, `can()`, `permissions_matrix()`) |
+| Validation | client (`assets/back/js/users.js`) + serveur (`UserModel::validate()`) |
 | Sécurité | bcrypt, PDO préparé, `session_regenerate_id()`, CSRF, `e()`, hash jamais exposé |
+
+La **gestion des utilisateurs** possède sa propre architecture MVC, comme les six
+modules métiers : `UserController` (Admin uniquement), `UserModel` (CRUD + validation)
+et des vues dédiées `views/back/modules/users/`. Règles serveur : e-mail unique,
+nom 3–80, rôle et statut fermés, mot de passe ≥ 6 caractères avec confirmation,
+impossible de se retirer son rôle Admin ou de désactiver/supprimer son propre compte.
 
 > Un Conducteur ou un Agent qui tape directement `index.php?page=admin/users` est
 > redirigé vers `index.php?page=admin/login` : aucune donnée utilisateur ne lui est
@@ -95,29 +102,29 @@ configuration supplémentaire n'est requise.
 ## 3. Structure
 
 ```text
-smartpark-html/
+smartpark/
 ├── assets/
 │   ├── front/   # css/{style,app,auth}.css, js/ (validation + pages parking, recherche,
 │   │            #   réservations, paiement, véhicules, services, abonnement, avis, login), images/
 │   ├── back/    # css/{style,labtrack}.css + vendor/bootstrap.min.css,
 │   │            # js/{admin,users,theme-init}.js + vendor/bootstrap.bundle.min.js
-│   └── js/      # user.model.js, user.view.js, user.controller.js (MVC JS de la 1re version)
+│   └── js/      # module.validation.js (6 modules) + MVC JS des pages statiques historiques
 ├── config/
 │   ├── database.php       # PDO / MySQL + repli JSON
-│   ├── routes.php         # table des routes ?page= + helpers (url, e, CSRF, rôles, flash)
+│   ├── routes.php         # routes ?page= + helpers (url, e, CSRF, rôles, flash, attributs de validation)
 │   ├── Mailer.php         # mails simulés -> storage/mail.log
 │   ├── mail.example.php / mail.local.php
 │   └── lang/{fr,en,ar}.php
-├── controllers/           # Controller, AuthController, AdminController, FrontController
-├── models/                # Model.php, UserModel.php, ModuleCrudModel.php + modèles de module
+├── controllers/           # Controller, Auth, Admin, Front, User, ModuleCrud + 6 contrôleurs de module
+├── models/                # Model, UserModel, ModuleCrudModel + 6 *RecordModel
 ├── views/
-│   ├── front/             # vues PHP, includes/ et pages *.html restaurées
-│   └── back/              # layout.php, pages/{login,dashboard,users,user_form}.php,
-│                          # pages/{admin,users}.html, partials/
+│   ├── front/             # layout, pages PHP, modules/<module>/manage.php + partials _form/_table
+│   └── back/              # layout, pages/{login,dashboard}.php,
+│                          # modules/<module>/manage.php, modules/users/{manage,form}.php, partials/
 ├── docs/                  # DB_INSTALL, ARCHITECTURE_EXPLICATION, CRITERES_VALIDATION,
-│                          # CONTRIBUTING, PROJECT_BOARD, PREPARATION_VALIDATION,
-│                          # IA_TRANSPARENCE, contributors
-├── storage/               # généré : users.json, mail.log — jamais commité
+│                          # REGLES_METIER, CONTRIBUTING, PROJECT_BOARD, BOARD_VUES_PAR_MEMBRE,
+│                          # PREPARATION_VALIDATION, IA_TRANSPARENCE, contributors
+├── storage/               # généré : users.json, <module>_records.json, mail.log — jamais commité
 ├── index.php              # routeur unique (session, langue, filtre de rôle)
 ├── database.sql
 ├── LICENSE
@@ -133,11 +140,11 @@ smartpark-html/
 - [`docs/CRITERES_VALIDATION.md`](docs/CRITERES_VALIDATION.md) — correspondance avec la grille.
 - [`docs/REGLES_METIER.md`](docs/REGLES_METIER.md) — jointure `users`, validation et règles par module.
 - [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) / [`docs/PROJECT_BOARD.md`](docs/PROJECT_BOARD.md) — branches et suivi.
+- [`docs/BOARD_VUES_PAR_MEMBRE.md`](docs/BOARD_VUES_PAR_MEMBRE.md) — contenu des six vues du Project Board.
 - [`docs/PREPARATION_VALIDATION.md`](docs/PREPARATION_VALIDATION.md) — questions/réponses pour la soutenance.
 - [`docs/IA_TRANSPARENCE.md`](docs/IA_TRANSPARENCE.md) — usage de l'IA générative.
 
-Les fichiers `docs/*` et `database.sql` arrivent sur `main` au fur et à mesure des
-fusions (voir §5) : un lien peut être indisponible tant que son module n'est pas intégré.
+Tous les documents `docs/*` et `database.sql` sont présents sur `main`.
 
 **Limites assumées** : paiement et mails simulés, réinitialisation sans token signé,
 HTTPS et journalisation à prévoir pour la production.
@@ -161,10 +168,14 @@ Chaque module suit le même contrat :
   (`INNER JOIN users` dans `ModuleCrudModel::allWithOwner()` / `forUserWithOwner()`) ;
 - **CRUD complet** en front office (`?page=<module>/manage`) et en back office
   (`?page=admin/<module>`, Admin seulement) ;
-- **validation** HTML5 + JavaScript (`assets/js/module.validation.js`) + PHP
-  (`<Module>RecordModel::validate()`) ;
+- **validation** HTML5 (`required`, `minlength`, `maxlength`, `pattern`, `min`, `max`,
+  `data-future` générés par `module_field_attributes()`) + JavaScript
+  (`assets/js/module.validation.js`) + PHP (`<Module>RecordModel::validate()`) ;
 - **règle métier** de suppression (`<Module>RecordModel::canDelete()`) et contrôle de
   propriété (`ModuleCrudController::owned()`).
+
+La gestion des utilisateurs suit le même découpage MVC : `UserController` +
+`UserModel::validate()` + `views/back/modules/users/` + `assets/back/js/users.js`.
 
 Détail des règles : [`docs/REGLES_METIER.md`](docs/REGLES_METIER.md).
 

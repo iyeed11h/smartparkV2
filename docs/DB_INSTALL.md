@@ -4,7 +4,7 @@
 
 1. Installer XAMPP (<https://www.apachefriends.org/>).
 2. Ouvrir le panneau de contrôle et démarrer **Apache** + **MySQL**.
-3. Copier `smartpark-html` dans `C:\xampp\htdocs\smartpark-html`.
+3. Copier le dossier `smartpark` dans `C:\xampp\htdocs\smartpark`.
 
 ## 2. Créer la base
 
@@ -19,8 +19,10 @@
 mysql -u root < database.sql
 ```
 
-Le script crée la base `smartpark`, la table `users` et 3 comptes de démonstration
-dont les mots de passe sont des hash bcrypt.
+Le script crée la base `smartpark`, la table `users`, les **6 tables de modules**
+(`parking_records`, `reservation_records`, `service_records`, `subscription_records`,
+`vehicle_records`, `complaint_records`), leurs clés étrangères `user_id → users.id`,
+et 3 comptes de démonstration dont les mots de passe sont des hash bcrypt.
 
 ## 3. Configuration (optionnelle)
 
@@ -42,9 +44,10 @@ $env:SMARTPARK_DB_USER = "smartpark_user"
 
 ## 4. Tester
 
-- <http://localhost/smartpark-html/> → accueil MVC
-- <http://localhost/smartpark-html/index.php?page=admin/login> → connexion admin
-- <http://localhost/smartpark-html/index.php?page=admin/users> → CRUD (Admin seulement)
+- <http://localhost/smartpark/> → accueil MVC
+- <http://localhost/smartpark/index.php?page=admin/login> → connexion admin
+- <http://localhost/smartpark/index.php?page=admin/users> → module Utilisateurs (Admin seulement)
+- <http://localhost/smartpark/index.php?page=service/manage> → CRUD d'un module (connecté)
 
 Si MySQL n'est pas démarré, l'application bascule automatiquement sur
 `storage/users.json` (mode démo). Le journal `storage/db-error.log` contient

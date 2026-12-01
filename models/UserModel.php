@@ -163,6 +163,71 @@ class UserModel extends Model
         return $u ? public_user($u) : null;
     }
 
+    /* ---------------------------- VALIDATION ----------------------------- */
+
+    /**
+     * Validation serveur du formulaire de gestion des utilisateurs.
+     * Miroir de assets/back/js/users.js : le PHP reste la source de vérité.
+     *
+     * @param array       $data name, email, role, status, password, password_confirm
+     * @param string|null $id   identifiant en modification (null en création)
+     * @return array liste des erreurs (vide si tout est valide)
+     */
+    public static function validate($data, $id = null)
+    {
+        $errors = array();
+        $name  = trim(isset($data['name']) ? (string) $data['name'] : '');
+        $email = strtolower(trim(isset($data['email']) ? (string) $data['email'] : ''));
+        $role  = isset($data['role']) ? (string) $data['role'] : '';
+        $status = isset($data['status']) ? (string) $data['status'] : '';
+        $password = isset($data['password']) ? (string) $data['password'] : '';
+        $confirm  = isset($data['password_confirm']) ? (string) $data['password_confirm'] : '';
+
+        if (mb_strlen($name) < 3) {
+            $errors[] = 'Le nom doit contenir au moins 3 caractères.';
+        }
+        if (mb_strlen($name) > 80) {
+            $errors[] = 'Le nom ne doit pas dépasser 80 caractères.';
+        }
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $errors[] = 'Adresse e-mail invalide.';
+        } else {
+            $exists = self::findByEmail($email);
+            if ($exists && (string) $exists['id'] !== (string) $id) {
+                $errors[] = 'Cet e-mail est déjà utilisé par un autre compte.';
+            }
+        }
+        if (!in_array($role, array('Admin', 'Agent', 'Conducteur'), true)) {
+            $errors[] = 'Rôle invalide : Admin, Agent ou Conducteur.';
+        }
+        if (!in_array($status, array('Active', 'Inactive'), true)) {
+            $errors[] = 'Statut invalide : Active ou Inactive.';
+        }
+
+        $creating = $id === null || (string) $id === '';
+        if ($creating || $password !== '') {
+            if (strlen($password) < 6) {
+                $errors[] = 'Le mot de passe doit contenir au moins 6 caractères.';
+            }
+            if ($password !== $confirm) {
+                $errors[] = 'Les deux mots de passe ne correspondent pas.';
+            }
+        }
+
+        /* Un admin ne peut pas se retirer lui-même ses droits ni se désactiver. */
+        $me = current_user();
+        if ($me && (string) $me['id'] === (string) $id) {
+            if ($role !== 'Admin') {
+                $errors[] = 'Vous ne pouvez pas retirer votre propre rôle Admin.';
+            }
+            if ($status !== 'Active') {
+                $errors[] = 'Vous ne pouvez pas désactiver votre propre compte.';
+            }
+        }
+
+        return $errors;
+    }
+
     /* ------------------------------ CREATE ------------------------------- */
 
     /**

@@ -10,10 +10,15 @@ Correspondance entre les exigences et les fichiers livrés.
 
 | Opération | Fichier |
 | --- | --- |
-| Create | `UserModel::create()` via `AdminController::saveUser()` |
-| Read | `UserModel::all()/find()/findByEmail()`, `views/back/pages/users.php` |
-| Update | `UserModel::update()` (rôle, statut, mot de passe) |
-| Delete | `UserModel::remove()` (dernier administrateur protégé) |
+| Create | `UserModel::create()` via `UserController::save()` |
+| Read | `UserModel::all()/find()/findByEmail()`, `views/back/modules/users/manage.php` |
+| Update | `UserModel::update()` (rôle, statut, mot de passe) via `UserController::save()` |
+| Delete | `UserModel::remove()` (dernier administrateur protégé) via `UserController::delete()` |
+| Toggle statut | `UserModel::toggleStatus()` via `UserController::toggle()` |
+| Validation | `UserModel::validate()` + `assets/back/js/users.js` |
+
+Le module Utilisateurs a donc son propre MVC (`UserController`, `UserModel`,
+`views/back/modules/users/`), distinct du dashboard `AdminController`.
 
 **Deux entités liées par une jointure** : chaque module possède une table avec
 `user_id` → `users.id` et une requête `INNER JOIN users` (`ModuleCrudModel::allWithOwner()`).
@@ -23,12 +28,15 @@ La jointure est visible dans le front (colonnes « Auteur ») et le back
 ### 1.2 Rôles et opérations métiers — 10 pts
 
 - Rôles : `Admin`, `Agent`, `Conducteur` — `permissions_matrix()` dans `config/routes.php`.
-- Back office strictement **Admin** (`index.php`, `AdminController::__construct()`).
+- Back office strictement **Admin** (`index.php`, `AdminController::__construct()`,
+  `UserController::__construct()`, `ModuleCrudController`).
 - Inscription publique (`AuthController::register()`) → rôle forcé `Conducteur`.
-- Activer/désactiver, changer rôle, réinitialiser MDP depuis `views/back/pages/users.php`.
+- Activer/désactiver, changer rôle, réinitialiser MDP depuis
+  `views/back/modules/users/manage.php` et `form.php`.
 - Scripts : `assets/back/js/users.js`, `assets/back/js/admin.js`.
 - SOCLE des modules : `models/ModuleCrudModel.php`, `controllers/ModuleCrudController.php`,
-  vues génériques front/back, `assets/js/module.validation.js`.
+  vues dédiées par module + partials `_form.php` / `_table.php`,
+  `assets/js/module.validation.js`.
 
 ### 1.3 Sécurité, sessions, contrôle d'accès — 12 pts
 
@@ -60,8 +68,10 @@ et `docs/REGLES_METIER.md` (socle CRUD partagé, jointure `users`, règles par m
 
 | Côté | Fichier |
 | --- | --- |
-| Client | `assets/front/js/form-validation.js` (`data-rule`) + `assets/js/module.validation.js` (`data-module-form`) |
-| Serveur | `AdminController::saveUser()`, `AuthController::register()`, `<Module>RecordModel::validate()` |
+| Client auth | `assets/front/js/form-validation.js` (`data-rule`) |
+| Client modules | attributs HTML5 générés par `module_field_attributes()` + `assets/js/module.validation.js` (`data-module-form`) |
+| Client utilisateurs | `assets/back/js/users.js` (nom, e-mail, rôle/statut, mot de passe + confirmation) |
+| Serveur | `UserModel::validate()`, `AuthController::register()`, `<Module>RecordModel::validate()` |
 | Règles métiers | `<Module>RecordModel::canDelete()` — détail dans `docs/REGLES_METIER.md` |
 
 ### 2.2 Intégration, stabilité, UX — 15 pts
@@ -76,7 +86,8 @@ et `docs/REGLES_METIER.md` (socle CRUD partagé, jointure `users`, règles par m
 ## 3. Engagement & processus — 20 pts
 
 - Une branche par module (`CONTRIBUTING.md`).
-- Project Board : To do → In progress → In review → Done (`PROJECT_BOARD.md`).
+- Project Board : six vues, une par membre, avec les colonnes
+  To do → In progress → In review → Done (`PROJECT_BOARD.md`, `BOARD_VUES_PAR_MEMBRE.md`).
 - README complet : installation, configuration, comptes démo, arborescence.
 
 ---

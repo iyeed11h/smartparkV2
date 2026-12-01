@@ -80,7 +80,8 @@ Pour chaque carte, trois lignes suffisent :
 | Done | CRUD Services + jointure | `ServiceRecordModel`, `service_records` | `?page=service/manage` et `?page=admin/service` | — |
 | Done | Validation + règle métier | validation JS/PHP, `canDelete()` | prix 0–500 ; prestation Énergie non supprimable | — |
 | Done | Intégration `main` | routes, rôles, sidebar/navbar, `database.sql`, docs | 7 CRUD, 12/12 routes testées, `php -l` 0 erreur | — |
-| In progress | Vues board par membre | ce document + libellés | chaque membre peut remplir sa vue | Finaliser les captures |
+| Done | Module Utilisateurs MVC | `UserController`, `UserModel::validate()`, `views/back/modules/users/` | `?page=admin/users`, création/édition/suppression testées | — |
+| Done | Vues board par membre | ce document + libellés | 6 vues créées, une par membre | — |
 | To do | Démo orale | préparation des 3 phrases | — | Répéter la démonstration |
 
 **Texte de carte :**

@@ -7,6 +7,10 @@ son propre contrôleur (`*Controller`) et ses propres vues dédiées :
 `views/front/modules/<module>/manage.php` et `views/back/modules/<module>/manage.php`.
 Ces vues composent des partials CRUD communs, sans partager une vue unique entre modules.
 
+La **gestion des utilisateurs** suit exactement le même principe, avec son propre
+contrôleur (`controllers/UserController.php`), son modèle (`models/UserModel.php`) et
+ses vues (`views/back/modules/users/{manage,form}.php`), sans passer par `AdminController`.
+
 ---
 
 ## 1. Règles globales
@@ -16,8 +20,8 @@ Ces vues composent des partials CRUD communs, sans partager une vue unique entre
 | Deux entités liées | `<Module>RecordModel.user_id` → `users.id` | Jointure SQL `INNER JOIN users` dans `allWithOwner()` et `forUserWithOwner()` |
 | Propriété des données | `ModuleCrudController::owned()` | Un conducteur ne modifie/supprime que ses lignes ; un Admin peut tout faire |
 | Création attribuée au compte courant | `ModuleCrudModel::create()` | `user_id` pris dans la session, jamais dans le formulaire |
-| Validation HTML5 | `required`, `type=number`, `min` dans les vues | Premier filtre dans le navigateur |
-| Validation JavaScript | `assets/js/module.validation.js` (`data-module-form`) | Miroir client : champs requis et valeurs numériques > 0 |
+| Validation HTML5 | `required`, `minlength`, `maxlength`, `pattern`, `min`, `max`, `data-future` via `module_field_attributes()` | Premier filtre dans le navigateur |
+| Validation JavaScript | `assets/js/module.validation.js` (`data-module-form`) | Miroir client : requis, longueurs, regex, bornes numériques et date future |
 | Validation PHP | `<Module>RecordModel::validate()` | Autoritaire : erreurs ré-affichées dans la vue avec les valeurs saisies |
 | CSRF | `csrf_field()` + `Controller::checkCsrf()` | Tout POST est vérifié avant écriture |
 | Requêtes préparées | `Model::fetchAll()/fetchOne()/run()` | Aucune concaténation de valeur utilisateur dans le SQL |
@@ -36,6 +40,20 @@ ORDER BY r.id DESC;
 ---
 
 ## 2. Règles par module
+
+### Module Utilisateurs (CRUD + rôles)
+
+| Élément | Fichier / règle |
+| --- | --- |
+| Contrôleur | `controllers/UserController.php` — `index`, `form`, `save`, `delete`, `toggle` (Admin uniquement) |
+| Modèle | `models/UserModel.php` — `all`, `find`, `create`, `update`, `remove`, `toggleStatus`, `validate` |
+| Vues | `views/back/modules/users/manage.php` (liste, filtres, stats) et `form.php` (création/édition) |
+| Validation client | `assets/back/js/users.js` — nom 3–80, e-mail, rôle/statut fermés, mot de passe ≥ 6 + confirmation |
+| Validation serveur | `UserModel::validate()` — mêmes règles + e-mail unique + protections du compte courant |
+| Tables | `users` ; les six tables de modules pointent vers elle par `user_id` |
+| Règles métier | rôle forcé à `Conducteur` à l'inscription publique ; dernier admin non supprimable ; impossible de se retirer son rôle Admin ou de se désactiver/se supprimer soi-même |
+
+### Les six modules métiers
 
 | Branche / auteur | Entité liée à `users` | Table SQL | Front CRUD | Back office | Validation serveur | Règle métier avancée |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -57,7 +75,9 @@ ORDER BY r.id DESC;
 5. Tenter la suppression : la règle métier peut la refuser ; modifier puis supprimer.
 6. Se connecter avec `admin@smartpark.tn / admin123` et ouvrir `?page=admin/<module>` :
    même CRUD, avec la colonne **Propriétaire (jointure)** et toutes les lignes.
-7. Montrer la table correspondante dans `database.sql` et la contrainte
+7. Ouvrir `?page=admin/users` : créer puis modifier un utilisateur, tester un e-mail en
+   double et la confirmation du mot de passe ; montrer le refus d'auto-rétrogradation.
+8. Montrer la table correspondante dans `database.sql` et la contrainte
    `fk_<table>_user` vers `users(id)`.
 
 ---
@@ -68,7 +88,11 @@ ORDER BY r.id DESC;
   par le contrôleur via la session, donc un utilisateur ne peut pas écrire pour un autre.
 - « Pourquoi un repli JSON ? » → la démo fonctionne même si MySQL est arrêté ;
   la logique PDO reste la même dès que la table est importée.
-- « Où est la validation ? » → navigateur (`required`, JS), puis serveur
-  (`validate()`) ; le serveur ne fait jamais confiance au navigateur.
+- « Où est la validation ? » → navigateur (`required`, longueurs, regex, bornes),
+  JS (`module.validation.js`, `users.js`), puis serveur (`validate()`) ; le serveur ne
+  fait jamais confiance au navigateur.
 - « Quelle est la jointure ? » → `<table_module>.user_id = users.id`, avec
   `INNER JOIN` et affichage de `users.name` dans le front **et** le back.
+- « La gestion des utilisateurs est-elle un module comme les autres ? » → oui :
+  `UserController` + `UserModel` + `views/back/modules/users/`, avec sa validation
+  client/serveur et ses règles métier (e-mail unique, protections admin).

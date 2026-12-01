@@ -20,12 +20,12 @@ function smartpark_routes()
         'admin/login'         => array('AuthController', 'adminLoginForm', null),
         'admin'               => array('AdminController', 'dashboard',    array('Admin')),
         'admin/dashboard'     => array('AdminController', 'dashboard',    array('Admin')),
-        'admin/users'         => array('AdminController', 'users',        array('Admin')),
-        'admin/users/create'  => array('AdminController', 'userForm',     array('Admin')),
-        'admin/users/edit'    => array('AdminController', 'userForm',     array('Admin')),
-        'admin/users/save'    => array('AdminController', 'saveUser',     array('Admin')),
-        'admin/users/delete'  => array('AdminController', 'deleteUser',   array('Admin')),
-        'admin/users/toggle'  => array('AdminController', 'toggleUser',   array('Admin')),
+        'admin/users'         => array('UserController', 'index',        array('Admin')),
+        'admin/users/create'  => array('UserController', 'form',         array('Admin')),
+        'admin/users/edit'    => array('UserController', 'form',         array('Admin')),
+        'admin/users/save'    => array('UserController', 'save',         array('Admin')),
+        'admin/users/delete'  => array('UserController', 'delete',       array('Admin')),
+        'admin/users/toggle'  => array('UserController', 'toggle',       array('Admin')),
 
         'recherche'           => array('ParkingController', 'search',       array('Admin', 'Agent', 'Conducteur')),
         'parking'             => array('ParkingController', 'show',         array('Admin', 'Agent', 'Conducteur')),
@@ -130,6 +130,34 @@ function redirect($path = '')
 function e($value)
 {
     return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+}
+
+/**
+ * Attributs HTML5 de validation d'un champ de module, à partir de ses métadonnées.
+ * Une seule définition (dans les *RecordModel) alimente le HTML et le JavaScript.
+ */
+function module_field_attributes($field)
+{
+    $attrs = array();
+    foreach (array('minlength', 'maxlength', 'min', 'max') as $key) {
+        if (isset($field[$key]) && $field[$key] !== '') {
+            $attrs[$key] = $field[$key];
+        }
+    }
+    if (!empty($field['pattern'])) {
+        $attrs['pattern'] = $field['pattern'];
+        if (!empty($field['pattern_hint'])) {
+            $attrs['title'] = $field['pattern_hint'];
+        }
+    }
+    if (!empty($field['future'])) {
+        $attrs['data-future'] = '1';
+    }
+    $html = '';
+    foreach ($attrs as $key => $value) {
+        $html .= ' ' . $key . '="' . e($value) . '"';
+    }
+    return $html;
 }
 
 function t($key, $default = null)

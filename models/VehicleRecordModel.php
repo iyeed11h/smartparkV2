@@ -11,10 +11,13 @@ class VehicleRecordModel extends ModuleCrudModel
     protected static $jsonFile = 'vehicle_records';
 
     protected static $fields = array(
-        'plate' => array('label' => 'Immatriculation', 'type' => 'text', 'required' => true),
-        'brand' => array('label' => 'Marque et modèle', 'type' => 'text', 'required' => true),
-        'type' => array('label' => 'Type', 'type' => 'text', 'required' => true),
-        'role' => array('label' => 'Rôle', 'type' => 'text', 'required' => true),
+        'plate' => array('label' => 'Immatriculation', 'type' => 'text', 'required' => true,
+            'minlength' => 12, 'maxlength' => 12, 'pattern' => '^[0-9]{3} TUN [0-9]{4}$', 'pattern_hint' => 'Format 123 TUN 4567'),
+        'brand' => array('label' => 'Marque et modèle', 'type' => 'text', 'required' => true, 'minlength' => 2, 'maxlength' => 80),
+        'type' => array('label' => 'Type', 'type' => 'select', 'required' => true,
+            'options' => array('Citadine', 'Berline', 'SUV', 'Électrique')),
+        'role' => array('label' => 'Rôle', 'type' => 'select', 'required' => true,
+            'options' => array('Principal', 'Secondaire')),
     );
 
     protected static function seeds()

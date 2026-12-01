@@ -11,10 +11,11 @@ class ServiceRecordModel extends ModuleCrudModel
     protected static $jsonFile = 'service_records';
 
     protected static $fields = array(
-        'name' => array('label' => 'Nom du service', 'type' => 'text', 'required' => true),
-        'category' => array('label' => 'Catégorie', 'type' => 'text', 'required' => true),
-        'price' => array('label' => 'Prix (DT)', 'type' => 'number', 'required' => true),
-        'duration' => array('label' => 'Durée', 'type' => 'text', 'required' => true),
+        'name' => array('label' => 'Nom du service', 'type' => 'text', 'required' => true, 'minlength' => 3, 'maxlength' => 80),
+        'category' => array('label' => 'Catégorie', 'type' => 'select', 'required' => true,
+            'options' => array('Entretien', 'Énergie', 'Nettoyage')),
+        'price' => array('label' => 'Prix (DT)', 'type' => 'number', 'required' => true, 'min' => 0.01, 'max' => 500),
+        'duration' => array('label' => 'Durée', 'type' => 'text', 'required' => true, 'minlength' => 2, 'maxlength' => 30),
     );
 
     protected static function seeds()

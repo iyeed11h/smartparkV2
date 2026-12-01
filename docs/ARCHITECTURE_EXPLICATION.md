@@ -16,8 +16,8 @@ PDO/MySQL avec repli JSON, sessions PHP, et un peu de JavaScript pour la validat
 | Couche | Fichiers | Rôle |
 | --- | --- | --- |
 | Front controller | `index.php` + `config/routes.php` | `?page=...` → contrôleur + rôle requis |
-| Modèles | `models/Model.php`, `UserModel.php` | CRUD, auth, hachage, PDO ou JSON |
-| Vues | `views/front/*`, `views/back/{layout,pages,partials}` | HTML échappé avec `e()` |
+| Modèles | `models/Model.php`, `UserModel.php`, `ModuleCrudModel.php`, `*RecordModel.php` | CRUD, auth, hachage, validation, PDO ou JSON |
+| Vues | `views/front/modules/<module>/`, `views/back/modules/<module>/`, `views/back/modules/users/`, layouts et partials | HTML échappé avec `e()` |
 | Contrôleurs | `controllers/*.php` | Requête, rôle, CSRF, appel modèle, rendu vue |
 
 Les helpers globaux sont dans `config/routes.php` pour respecter l'arborescence demandée
@@ -35,7 +35,10 @@ Les helpers globaux sont dans `config/routes.php` pour respecter l'arborescence 
 ### Back office
 
 `views/back/layout.php` inclut `partials/head.php`, `partials/topbar.php`,
-`partials/sidebar.php` et `partials/scripts.php`. Les écrans sont dans `views/back/pages/`.
+`partials/sidebar.php` et `partials/scripts.php`. Le dashboard et le login sont dans
+`views/back/pages/` ; chaque module possède ses écrans dédiés dans
+`views/back/modules/<module>/`, et la gestion des utilisateurs dans
+`views/back/modules/users/{manage,form}.php` (`UserController`).
 La base CSS commune (`assets/front/css/style.css`) est chargée une seule fois, puis
 `assets/back/css/style.css` (mise en page back) et `labtrack.css` (jetons clair/sombre)
 prennent le relais. `theme-init.js` applique le thème avant le rendu et gère le bouton
@@ -62,8 +65,9 @@ Ces écrans et la connexion admin partagent la même feuille `assets/front/css/a
 | CSRF | `config/routes.php` + `Controller::checkCsrf()` |
 | XSS | `e()` dans toutes les vues |
 | Hash non exposé | `public_user()` |
-| Back office Admin uniquement | `index.php` + `AdminController` |
+| Back office Admin uniquement | `index.php` + `AdminController` / `UserController` / `ModuleCrudController` |
 | Dernier admin non supprimable | `UserModel::remove()` |
+| Auto-rétrogradation / auto-désactivation interdite | `UserModel::validate()` + `UserController` |
 | Rôle forcé à Conducteur à l'inscription | `UserModel::create()` sans option `admin` |
 
 ---
@@ -81,9 +85,14 @@ Ces écrans et la connexion admin partagent la même feuille `assets/front/css/a
 
 ## 5. Validation
 
-- Client : `assets/front/js/form-validation.js` (`data-rule="required email name password"`).
-- Serveur : `AdminController::saveUser()`, `AuthController::register()`.
-- Back office : `assets/back/js/users.js` (confirmations) et `admin.js` (onglets de la démo statique).
+- Client auth : `assets/front/js/form-validation.js` (`data-rule="required email name password"`).
+- Client modules : attributs HTML5 générés par `module_field_attributes()` (longueur,
+  format, bornes numériques, date future) puis `assets/js/module.validation.js`.
+- Client utilisateurs : `assets/back/js/users.js` (nom 3–80, e-mail, rôle/statut,
+  mot de passe ≥ 6 + confirmation).
+- Serveur : `UserModel::validate()`, `AuthController::register()`,
+  `<Module>RecordModel::validate()`.
+- Back office : `users.js` (validation + confirmations) et `admin.js` (navigation/onglets).
 
 ---
 

@@ -11,9 +11,9 @@ class ParkingRecordModel extends ModuleCrudModel
     protected static $jsonFile = 'parking_records';
 
     protected static $fields = array(
-        'name' => array('label' => 'Nom du parking', 'type' => 'text', 'required' => true),
-        'city' => array('label' => 'Ville', 'type' => 'text', 'required' => true),
-        'capacity' => array('label' => 'Capacité (places)', 'type' => 'number', 'required' => true),
+        'name' => array('label' => 'Nom du parking', 'type' => 'text', 'required' => true, 'minlength' => 3, 'maxlength' => 80),
+        'city' => array('label' => 'Ville', 'type' => 'text', 'required' => true, 'minlength' => 2, 'maxlength' => 60),
+        'capacity' => array('label' => 'Capacité (places)', 'type' => 'number', 'required' => true, 'min' => 1, 'max' => 500),
     );
 
     protected static function seeds()

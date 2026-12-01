@@ -13,7 +13,7 @@ Questions/réponses courtes pour expliquer le projet à l'oral.
 | 3 | `?page=login` | « Connexion utilisateur : `password_verify()`, session PHP, CSRF. » |
 | 4 | `?page=user-space` | « Espace Conducteur/Agent : aucun lien d'administration. » |
 | 5 | `?page=admin/login` | « Connexion admin dédiée : un Conducteur est refusé avant la session. » |
-| 6 | `?page=admin/users` | « CRUD complet et contrôle de rôle centralisé. » |
+| 6 | `?page=admin/users` | « Module Utilisateurs MVC dédié : CRUD, rôles, validation client + PHP. » |
 | 7 | `?page=<module>` | « Page métier de la branche (recherche, réservation, services…). » |
 | 8 | `?page=<crud>/manage` | « CRUD complet : création, validation PHP, jointure `users`, règle métier. » |
 | 9 | `?page=admin/<module>` | « Même entité dans le back : Admin seul, propriétaire issu de la jointure. » |
@@ -25,7 +25,8 @@ Questions/réponses courtes pour expliquer le projet à l'oral.
 
 **« Où sont les opérations CRUD ? »**
 « Dans `models/UserModel.php` : `create()`, `find()/all()`, `update()`, `remove()`.
-`AdminController` les appelle et `views/back/pages/users.php` affiche le tableau. »
+`UserController` les appelle (Admin uniquement) et `views/back/modules/users/manage.php`
+affiche le tableau ; `form.php` sert à la création et à l'édition. »
 
 **« Comment garantir l'unicité de l'e-mail ? »**
 `findByEmail()` avant création/modification + contrainte `UNIQUE` dans `database.sql`.
@@ -54,6 +55,8 @@ le véhicule principal reste enregistré. Le détail est dans `docs/REGLES_METIE
 
 - `session_regenerate_id(true)` après login (anti fixation de session).
 - `password_hash()` / `password_verify()` ; le hash n'est jamais envoyé aux vues (`public_user()`).
+- Validation double : HTML5 + JS (`module.validation.js`, `users.js`) puis PHP
+  (`UserModel::validate()`, `<Module>RecordModel::validate()`).
 - Jeton CSRF sur tous les POST ; `e()` contre le XSS ; requêtes PDO préparées.
 - `user_id` injecté depuis la session : un conducteur ne peut pas modifier la ligne d'un autre.
 - Repli JSON (`storage/users.json`) si MySQL est éteint.
@@ -62,10 +65,11 @@ le véhicule principal reste enregistré. Le détail est dans `docs/REGLES_METIE
 
 ## Axe 1.4 — Architecture
 
-« Model = données (`models/`), View = HTML (`views/front`, `views/back/pages`),
-Controller = orchestration (`controllers/`). `index.php` choisit le contrôleur selon `?page=`.
-Les helpers sont dans `config/routes.php`, la config DB dans `config/database.php`,
-le back office utilise Bootstrap et `assets/back/css/labtrack.css`. »
+« Model = données (`models/`), View = HTML (`views/front/modules`, `views/back/modules`,
+`views/back/pages`), Controller = orchestration (`controllers/`). `index.php` choisit le
+contrôleur selon `?page=`. Les helpers sont dans `config/routes.php`, la config DB dans
+`config/database.php`, le back office utilise Bootstrap et `assets/back/css/labtrack.css`.
+Chaque module — y compris les utilisateurs — a son contrôleur, son modèle et ses vues. »
 
 ---
 
@@ -86,3 +90,5 @@ le back office utilise Bootstrap et `assets/back/css/labtrack.css`. »
 - [ ] Je sais montrer la table `users` et une table de module liée par `user_id`
 - [ ] Je sais montrer une erreur de validation PHP puis une règle métier qui refuse une suppression
 - [ ] Je sais expliquer la jointure `INNER JOIN users` dans le front et le back
+- [ ] Je sais montrer le MVC dédié des utilisateurs (`UserController` + `views/back/modules/users/`)
+- [ ] Je sais citer les six vues du Project Board, une par membre

@@ -34,12 +34,20 @@ $label   = isset($label) ? $label : 'Élément';
   ?>
     <label class="field" style="display:block;margin-bottom:14px">
       <span class="muted" style="display:block;margin-bottom:6px"><?= e($lib) ?><?= $req ? ' *' : '' ?></span>
+      <?php $attributes = module_field_attributes($field); ?>
       <?php if ($type === 'textarea'): ?>
-        <textarea class="input" name="<?= e($key) ?>" data-validate-field rows="3" style="width:100%" <?= $req ? 'required' : '' ?>><?= e($val) ?></textarea>
+        <textarea class="input" name="<?= e($key) ?>" data-validate-field rows="3" style="width:100%" <?= $req ? 'required' : '' ?> <?= $attributes ?>><?= e($val) ?></textarea>
+      <?php elseif ($type === 'select' || !empty($field['options'])): ?>
+        <select class="input" name="<?= e($key) ?>" data-validate-field style="width:100%" <?= $req ? 'required' : '' ?> <?= $attributes ?>>
+          <option value="">— Choisir —</option>
+          <?php foreach (!empty($field['options']) ? $field['options'] : array() as $opt): ?>
+            <option value="<?= e($opt) ?>" <?= (string) $val === (string) $opt ? 'selected' : '' ?>><?= e($opt) ?></option>
+          <?php endforeach; ?>
+        </select>
       <?php else: ?>
         <input class="input" type="<?= e($type === 'number' ? 'number' : ($type === 'date' ? 'date' : 'text')) ?>"
                name="<?= e($key) ?>" data-validate-field value="<?= e($val) ?>" style="width:100%"
-               <?= $req ? 'required' : '' ?> <?= $type === 'number' ? 'min="1"' : '' ?>>
+               <?= $req ? 'required' : '' ?> <?= $attributes ?>>
       <?php endif; ?>
     </label>
   <?php endforeach; ?>

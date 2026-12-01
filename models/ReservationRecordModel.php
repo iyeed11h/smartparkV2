@@ -11,11 +11,13 @@ class ReservationRecordModel extends ModuleCrudModel
     protected static $jsonFile = 'reservation_records';
 
     protected static $fields = array(
-        'parking' => array('label' => 'Parking', 'type' => 'text', 'required' => true),
-        'spot' => array('label' => 'Place (ex. B04)', 'type' => 'text', 'required' => true),
-        'date' => array('label' => 'Date', 'type' => 'date', 'required' => true),
-        'amount' => array('label' => 'Montant (DT)', 'type' => 'number', 'required' => true),
-        'payment' => array('label' => 'Paiement', 'type' => 'text', 'required' => true),
+        'parking' => array('label' => 'Parking', 'type' => 'text', 'required' => true, 'minlength' => 2, 'maxlength' => 80),
+        'spot' => array('label' => 'Place (ex. B04)', 'type' => 'text', 'required' => true,
+            'minlength' => 3, 'maxlength' => 3, 'pattern' => '^[A-D][0-9]{2}$', 'pattern_hint' => 'Format A01 à D10'),
+        'date' => array('label' => 'Date', 'type' => 'date', 'required' => true, 'future' => true),
+        'amount' => array('label' => 'Montant (DT)', 'type' => 'number', 'required' => true, 'min' => 0.01, 'max' => 200),
+        'payment' => array('label' => 'Paiement', 'type' => 'select', 'required' => true,
+            'options' => array('Payé', 'À régler', 'Remboursé')),
     );
 
     protected static function seeds()
