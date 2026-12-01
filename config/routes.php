@@ -27,6 +27,50 @@ function smartpark_routes()
         'admin/users/delete'  => array('AdminController', 'deleteUser',   array('Admin')),
         'admin/users/toggle'  => array('AdminController', 'toggleUser',   array('Admin')),
 
+        'recherche'           => array('ParkingController', 'search',       array('Admin', 'Agent', 'Conducteur')),
+        'parking'             => array('ParkingController', 'show',         array('Admin', 'Agent', 'Conducteur')),
+        /* CRUD Parking : front (propriétaire) + back office (Admin). */
+        'parkings/manage'      => array('ParkingController', 'manage',      array('Admin', 'Agent', 'Conducteur')),
+        'parkings/save'        => array('ParkingController', 'save',        array('Admin', 'Agent', 'Conducteur')),
+        'parkings/delete'      => array('ParkingController', 'delete',      array('Admin', 'Agent', 'Conducteur')),
+        'admin/parkings'       => array('ParkingController', 'adminManage', array('Admin')),
+
+        'reservations'        => array('ReservationController', 'index',      array('Admin', 'Agent', 'Conducteur')),
+        'paiement'            => array('ReservationController', 'payment',    array('Admin', 'Agent', 'Conducteur')),
+        /* CRUD Réservation/Paiement : front (propriétaire) + back office (Admin). */
+        'reservation/manage'      => array('ReservationController', 'manage',      array('Admin', 'Agent', 'Conducteur')),
+        'reservation/save'        => array('ReservationController', 'save',        array('Admin', 'Agent', 'Conducteur')),
+        'reservation/delete'      => array('ReservationController', 'delete',      array('Admin', 'Agent', 'Conducteur')),
+        'admin/reservation'       => array('ReservationController', 'adminManage', array('Admin')),
+
+        'services'            => array('ServicesController', 'index',        array('Admin', 'Agent', 'Conducteur')),
+        /* CRUD Service : front (propriétaire) + back office (Admin). */
+        'service/manage'      => array('ServicesController', 'manage',      array('Admin', 'Agent', 'Conducteur')),
+        'service/save'        => array('ServicesController', 'save',        array('Admin', 'Agent', 'Conducteur')),
+        'service/delete'      => array('ServicesController', 'delete',      array('Admin', 'Agent', 'Conducteur')),
+        'admin/service'       => array('ServicesController', 'adminManage', array('Admin')),
+
+        'abonnement'          => array('SubscriptionController', 'index',     array('Admin', 'Agent', 'Conducteur')),
+        /* CRUD Abonnement : front (propriétaire) + back office (Admin). */
+        'abonnements/manage'      => array('SubscriptionController', 'manage',      array('Admin', 'Agent', 'Conducteur')),
+        'abonnements/save'        => array('SubscriptionController', 'save',        array('Admin', 'Agent', 'Conducteur')),
+        'abonnements/delete'      => array('SubscriptionController', 'delete',      array('Admin', 'Agent', 'Conducteur')),
+        'admin/abonnements'       => array('SubscriptionController', 'adminManage', array('Admin')),
+
+        'vehicules'           => array('VehicleController', 'index',         array('Admin', 'Agent', 'Conducteur')),
+        /* CRUD Véhicule : front (propriétaire) + back office (Admin). */
+        'vehicule/manage'      => array('VehicleController', 'manage',      array('Admin', 'Agent', 'Conducteur')),
+        'vehicule/save'        => array('VehicleController', 'save',        array('Admin', 'Agent', 'Conducteur')),
+        'vehicule/delete'      => array('VehicleController', 'delete',      array('Admin', 'Agent', 'Conducteur')),
+        'admin/vehicule'       => array('VehicleController', 'adminManage', array('Admin')),
+
+        'avis'                => array('ComplaintController', 'index',        array('Admin', 'Agent', 'Conducteur')),
+        /* CRUD Réclamation : front (propriétaire) + back office (Admin). */
+        'reclamations/manage'      => array('ComplaintController', 'manage',      array('Admin', 'Agent', 'Conducteur')),
+        'reclamations/save'        => array('ComplaintController', 'save',        array('Admin', 'Agent', 'Conducteur')),
+        'reclamations/delete'      => array('ComplaintController', 'delete',      array('Admin', 'Agent', 'Conducteur')),
+        'admin/reclamations'       => array('ComplaintController', 'adminManage', array('Admin')),
+
         /* Ancienne version statique (démo), servie par FrontController::legacy() */
         'legacy/index'        => array('FrontController', 'legacy', null),
         'legacy/login'        => array('FrontController', 'legacy', null),

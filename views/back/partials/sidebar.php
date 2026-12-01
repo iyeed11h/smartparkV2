@@ -13,6 +13,30 @@
       <a class="admin-link" href="<?= url('admin/users/create') ?>"><span class="nav-ico">＋</span> Nouvel utilisateur</a>
     </div>
     <div class="nav-group">
+      <span class="nav-group-label">Module Parking</span>
+      <a class="admin-link" href="<?= url('admin/parkings') ?>"><span class="nav-ico">◈</span> Gestion des parkings</a>
+    </div>
+    <div class="nav-group">
+      <span class="nav-group-label">Module Réservation / Paiement</span>
+      <a class="admin-link" href="<?= url('admin/reservation') ?>"><span class="nav-ico">◈</span> Gestion des réservations</a>
+    </div>
+    <div class="nav-group">
+      <span class="nav-group-label">Module Service</span>
+      <a class="admin-link" href="<?= url('admin/service') ?>"><span class="nav-ico">◈</span> Gestion des services</a>
+    </div>
+    <div class="nav-group">
+      <span class="nav-group-label">Module Abonnement</span>
+      <a class="admin-link" href="<?= url('admin/abonnements') ?>"><span class="nav-ico">◈</span> Gestion des abonnements</a>
+    </div>
+    <div class="nav-group">
+      <span class="nav-group-label">Module Véhicule</span>
+      <a class="admin-link" href="<?= url('admin/vehicule') ?>"><span class="nav-ico">◈</span> Gestion des véhicules</a>
+    </div>
+    <div class="nav-group">
+      <span class="nav-group-label">Module Avis / Réclamations</span>
+      <a class="admin-link" href="<?= url('admin/reclamations') ?>"><span class="nav-ico">◈</span> Gestion des réclamations</a>
+    </div>
+    <div class="nav-group">
       <span class="nav-group-label">Démonstration</span>
       <a class="admin-link" href="<?= url('legacy/admin') ?>"><span class="nav-ico">▦</span> Ancien tableau de bord</a>
     </div>

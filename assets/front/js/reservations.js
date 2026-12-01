@@ -39,7 +39,7 @@ function draw() {
       '</div><div class="divider"></div><div class="flex gap8 wrap">' +
         '<button class="btn outline sm" data-action="map" data-id="' + r.id + '">🗺️ Itinéraire</button>' +
         '<button class="btn ghost sm" data-action="bill" data-id="' + r.id + '">⬇ Facture</button>' +
-        (canCancel ? '<a class="btn ghost sm" href="index.php?page=legacy/parking?id=lafayette">Modifier</a>' +
+        (canCancel ? '<a class="btn ghost sm" href="?page=parking&id=lafayette">Modifier</a>' +
           '<button class="btn danger sm" data-action="cancel" data-id="' + r.id + '">Annuler</button>' : '') +
       '</div></div>';
   }).join('') : '<div class="card text-center muted">Aucune réservation dans cet onglet.</div>';

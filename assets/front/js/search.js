@@ -64,7 +64,7 @@ function drawMap() {
   const positions = [[18, 30], [40, 20], [64, 22], [82, 46], [30, 66], [58, 76]];
   const html = PARKINGS.map(function (p, i) {
     const pos = positions[i];
-    return '<a href="index.php?page=legacy/parking?id=' + p.id + '" title="' + p.name + '" style="position:absolute;left:' + pos[0] + '%;top:' + pos[1] + '%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;border:2px solid ' + p.color + ';background:' + p.color + '22;color:' + p.color + ';display:grid;place-items:center;font-weight:900;box-shadow:0 0 18px ' + p.color + '55">P</a>';
+    return '<a href="?page=parking&id=' + p.id + '" title="' + p.name + '" style="position:absolute;left:' + pos[0] + '%;top:' + pos[1] + '%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;border:2px solid ' + p.color + ';background:' + p.color + '22;color:' + p.color + ';display:grid;place-items:center;font-weight:900;box-shadow:0 0 18px ' + p.color + '55">P</a>';
   }).join('');
   document.getElementById('map').innerHTML = html + '<div style="position:absolute;bottom:10px;left:10px;font-size:11px;color:var(--muted)">Carte simplifiée des parkings de Tunis</div>';
 }

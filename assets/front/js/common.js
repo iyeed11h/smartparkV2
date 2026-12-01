@@ -126,7 +126,7 @@ function parkingCardHTML(p) {
   const pct = Math.round(((p.total - p.free) / p.total) * 100);
   const color = p.status === 'Complet' ? '#ff6b6b' : p.status === 'Presque complet' ? '#ffb84d' : '#38e8d0';
   const tone = p.status === 'Disponible' ? 'mint' : p.status === 'Complet' ? 'red' : 'orange';
-  return '<a class="card parking-card reveal" href="index.php?page=legacy/parking?id=' + p.id + '">' +
+  return '<a class="card parking-card reveal" href="?page=parking&id=' + p.id + '">' +
     '<div class="parking-visual"><div class="blob" style="background:' + p.color + '"></div>' +
       '<span class="letter" style="color:' + p.color + '">P</span>' +
       '<span class="badge ' + tone + '">' + p.status + '</span></div>' +
