@@ -12,8 +12,8 @@ class ServicesController extends ModuleCrudController
     protected static $model = 'ServiceRecordModel';
     protected static $label = 'Service';
     protected static $baseRoute = 'service';
-    protected static $frontView = 'views/front/module_crud_front.php';
-    protected static $backView = 'views/back/module_crud_back.php';
+    protected static $frontView = 'views/front/modules/service/manage.php';
+    protected static $backView = 'views/back/modules/service/manage.php';
     protected static $ruleTexts = array(
             'Validation : nom ≥ 3 caractères, catégorie connue, prix entre 0 et 500 DT.',
             'Règle métier : une prestation « Énergie » ne peut pas être supprimée.',

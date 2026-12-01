@@ -12,8 +12,8 @@ class SubscriptionController extends ModuleCrudController
     protected static $model = 'SubscriptionRecordModel';
     protected static $label = 'Abonnement';
     protected static $baseRoute = 'abonnements';
-    protected static $frontView = 'views/front/module_crud_front.php';
-    protected static $backView = 'views/back/module_crud_back.php';
+    protected static $frontView = 'views/front/modules/abonnement/manage.php';
+    protected static $backView = 'views/back/modules/abonnement/manage.php';
     protected static $ruleTexts = array(
             'Validation : formule connue, prix > 0, date valide, statut admis.',
             'Règle métier : résilier un abonnement avant de pouvoir le supprimer.',

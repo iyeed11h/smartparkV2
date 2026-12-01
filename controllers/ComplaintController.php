@@ -12,8 +12,8 @@ class ComplaintController extends ModuleCrudController
     protected static $model = 'ComplaintRecordModel';
     protected static $label = 'Réclamation';
     protected static $baseRoute = 'reclamations';
-    protected static $frontView = 'views/front/module_crud_front.php';
-    protected static $backView = 'views/back/module_crud_back.php';
+    protected static $frontView = 'views/front/modules/reclamation/manage.php';
+    protected static $backView = 'views/back/modules/reclamation/manage.php';
     protected static $ruleTexts = array(
             'Validation : sujet ≥ 8 caractères, priorité et statut dans une liste fermée.',
             'Règle métier : une réclamation non résolue ne peut pas être supprimée.',

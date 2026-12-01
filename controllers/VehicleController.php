@@ -12,8 +12,8 @@ class VehicleController extends ModuleCrudController
     protected static $model = 'VehicleRecordModel';
     protected static $label = 'Véhicule';
     protected static $baseRoute = 'vehicule';
-    protected static $frontView = 'views/front/module_crud_front.php';
-    protected static $backView = 'views/back/module_crud_back.php';
+    protected static $frontView = 'views/front/modules/vehicule/manage.php';
+    protected static $backView = 'views/back/modules/vehicule/manage.php';
     protected static $ruleTexts = array(
             'Validation : plaque au format 123 TUN 4567, unique par conducteur.',
             'Règle métier : le véhicule principal ne peut pas être supprimé.',

@@ -1,10 +1,11 @@
 # Règles métiers — SmartPark
 
 Ce document décrit le **contrat commun** appliqué par les six modules MVC.
-Le socle (`models/ModuleCrudModel.php`, `controllers/ModuleCrudController.php`,
-`views/front/module_crud_front.php`, `views/back/module_crud_back.php`) est livré
-dans chaque branche de module ; `main` conserve la documentation et le socle
-utilisateur (`users`).
+Le socle technique (`models/ModuleCrudModel.php`, `controllers/ModuleCrudController.php`)
+est partagé. Chaque module possède néanmoins son propre modèle (`*RecordModel`),
+son propre contrôleur (`*Controller`) et ses propres vues dédiées :
+`views/front/modules/<module>/manage.php` et `views/back/modules/<module>/manage.php`.
+Ces vues composent des partials CRUD communs, sans partager une vue unique entre modules.
 
 ---
 

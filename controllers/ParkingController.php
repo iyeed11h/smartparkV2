@@ -12,8 +12,8 @@ class ParkingController extends ModuleCrudController
     protected static $model = 'ParkingRecordModel';
     protected static $label = 'Parking';
     protected static $baseRoute = 'parkings';
-    protected static $frontView = 'views/front/module_crud_front.php';
-    protected static $backView = 'views/back/module_crud_back.php';
+    protected static $frontView = 'views/front/modules/parking/manage.php';
+    protected static $backView = 'views/back/modules/parking/manage.php';
     protected static $ruleTexts = array(
             'Validation : nom ≥ 3 caractères, ville requise, capacité entre 1 et 500.',
             'Règle métier : un parking de plus de 100 places ne peut pas être supprimé.',
