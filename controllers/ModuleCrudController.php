@@ -7,6 +7,16 @@ require_once __DIR__ . '/Controller.php';
 
 abstract class ModuleCrudController extends Controller
 {
+    /**
+     * Le contexte back office est déterminé par la route ET le rôle,
+     * jamais par un champ POST que le client pourrait falsifier.
+     */
+    private function isAdminContext()
+    {
+        $page = isset($_GET['page']) ? (string) $_GET['page'] : '';
+        return strpos($page, 'admin/') === 0 && has_role(array('Admin'));
+    }
+
     protected static $model = '';
     protected static $label = 'Élément';
     protected static $baseRoute = '';
@@ -98,7 +108,7 @@ abstract class ModuleCrudController extends Controller
             $data[$key] = $this->post($key);
         }
         $errors = $class::validate($data, $id);
-        $adminContext = $this->post('context') === 'admin';
+        $adminContext = $this->isAdminContext();
         if ($errors) {
             $view = $adminContext ? static::$backView : static::$frontView;
             $layout = $adminContext ? 'views/back/layout.php' : 'views/front/layout.php';
@@ -125,7 +135,7 @@ abstract class ModuleCrudController extends Controller
         $class = static::$model;
         $id = $this->post('id');
         $this->owned($id);
-        $adminContext = $this->post('context') === 'admin';
+        $adminContext = $this->isAdminContext();
         $record = $class::find($id);
         if ($record && !$class::canDelete($record)) {
             set_flash('Suppression refusée par une règle métier.', 'error');
