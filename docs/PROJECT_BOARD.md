@@ -10,6 +10,11 @@ Le tableau officiel se crée depuis GitHub :
 
 Y glisser les cartes ci-dessous (une carte = une issue ou une ligne du board).
 
+Chaque membre crée ensuite **sa propre vue** (`Vue — Maamoun`, `Vue — Aziz`, …),
+groupée par `Status`, et y écrit ce qu’il a fait, ce qui fonctionne et ce qui reste.
+Le détail des filtres, des libellés et des cartes pré-remplies est dans
+[`BOARD_VUES_PAR_MEMBRE.md`](BOARD_VUES_PAR_MEMBRE.md).
+
 ## Modules métiers (intégrés dans `main`)
 
 | Carte | Responsable | Branche | Statut |
