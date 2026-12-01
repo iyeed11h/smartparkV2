@@ -1,0 +1,97 @@
+/* ============================================================
+   assets/front/css/theme.css — thème clair du front office.
+   Complète style.css / app.css (sombre par défaut).
+   La clé de préférence est la même que celle du back office :
+   localStorage['smartpark:theme'] = 'light' | 'dark'.
+   ============================================================ */
+
+html[data-theme="light"] {
+  --bg: #f3f6fb;
+  --panel: #ffffff;
+  --panel-2: #e9eff7;
+  --line: rgba(15, 32, 58, .12);
+  --text: #14213a;
+  --muted: #5d6d88;
+  --mint: #0f9c88;
+  --lime: #7ba62a;
+  --violet: #6a5af0;
+  --orange: #d9861a;
+  --red: #d64b4b;
+  --blue: #2169d6;
+  --shadow-sm: 0 6px 20px rgba(20, 33, 58, .08);
+  --shadow-md: 0 18px 50px rgba(20, 33, 58, .12);
+  --accent-soft: rgba(15, 156, 136, .10);
+  --accent-line: rgba(15, 156, 136, .28);
+}
+
+html[data-theme="light"] body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+html[data-theme="light"] body::before,
+html[data-theme="light"] body.front::before {
+  background:
+    radial-gradient(900px 620px at 8% -8%, rgba(15, 156, 136, .12), transparent 62%),
+    radial-gradient(820px 620px at 92% 4%, rgba(106, 90, 240, .12), transparent 62%);
+}
+
+/* Navigation */
+html[data-theme="light"] .navbar.front-nav::before {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .9), transparent);
+}
+html[data-theme="light"] .navbar.scrolled { background: rgba(255, 255, 255, .92); }
+html[data-theme="light"] .nav-link:hover,
+html[data-theme="light"] .nav-link.active { background: rgba(15, 32, 58, .06); }
+
+/* Surfaces qui avaient un voile blanc destine au fond sombre */
+html[data-theme="light"] .card,
+html[data-theme="light"] .panel,
+html[data-theme="light"] .searchbar,
+html[data-theme="light"] .toast { background-color: #ffffff; }
+
+html[data-theme="light"] .nav-user,
+html[data-theme="light"] .icon-link,
+html[data-theme="light"] .badge,
+html[data-theme="light"] .kpi,
+html[data-theme="light"] .chip,
+html[data-theme="light"] .occ,
+html[data-theme="light"] .spot,
+html[data-theme="light"] .input,
+html[data-theme="light"] .table th { background-color: rgba(15, 32, 58, .04); }
+
+html[data-theme="light"] .btn.outline:hover,
+html[data-theme="light"] .btn.ghost { background: rgba(15, 32, 58, .05); }
+html[data-theme="light"] .select option { background: #ffffff; color: var(--text); }
+
+/* Illustrations et grilles */
+html[data-theme="light"] .hero-grid {
+  background-image:
+    linear-gradient(rgba(15, 32, 58, .05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 32, 58, .05) 1px, transparent 1px);
+}
+html[data-theme="light"] .step .num { color: rgba(15, 32, 58, .07); }
+html[data-theme="light"] .parking-visual {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 22px, rgba(15, 32, 58, .05) 22px 23px),
+    repeating-linear-gradient(0deg, transparent 0 22px, rgba(15, 32, 58, .05) 22px 23px);
+}
+html[data-theme="light"] .map3d {
+  background: radial-gradient(circle at 50% 40%, #e3ecf7, #d4e0ef);
+}
+html[data-theme="light"] td { border-bottom-color: rgba(15, 32, 58, .07); }
+html[data-theme="light"] tbody tr:hover { background: rgba(15, 32, 58, .03); }
+
+/* Textes sur dégradés : blanc plus lisible que le noir du thème sombre */
+html[data-theme="light"] .logo-mark,
+html[data-theme="light"] .avatar,
+html[data-theme="light"] ::selection { color: #ffffff; }
+
+/* Bouton de bascule (même emplacement que dans le back office) */
+.theme-toggle {
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--text);
+}
+.theme-toggle:hover { color: var(--mint); }

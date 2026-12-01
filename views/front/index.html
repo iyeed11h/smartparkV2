@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartPark — Parking intelligent à Tunis</title>
+  <meta name="description" content="Trouvez, réservez et payez votre place de parking en ligne à Tunis.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header id="site-nav" class="navbar"></header>
+
+<main>
+
+  <!-- ============ 1. HERO (avec scène 3D en CSS) ============ -->
+  <section class="hero">
+    <div class="hero-grid"></div>
+    <div class="container hero-inner">
+      <div>
+        <div class="eyebrow reveal">Parking intelligent · Tunis</div>
+        <h1 class="reveal mt16">Trouvez, réservez<br><span class="grad">et payez</span><br>votre place en ligne.</h1>
+        <p class="desc reveal">Moins de temps à tourner en ville, moins de trafic, moins de CO₂. Votre place vous attend à l’arrivée.</p>
+
+        <!-- Formulaire de recherche simple -->
+        <form id="search-form" class="searchbar reveal mt32">
+          <div class="field-box">
+            <label>Destination</label>
+            <input id="dest" type="text" placeholder="Où allez-vous à Tunis ?">
+          </div>
+          <div class="field-box">
+            <label>Date d’arrivée</label>
+            <input id="date" type="date" value="2026-11-17">
+          </div>
+          <div class="field-box">
+            <label>Durée</label>
+            <select id="duration">
+              <option>1 h</option><option selected>2 h</option><option>4 h</option><option>Journée</option>
+            </select>
+          </div>
+          <button class="btn lg" type="submit">Rechercher →</button>
+        </form>
+
+        <div class="trust reveal">
+          <div><b>6</b>parkings connectés</div>
+          <div><b>750</b>places suivies en direct</div>
+          <div><b>24/7</b>disponibilité</div>
+        </div>
+      </div>
+
+      <div class="scene reveal">
+        <!-- La scène 3D est faite avec 3 dalles + voitures en CSS -->
+        <div class="tower">
+          <!-- 3 نيڤوهات ديال الپاركينغ + بلاصات صغار -->
+          <div class="slab s1">
+            <span class="slot" style="left:18px;top:26px"></span>
+            <span class="slot" style="left:64px;top:26px"></span>
+            <span class="slot" style="left:156px;top:74px"></span>
+            <span class="slot" style="left:202px;top:120px"></span>
+          </div>
+          <div class="slab s2">
+            <span class="slot" style="left:64px;top:18px"></span>
+            <span class="slot" style="left:110px;top:64px"></span>
+            <span class="slot" style="left:200px;top:64px"></span>
+            <span class="slot" style="left:18px;top:156px"></span>
+          </div>
+          <div class="slab s3">
+            <span class="slot" style="left:24px;top:110px"></span>
+            <span class="slot" style="left:70px;top:156px"></span>
+            <span class="slot" style="left:160px;top:156px"></span>
+            <span class="slot" style="left:206px;top:24px"></span>
+          </div>
+
+          <!-- السيارات الصغار اللي كيدورو مع الپاركينغ -->
+          <div class="car c1" style="color:#38e8d0;transform:translateZ(-70px) translate(48px,54px) rotateZ(12deg)"></div>
+          <div class="car c2" style="color:#c6f24e;transform:translateZ(-70px) translate(158px,94px) rotateZ(-14deg)"></div>
+          <div class="car c3" style="color:#8b7cff;transform:translateZ(0) translate(78px,34px) rotateZ(24deg)"></div>
+          <div class="car c4" style="color:#ffb84d;transform:translateZ(0) translate(178px,62px) rotateZ(-8deg)"></div>
+          <div class="car c5" style="color:#4da3ff;transform:translateZ(70px) translate(30px,122px) rotateZ(16deg)"></div>
+          <div class="car c6" style="color:#c6f24e;transform:translateZ(70px) translate(142px,138px) rotateZ(-18deg)"></div>
+          <div class="car c7" style="color:#38e8d0;transform:translateZ(70px) translate(196px,28px) rotateZ(4deg)"></div>
+        </div>
+        <div class="float-card a"><span class="muted tiny">🅿️ LIBRE MAINTENANT</span><b style="color:var(--mint)">38 places</b><span class="muted">Habib Bourguiba</span></div>
+        <div class="float-card b"><span class="muted tiny">📊 OCCUPATION MOYENNE</span><b style="color:var(--lime)">68 %</b><span class="muted">Aujourd’hui à Tunis</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. BANDE DÉFILANTE ============ -->
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>◆ Zéro tournage en ville</span><span>◆ Paiement 100 % en ligne</span><span>◆ Bornes de recharge</span>
+      <span>◆ Réservation prioritaire</span><span>◆ Villes durables</span><span>◆ Données en temps réel</span>
+      <span>◆ Zéro tournage en ville</span><span>◆ Paiement 100 % en ligne</span><span>◆ Bornes de recharge</span>
+      <span>◆ Réservation prioritaire</span><span>◆ Villes durables</span><span>◆ Données en temps réel</span>
+    </div>
+  </div>
+
+  <!-- ============ 3. CHIFFRES ============ -->
+  <section class="section container">
+    <div class="grid g4 reveal" id="stats"></div>
+  </section>
+
+  <!-- ============ 4. LES 4 ÉTAPES ============ -->
+  <section class="section container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Le parcours</div>
+      <h2>Un trajet sans friction, du début à la fin.</h2>
+      <p>Quatre étapes, une seule application. On s’occupe de tout.</p>
+    </div>
+    <div id="steps"></div>
+  </section>
+
+  <!-- ============ 5. BENTO (fonctionnalités) ============ -->
+  <section class="section container">
+    <div class="section-head center reveal">
+      <div class="eyebrow">Pourquoi SmartPark</div>
+      <h2>Tout ce qu’il faut. Rien de superflu.</h2>
+    </div>
+    <div class="bento" id="bento"></div>
+  </section>
+
+  <!-- ============ 6. PARKINGS ============ -->
+  <section class="section container">
+    <div class="flex between center wrap mb32 reveal">
+      <div class="section-head" style="margin:0">
+        <div class="eyebrow">Près de vous</div>
+        <h2>Les parkings les plus recherchés</h2>
+      </div>
+      <a class="btn outline" href="index.php?page=legacy/recherche">Voir les 6 parkings →</a>
+    </div>
+    <div class="grid g3" id="home-parkings"></div>
+  </section>
+
+  <!-- ============ 7. VILLE DURABLE ============ -->
+  <section class="section container">
+    <div class="grid g2 reveal">
+      <div>
+        <div class="eyebrow">Impact réel</div>
+        <h2 class="mt16">Moins de voitures qui tournent. <span class="grad">Plus de ville qui respire.</span></h2>
+        <p class="muted mt24">À Tunis, un conducteur passe en moyenne 18 minutes à chercher une place. SmartPark réduit ce temps à moins de 3 minutes.</p>
+        <div class="grid g2 gap16 mt32">
+          <div class="card"><div style="font-size:22px">📉</div><div class="price mt16 grad">18 min</div><p class="small muted">Temps de recherche économisé</p></div>
+          <div class="card"><div style="font-size:22px">🌱</div><div class="price mt16" style="color:var(--lime)">42 %</div><p class="small muted">Émissions CO₂ réduites</p></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Impact environnemental</h3>
+        <div class="divider"></div>
+        <div id="impact"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 8. NOUVEAUX MODULES ============ -->
+  <section class="section container">
+    <div class="section-head center reveal">
+      <div class="eyebrow">Nouveautés</div>
+      <h2>Deux modules pour aller plus loin.</h2>
+      <p>L’abonnement et les services complémentaires sont arrivés.</p>
+    </div>
+    <div class="grid g2">
+      <a href="index.php?page=legacy/abonnement" class="card reveal">
+        <span class="badge violet">Nouveau module</span>
+        <div style="font-size:40px" class="mt24">👤</div>
+        <h3 class="mt16" style="font-size:26px">Module Abonnement</h3>
+        <p class="muted mt8">Un plan mensuel ou annuel, des tarifs préférentiels et une réservation prioritaire.</p>
+        <div class="flex gap8 wrap mt24"><span class="badge">–30 % sur les réservations</span><span class="badge">Place garantie</span><span class="badge">Résiliation en ligne</span></div>
+        <p class="mt24" style="color:var(--mint);font-weight:700">Découvrir les plans →</p>
+      </a>
+      <a href="index.php?page=legacy/services" class="card reveal">
+        <span class="badge lime">Nouveau module</span>
+        <div style="font-size:40px" class="mt24">🔧</div>
+        <h3 class="mt16" style="font-size:26px">Services complémentaires</h3>
+        <p class="muted mt8">Lavage, maintenance, recharge : réservez au créneau qui vous convient.</p>
+        <div class="flex gap8 wrap mt24"><span class="badge">Lavage véhicule</span><span class="badge">Recharge EV</span><span class="badge">Créneau au choix</span></div>
+        <p class="mt24" style="color:var(--mint);font-weight:700">Explorer les services →</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ 9. AVIS ============ -->
+  <section class="section container">
+    <div class="section-head center reveal"><div class="eyebrow">Conducteurs</div><h2>Ils ne perdent plus leur temps à chercher.</h2></div>
+    <div class="grid g3" id="testimonials"></div>
+  </section>
+
+  <!-- ============ 10. FAQ ============ -->
+  <section class="section container narrow">
+    <div class="section-head center reveal"><div class="eyebrow">Questions fréquentes</div><h2>Tout ce que vous voulez savoir.</h2></div>
+    <div id="faq"></div>
+  </section>
+
+  <!-- ============ 11. CTA FINAL ============ -->
+  <section class="section container">
+    <div class="card text-center reveal" style="padding:60px;background:radial-gradient(circle at 80% 20%,rgba(139,124,255,.2),transparent 50%),radial-gradient(circle at 10% 90%,rgba(56,232,208,.16),transparent 50%)">
+      <span class="badge mint">Votre place vous attend</span>
+      <h2 class="mt16">Prêt à garer sans chercher ?</h2>
+      <p class="muted mt16" style="max-width:520px;margin:16px auto 0">Rejoignez des milliers de conducteurs qui ont déjà changé leurs habitudes à Tunis.</p>
+      <div class="cta-row mt32" style="justify-content:center">
+        <a class="btn lg" href="index.php?page=legacy/recherche">Trouver un parking →</a>
+        <a class="btn outline lg" href="index.php?page=legacy/abonnement">Voir les abonnements</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="site-footer" class="footer"></footer>
+
+<script src="assets/front/js/data.js"></script>
+<script src="assets/front/js/common.js"></script>
+<script src="assets/front/js/home.js"></script>
+<script>initPage();</script>
+</body>
+</html>
