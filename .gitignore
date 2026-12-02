@@ -3,6 +3,9 @@
 /storage/*.log
 /.env
 
+# Configuration IA locale (clé API) — ne jamais committer
+/config/ai.local.php
+
 # Éditeurs / OS
 .vscode/
 .idea/

@@ -102,6 +102,21 @@ body.back { min-height: 100vh; background: var(--lab-bg); }
 }
 .admin-link.active .nav-ico { background: var(--lab-accent-soft); }
 
+/* Badge de notification des liens de la sidebar (ex. demandes de mot de passe). */
+.nav-badge {
+  margin-left: auto;
+  min-width: 20px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--lab-danger);
+  color: #1a0808;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 18px;
+  text-align: center;
+  box-shadow: 0 0 0 3px rgba(255, 122, 122, .14);
+}
+
 .sidebar-foot { display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid var(--lab-border); }
 .foot-card {
   display: flex;
@@ -307,4 +322,37 @@ body.back .field-error { color: var(--lab-danger); }
   .login-aside { display: none; }
   .login-panel { padding: 36px 22px; }
   .breadcrumb a:first-child, .breadcrumb span:first-of-type { display: none; }
+}
+
+/* ---------- Demandes de mot de passe ---------- */
+.pr-list { display: flex; flex-direction: column; gap: 14px; }
+.pr-card {
+  border: 1px solid var(--lab-border);
+  border-radius: 14px;
+  padding: 16px;
+  background: var(--lab-panel);
+}
+.pr-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.pr-card-head strong { display: block; font-size: 14px; color: var(--lab-text); }
+.pr-card-head .muted { display: block; }
+.pr-note { margin: 0 0 12px; }
+.pr-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.pr-input-row { display: flex; gap: 8px; align-items: stretch; }
+.pr-input-row .input { flex: 1; min-width: 0; }
+.pr-actions { margin-top: 12px; }
+.btn.mint { background: var(--lab-accent); border-color: var(--lab-accent); color: #06110f; }
+.btn.mint:hover { filter: brightness(1.06); }
+@media (max-width: 900px) {
+  .pr-fields { grid-template-columns: 1fr; }
 }

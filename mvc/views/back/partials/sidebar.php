@@ -1,4 +1,7 @@
-<?php $u = current_user(); ?>
+<?php
+$u = current_user();
+$pendingPwd = class_exists('PasswordResetModel') ? PasswordResetModel::pendingCount() : 0;
+?>
 <aside class="admin-sidebar" id="admin-sidebar">
   <a class="admin-brand" href="<?= url('admin') ?>">
     <span class="logo-mark">P</span>
@@ -10,6 +13,10 @@
       <span class="nav-group-label">Pilotage</span>
       <a class="admin-link" href="<?= url('admin') ?>"><span class="nav-ico">◫</span> Vue d’ensemble</a>
       <a class="admin-link" href="<?= url('admin/users') ?>"><span class="nav-ico">♙</span> Utilisateurs</a>
+      <a class="admin-link" href="<?= url('admin/password-requests') ?>">
+        <span class="nav-ico">⚿</span> Demandes MDP
+        <?php if ($pendingPwd > 0): ?><span class="nav-badge"><?= (int) $pendingPwd ?></span><?php endif; ?>
+      </a>
       <a class="admin-link" href="<?= url('admin/users/create') ?>"><span class="nav-ico">＋</span> Nouvel utilisateur</a>
     </div>
     <div class="nav-group">

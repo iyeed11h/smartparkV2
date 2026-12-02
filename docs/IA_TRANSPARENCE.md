@@ -19,6 +19,12 @@ corrigé et testé localement. Elle n'a pas remplacé la réflexion du groupe.
 - `UserModel.php` (CRUD, hachage bcrypt, repli JSON) et la matrice de rôles.
 - `AuthController.php` / `AdminController.php` (sessions, CSRF, contrôle d'accès).
 - Vues front/back et CSS associé.
+- Assistant de support (`AssistantModel`, `AssistantController`, widget front) : base de
+  connaissances locale + appel optionnel à une API compatible OpenAI. L'IA du projet
+  n'a pas généré les réponses en production : le chatbot répond par règles locales,
+  et la clé éventuelle reste dans `config/ai.local.php` (non versionné).
+- Workflow « mot de passe oublié » (`PasswordResetModel`, `PasswordResetController`,
+  vue back dédiée) : le conducteur dépose une demande, l'administrateur la traite.
 - Documentation : `README.md`, `DB_INSTALL.md`, `ARCHITECTURE_EXPLICATION.md`,
   `CRITERES_VALIDATION.md`, `PREPARATION_VALIDATION.md`.
 
@@ -73,6 +79,9 @@ corrigé et testé localement. Elle n'a pas remplacé la réflexion du groupe.
 ## 7. Limites assumées
 
 - Paiement et mails simulés.
-- Réinitialisation sans token signé.
+- Réinitialisation sans token signé : l'administrateur définit lui-même le nouveau
+  mot de passe depuis le back office (pas de lien envoyé par e-mail).
+- L'assistant utilise une API gratuite si une clé est configurée ; sinon il répond
+  uniquement avec sa base locale et ne prétend pas connaître les données du compte.
 - Pas encore de HTTPS ni de limitation des tentatives de connexion.
 - Ces limites sont documentées dans `README.md` et `ARCHITECTURE_EXPLICATION.md`.

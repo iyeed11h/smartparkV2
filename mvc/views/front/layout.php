@@ -15,6 +15,7 @@
 <button class="to-top" type="button" aria-label="Retour en haut" title="Retour en haut">↑</button>
 
 <?php include __DIR__ . '/includes/spinner.php'; ?>
+<?php include __DIR__ . '/includes/assistant.php'; ?>
 <?php include __DIR__ . '/includes/scripts.php'; ?>
 </body>
 </html>

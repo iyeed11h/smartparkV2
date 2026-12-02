@@ -19,6 +19,9 @@ $title = isset($title) ? $title : 'SmartPark';
   <link rel="stylesheet" href="<?= url('assets/front/css/style.css') ?>?v=8">
   <link rel="stylesheet" href="<?= url('assets/front/css/app.css') ?>?v=8">
   <link rel="stylesheet" href="<?= url('assets/front/css/theme.css') ?>">
+  <link rel="stylesheet" href="<?= url('assets/front/css/nav-services.css') ?>?v=1">
+  <link rel="stylesheet" href="<?= url('assets/front/css/scene3d.css') ?>?v=1">
+  <link rel="stylesheet" href="<?= url('assets/front/css/assistant.css') ?>?v=1">
 
   <!-- Feuilles de style supplémentaires demandées par certaines pages. -->
   <?php foreach ((array) (isset($extra_css) ? $extra_css : array()) as $css): ?>

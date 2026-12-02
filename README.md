@@ -65,6 +65,9 @@ configuration supplémentaire n'est requise.
 | Connexion utilisateur | `index.php?page=login` |
 | Connexion admin | `index.php?page=admin/login` |
 | Gestion des utilisateurs (Admin seulement) | `index.php?page=admin/users` |
+| Demandes de mot de passe (Admin seulement) | `index.php?page=admin/password-requests` |
+| Mot de passe oublié (conducteur) | `index.php?page=forgot-password` |
+| Assistant IA de support | widget en bas à droite (endpoint `index.php?page=assistant`) |
 | Modules d'un utilisateur connecté | `index.php?page=user-space` |
 | CRUD d'un module (ex. services) | `index.php?page=service/manage` |
 | CRUD du même module en back office | `index.php?page=admin/service` |
@@ -86,6 +89,7 @@ configuration supplémentaire n'est requise.
 | Rôles | `Admin`, `Agent`, `Conducteur` — matrice dans `config/routes.php` (`has_role()`, `can()`, `permissions_matrix()`) |
 | Validation | client (`assets/back/js/users.js`) + serveur (`UserModel::validate()`) |
 | Sécurité | bcrypt, PDO préparé, `session_regenerate_id()`, CSRF, `e()`, hash jamais exposé |
+| Mot de passe oublié | `FrontController::forgotPassword()`, `PasswordResetModel`, `PasswordResetController`, `mvc/views/back/modules/users/password_requests.php` |
 
 La **gestion des utilisateurs** possède sa propre architecture MVC, comme les six
 modules métiers : `UserController` (Admin uniquement), `UserModel` (CRUD + validation)
@@ -99,25 +103,46 @@ impossible de se retirer son rôle Admin ou de désactiver/supprimer son propre 
 
 ---
 
+## 2 bis. Assistant IA et mot de passe oublié
+
+**Assistant de support.** Un widget de discussion est présent sur toutes les pages du
+front. Il répond grâce à une base de connaissances locale (aucune clé requise), et
+peut interroger une API compatible OpenAI si `config/ai.local.php` est créé à partir
+de `config/ai.example.php` (clé OpenRouter ou Groq gratuite). Le endpoint
+`?page=assistant` est protégé par CSRF et limité à 25 messages / 5 minutes.
+Fichiers : `mvc/models/AssistantModel.php`, `mvc/controllers/AssistantController.php`,
+`mvc/views/front/includes/assistant.php`, `assets/front/{css,js}/assistant.*`.
+
+**Mot de passe oublié.** Le conducteur saisit son e-mail sur `?page=forgot-password` ;
+la demande est enregistrée (`password_reset_requests`, ou repli JSON) et apparaît dans
+le back office (`?page=admin/password-requests`) avec un badge dans la sidebar.
+L'administrateur y définit un nouveau mot de passe (haché en bcrypt) ; la demande
+passe à « Traitée » et un e-mail de confirmation est journalisé.
+
+---
+
 ## 3. Structure
 
 ```text
 smartpark/
 ├── assets/
-│   ├── front/   # css/{style,app,auth,theme}.css, js/ (common, form-validation, script
-│   │            #   + un script par page métier), images/
-│   ├── back/    # css/{style,labtrack}.css + vendor/bootstrap.min.css,
-│   │            # js/{admin,users,theme-init}.js + vendor/bootstrap.bundle.min.js
+│   ├── front/   # css/{style,app,auth,theme,nav-services,scene3d,assistant}.css
+│   │            # js/{common,form-validation,script,nav-services,scene3d,assistant
+│   │            #   + un script par page métier}, images/
+│   ├── back/    # css/{style,labtrack,premium}.css + vendor/bootstrap.min.css,
+│   │            # js/{admin,users,dashboard,password-requests,theme-init}.js
+│   │            # + vendor/bootstrap.bundle.min.js
 │   └── js/      # module.validation.js — validation client des 6 modules métier
 ├── config/
 │   ├── database.php       # PDO / MySQL + repli JSON
 │   ├── routes.php         # routes ?page= + helpers (url, e, CSRF, rôles, flash, attributs de validation)
 │   ├── Mailer.php         # mails simulés -> storage/mail.log
+│   ├── ai.example.php     # configuration de l'assistant (copier vers ai.local.php)
 │   ├── mail.example.php / mail.local.php
 │   └── lang/{fr,en,ar}.php
 ├── mvc/                   # tout le MVC PHP est regroupé ici
-│   ├── controllers/       # Controller, Auth, Admin, Front, User, ModuleCrud + 6 contrôleurs de module
-│   ├── models/            # Model, UserModel, ModuleCrudModel + 6 *RecordModel
+│   ├── controllers/       # Controller, Auth, Admin, Front, User, PasswordReset, Assistant, ModuleCrud + 6 contrôleurs de module
+│   ├── models/            # Model, UserModel, PasswordResetModel, AssistantModel, ModuleCrudModel + 6 *RecordModel
 │   └── views/
 │       ├── front/         # layout, pages/<page>.php (accueil métier), modules/<module>/manage.php
 │       │                  # + partials _form/_table

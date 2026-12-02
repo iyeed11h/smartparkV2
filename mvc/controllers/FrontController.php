@@ -5,6 +5,7 @@
  */
 require_once __DIR__ . '/Controller.php';
 require_once __DIR__ . '/../models/UserModel.php';
+require_once __DIR__ . '/../models/PasswordResetModel.php';
 require_once __DIR__ . '/../../config/Mailer.php';
 
 class FrontController extends Controller
@@ -36,43 +37,49 @@ class FrontController extends Controller
         ), 'views/front/layout.php');
     }
 
+    /**
+     * Demande de réinitialisation : elle est transmise à l'administrateur,
+     * qui la traite depuis ?page=admin/password-requests.
+     * On affiche toujours le même message (pas d'énumération des comptes).
+     */
     public function forgotPassword()
     {
         $sent = false;
         $email = '';
+        $error = '';
+
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $this->checkCsrf();
             $email = $this->post('email');
-            $user = UserModel::findByEmail($email);
-            if ($user) {
-                Mailer::send($email, 'SmartPark — réinitialisation', 'Demande reçue pour ' . $email);
+
+            if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                $error = 'Adresse e-mail invalide.';
+            } else {
+                $user = UserModel::findByEmail($email);
+                if ($user) {
+                    PasswordResetModel::createFor($user);
+                    Mailer::send(
+                        $user['email'],
+                        'SmartPark — demande de réinitialisation',
+                        'Bonjour ' . $user['name'] . ', votre demande a été transmise à un administrateur. '
+                        . 'Vous recevrez votre nouveau mot de passe après validation.'
+                    );
+                }
+                $sent = true;
             }
-            $sent = true;
         }
+
         $this->render('views/front/forgot_password.php', array(
             'title' => 'Mot de passe oublié — SmartPark',
             'email' => $email,
             'sent'  => $sent,
+            'error' => $error,
         ), 'views/front/auth_layout.php');
     }
 
+    /** Ancienne page de lien de réinitialisation : redirige vers la demande. */
     public function resetPassword()
     {
-        $sent = false;
-        $email = '';
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $this->checkCsrf();
-            $email = $this->post('email');
-            $user = UserModel::findByEmail($email);
-            if ($user) {
-                Mailer::send($email, 'SmartPark — réinitialisation', 'Demande reçue pour ' . $email);
-            }
-            $sent = true;
-        }
-        $this->render('views/front/reset_password.php', array(
-            'title' => 'Réinitialiser le mot de passe — SmartPark',
-            'email' => $email,
-            'sent'  => $sent,
-        ), 'views/front/auth_layout.php');
+        redirect('forgot-password');
     }
 }

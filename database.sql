@@ -92,7 +92,24 @@ CREATE TABLE IF NOT EXISTS complaint_records (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ------------------------------------------------------------
---  3. Données de démonstration
+--  3. Demandes de réinitialisation de mot de passe
+--     Traitées par l'administrateur depuis le back office.
+-- ------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS password_reset_requests (
+  id           INT AUTO_INCREMENT PRIMARY KEY,
+  user_id      INT NOT NULL,
+  name         VARCHAR(120) NOT NULL,
+  email        VARCHAR(190) NOT NULL,
+  status       ENUM('En attente', 'Traitée', 'Refusée') NOT NULL DEFAULT 'En attente',
+  requested_at DATETIME NOT NULL,
+  handled_at   DATETIME NULL,
+  handled_by   INT NULL,
+  note         VARCHAR(255) NOT NULL DEFAULT '',
+  CONSTRAINT fk_password_reset_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ------------------------------------------------------------
+--  4. Données de démonstration
 --     (les utilisateurs d'abord : les modules référencent users.id)
 -- ------------------------------------------------------------
 INSERT INTO users (id, name, email, password_hash, role, status, created) VALUES

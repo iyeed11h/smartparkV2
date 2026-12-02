@@ -60,6 +60,23 @@ Démo : `user@smartpark.tn / user123` puis `?page=admin/users` → redirection v
 Voir `ARCHITECTURE_EXPLICATION.md` (routeur, modèles, vues, contrôleurs, config, assets)
 et `docs/REGLES_METIER.md` (socle CRUD partagé, jointure `users`, règles par module).
 
+### 1.5 Mot de passe oublié et assistant IA
+
+| Fonction | Fichiers |
+| --- | --- |
+| Demande conducteur | `mvc/views/front/forgot_password.php`, `FrontController::forgotPassword()` |
+| Stockage des demandes | `mvc/models/PasswordResetModel.php` (table `password_reset_requests`, repli JSON) |
+| Traitement admin | `mvc/controllers/PasswordResetController.php`, `mvc/views/back/modules/users/password_requests.php`, `assets/back/js/password-requests.js` |
+| Badge sidebar | `mvc/views/back/partials/sidebar.php` + `.nav-badge` (`assets/back/css/style.css`) |
+| Chatbot (local + API optionnelle) | `mvc/models/AssistantModel.php`, `mvc/controllers/AssistantController.php`, `config/ai.example.php` |
+| Widget front | `mvc/views/front/includes/assistant.php`, `assets/front/js/assistant.js`, `assets/front/css/assistant.css` |
+| Contrôles 3D et navbar Services | `assets/front/js/{scene3d,nav-services}.js`, `assets/front/css/{scene3d,nav-services}.css` |
+
+Le chatbot répond sans clé grâce à sa base de connaissances locale ; une API
+compatible OpenAI peut être activée en copiant `config/ai.example.php` vers
+`config/ai.local.php`. L'endpoint `?page=assistant` est protégé par CSRF et limité
+à 25 messages / 5 minutes.
+
 ---
 
 ## 2. Performance & qualité — 30 pts

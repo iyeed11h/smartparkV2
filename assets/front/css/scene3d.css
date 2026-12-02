@@ -1,0 +1,135 @@
+/* ============================================================
+   assets/front/css/scene3d.css — scènes 3D pilotées par JavaScript.
+   Chargé après app.css : les transforms inline et ces règles gardent
+   la main, même avec prefers-reduced-motion.
+   ============================================================ */
+
+/* Le JS retire les animations CSS : c'est requestAnimationFrame qui pilote. */
+body.scene3d-ready .tower-orbit .tower,
+body.scene3d-ready #map3d .plane {
+  animation: none !important;
+}
+
+/* La tour devient une zone de glisser, sans bloquer le scroll vertical. */
+body.scene3d-ready .tower-orbit {
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+body.scene3d-ready .tower-orbit.is-dragging {
+  cursor: grabbing;
+}
+
+/* La carte du parking reste cliquable sur ses places. */
+body.scene3d-ready #map3d {
+  position: relative;
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+body.scene3d-ready #map3d.is-dragging {
+  cursor: grabbing;
+}
+body.scene3d-ready #map3d .spot {
+  cursor: pointer;
+}
+body.scene3d-ready #map3d.is-dragging .spot {
+  cursor: grabbing;
+}
+
+/* Bouton pause/lecture discret, en haut à droite de la scène. */
+.scene3d-toggle {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: rgba(9, 14, 25, .58);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+}
+.scene3d-toggle:hover,
+.scene3d-toggle:focus-visible {
+  color: var(--mint);
+  border-color: var(--accent-line);
+  background: rgba(56, 232, 208, .12);
+  outline: none;
+  transform: translateY(-1px);
+}
+.scene3d-toggle.is-paused {
+  color: var(--mint);
+  border-color: var(--accent-line);
+}
+
+/* Aide affichée jusqu'au premier glisser. */
+.scene3d-hint {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  z-index: 5;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(9, 14, 25, .55);
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  pointer-events: none;
+  backdrop-filter: blur(8px);
+  transform: translateX(-50%);
+  transition: opacity .35s ease, transform .35s ease;
+}
+.scene3d-hint.is-hidden {
+  opacity: 0;
+  transform: translate(-50%, -4px);
+}
+
+/* Le bouton occupe le coin ; on décale légèrement la pastille de droite. */
+body.scene3d-ready .scene .float-card.b {
+  right: 48px;
+}
+
+/* ---------- Thème clair ---------- */
+html[data-theme="light"] .scene3d-toggle {
+  background: rgba(255, 255, 255, .8);
+  color: var(--text);
+}
+html[data-theme="light"] .scene3d-toggle:hover,
+html[data-theme="light"] .scene3d-toggle:focus-visible,
+html[data-theme="light"] .scene3d-toggle.is-paused {
+  color: var(--mint);
+  background: rgba(15, 156, 136, .12);
+}
+html[data-theme="light"] .scene3d-hint {
+  background: rgba(255, 255, 255, .82);
+}
+
+@media (max-width: 720px) {
+  .scene3d-toggle {
+    top: 8px;
+    right: 8px;
+  }
+  .scene3d-hint {
+    top: 76px;
+    font-size: 9.5px;
+    padding: 5px 8px;
+  }
+  body.scene3d-ready .scene .float-card.b {
+    right: 44px;
+  }
+}

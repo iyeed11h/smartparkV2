@@ -15,6 +15,7 @@ function smartpark_routes()
         'reset-password'      => array('FrontController', 'resetPassword', null),
         'profile'             => array('FrontController', 'profile',       array('Admin', 'Agent', 'Conducteur')),
         'user-space'          => array('FrontController', 'userSpace',     array('Admin', 'Agent', 'Conducteur')),
+        'assistant'           => array('AssistantController', 'chat',      null),
 
         /* Back office — Admin uniquement */
         'admin/login'         => array('AuthController', 'adminLoginForm', null),
@@ -26,6 +27,9 @@ function smartpark_routes()
         'admin/users/save'    => array('UserController', 'save',         array('Admin')),
         'admin/users/delete'  => array('UserController', 'delete',       array('Admin')),
         'admin/users/toggle'  => array('UserController', 'toggle',       array('Admin')),
+        'admin/password-requests'         => array('PasswordResetController', 'index',   array('Admin')),
+        'admin/password-requests/approve' => array('PasswordResetController', 'approve', array('Admin')),
+        'admin/password-requests/reject'  => array('PasswordResetController', 'reject',  array('Admin')),
 
         'recherche'           => array('ParkingController', 'search',       array('Admin', 'Agent', 'Conducteur')),
         'parking'             => array('ParkingController', 'show',         array('Admin', 'Agent', 'Conducteur')),

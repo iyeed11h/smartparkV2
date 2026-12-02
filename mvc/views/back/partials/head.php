@@ -12,4 +12,5 @@
   <link rel="stylesheet" href="<?= url('assets/front/css/auth.css') ?>">
   <link rel="stylesheet" href="<?= url('assets/back/css/style.css') ?>">
   <link rel="stylesheet" href="<?= url('assets/back/css/labtrack.css') ?>">
+  <link rel="stylesheet" href="<?= url('assets/back/css/premium.css') ?>">
 </head>

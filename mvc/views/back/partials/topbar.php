@@ -7,6 +7,13 @@ $labels = array(
     'admin/users'        => 'Utilisateurs',
     'admin/users/create' => 'Nouvel utilisateur',
     'admin/users/edit'   => 'Modifier un utilisateur',
+    'admin/password-requests' => 'Demandes de mot de passe',
+    'admin/parkings'     => 'Parking',
+    'admin/reservation'  => 'Réservations / Paiement',
+    'admin/service'      => 'Services',
+    'admin/abonnements'  => 'Abonnements',
+    'admin/vehicule'     => 'Véhicules',
+    'admin/reclamations' => 'Avis / Réclamations',
 );
 $current = isset($labels[$pageKey]) ? $labels[$pageKey] : 'Administration';
 $initial = $u ? strtoupper(substr($u['name'], 0, 1)) : 'A';

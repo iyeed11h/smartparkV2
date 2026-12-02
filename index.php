@@ -33,6 +33,8 @@ require_once __DIR__ . '/mvc/controllers/FrontController.php';
 require_once __DIR__ . '/mvc/controllers/AuthController.php';
 require_once __DIR__ . '/mvc/controllers/AdminController.php';
 require_once __DIR__ . '/mvc/controllers/UserController.php';
+require_once __DIR__ . '/mvc/controllers/PasswordResetController.php';
+require_once __DIR__ . '/mvc/controllers/AssistantController.php';
 require_once __DIR__ . '/mvc/controllers/ParkingController.php';
 require_once __DIR__ . '/mvc/controllers/ReservationController.php';
 require_once __DIR__ . '/mvc/controllers/ServicesController.php';
