@@ -70,20 +70,6 @@ function smartpark_routes()
         'reclamations/save'        => array('ComplaintController', 'save',        array('Admin', 'Agent', 'Conducteur')),
         'reclamations/delete'      => array('ComplaintController', 'delete',      array('Admin', 'Agent', 'Conducteur')),
         'admin/reclamations'       => array('ComplaintController', 'adminManage', array('Admin')),
-
-        /* Ancienne version statique (démo), servie par FrontController::legacy() */
-        'legacy/index'        => array('FrontController', 'legacy', null),
-        'legacy/login'        => array('FrontController', 'legacy', null),
-        'legacy/recherche'    => array('FrontController', 'legacy', null),
-        'legacy/parking'      => array('FrontController', 'legacy', null),
-        'legacy/reservations' => array('FrontController', 'legacy', null),
-        'legacy/paiement'     => array('FrontController', 'legacy', null),
-        'legacy/vehicules'    => array('FrontController', 'legacy', null),
-        'legacy/services'     => array('FrontController', 'legacy', null),
-        'legacy/abonnement'   => array('FrontController', 'legacy', null),
-        'legacy/avis'         => array('FrontController', 'legacy', null),
-        'legacy/admin'        => array('FrontController', 'legacy', array('Admin')),
-        'legacy/users'        => array('FrontController', 'legacy', array('Admin')),
     );
 }
 

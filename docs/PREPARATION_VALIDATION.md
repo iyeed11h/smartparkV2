@@ -24,8 +24,8 @@ Questions/réponses courtes pour expliquer le projet à l'oral.
 ## Axe 1.1 — CRUD
 
 **« Où sont les opérations CRUD ? »**
-« Dans `models/UserModel.php` : `create()`, `find()/all()`, `update()`, `remove()`.
-`UserController` les appelle (Admin uniquement) et `views/back/modules/users/manage.php`
+« Dans `mvc/models/UserModel.php` : `create()`, `find()/all()`, `update()`, `remove()`.
+`UserController` les appelle (Admin uniquement) et `mvc/views/back/modules/users/manage.php`
 affiche le tableau ; `form.php` sert à la création et à l'édition. »
 
 **« Comment garantir l'unicité de l'e-mail ? »**
@@ -65,8 +65,8 @@ le véhicule principal reste enregistré. Le détail est dans `docs/REGLES_METIE
 
 ## Axe 1.4 — Architecture
 
-« Model = données (`models/`), View = HTML (`views/front/modules`, `views/back/modules`,
-`views/back/pages`), Controller = orchestration (`controllers/`). `index.php` choisit le
+« Model = données (`mvc/models/`), View = HTML (`mvc/views/front/modules`, `mvc/views/back/modules`,
+`mvc/views/back/pages`), Controller = orchestration (`mvc/controllers/`). `index.php` choisit le
 contrôleur selon `?page=`. Les helpers sont dans `config/routes.php`, la config DB dans
 `config/database.php`, le back office utilise Bootstrap et `assets/back/css/labtrack.css`.
 Chaque module — y compris les utilisateurs — a son contrôleur, son modèle et ses vues. »
@@ -90,5 +90,5 @@ Chaque module — y compris les utilisateurs — a son contrôleur, son modèle 
 - [ ] Je sais montrer la table `users` et une table de module liée par `user_id`
 - [ ] Je sais montrer une erreur de validation PHP puis une règle métier qui refuse une suppression
 - [ ] Je sais expliquer la jointure `INNER JOIN users` dans le front et le back
-- [ ] Je sais montrer le MVC dédié des utilisateurs (`UserController` + `views/back/modules/users/`)
+- [ ] Je sais montrer le MVC dédié des utilisateurs (`UserController` + `mvc/views/back/modules/users/`)
 - [ ] Je sais citer les six vues du Project Board, une par membre

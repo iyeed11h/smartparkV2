@@ -15,7 +15,7 @@ corrigé et testé localement. Elle n'a pas remplacé la réflexion du groupe.
 
 ## 2. Ce qui a été aidé par l'IA
 
-- Structure `config/`, `models/`, `controllers/`, `views/front`, `views/back`, `assets/`.
+- Structure `config/`, `mvc/models/`, `mvc/controllers/`, `mvc/views/front`, `mvc/views/back`, `assets/`.
 - `UserModel.php` (CRUD, hachage bcrypt, repli JSON) et la matrice de rôles.
 - `AuthController.php` / `AdminController.php` (sessions, CSRF, contrôle d'accès).
 - Vues front/back et CSS associé.
@@ -27,7 +27,7 @@ corrigé et testé localement. Elle n'a pas remplacé la réflexion du groupe.
 ## 3. Justification des choix
 
 - **PHP MVC** : répond directement aux critères « config base de données PHP »,
-  « models/UserModel.php », « views front/back », « controllers ».
+  « mvc/models/UserModel.php », « views front/back », « controllers ».
 - **PDO avec repli JSON** : la soutenance fonctionne même si MySQL n'est pas démarré.
 - **Back office Admin uniquement** : exigence « l'utilisateur ne voit rien de l'admin ».
 - **CSRF + `password_hash()` + requêtes préparées** : reprise du workshop sécurité.
@@ -45,9 +45,9 @@ corrigé et testé localement. Elle n'a pas remplacé la réflexion du groupe.
 | Hash exposé | `public_user()` le retire systématiquement |
 | Pas de CSRF | `csrf_field()` + `verify_csrf()` sur tous les POST |
 | Doublons (API JSON, ancien SQL) | Supprimés : une seule base PHP (`database.sql`) |
-| Retour de l'ancienne version statique | Restaurée puis intégrée dans la nouvelle arborescence (`views/front/*.html`, `views/back/pages/*.html`, `assets/js/user.*.js`) et servie par `FrontController::legacy()` ; liens `.html` convertis en `?page=legacy/...` |
-| Nouvelle arborescence demandée | `assets/back/{css,js}/vendor`, `config/{Mailer,mail.*}`, `views/back/{pages,partials}`, `LICENSE` |
-| Agent autorisé dans l'ancien back office JS | Retiré de `auth.js` (`Agent: ['view']`) et garde `Auth.guard(['Admin'])` |
+| Ancienne version statique | Supprimée : routes `legacy/*`, méthode `FrontController::legacy()`, pages `.html` et JS morts retirés ; tout passe par le MVC PHP (`?page=...`) |
+| Nouvelle arborescence demandée | `assets/back/{css,js}/vendor`, `config/{Mailer,mail.*}`, `mvc/views/back/{pages,partials}`, `LICENSE` |
+| Ancien back office JS | Supprimé avec `assets/front/js/auth.js` ; le back office est rendu par les contrôleurs PHP et gardé par le rôle Admin |
 | Syntaxe | Vérifiée avec `php -l` et `node --check` : 0 erreur |
 
 ---

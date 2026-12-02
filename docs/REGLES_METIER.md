@@ -1,15 +1,15 @@
 # Règles métiers — SmartPark
 
 Ce document décrit le **contrat commun** appliqué par les six modules MVC.
-Le socle technique (`models/ModuleCrudModel.php`, `controllers/ModuleCrudController.php`)
+Le socle technique (`mvc/models/ModuleCrudModel.php`, `mvc/controllers/ModuleCrudController.php`)
 est partagé. Chaque module possède néanmoins son propre modèle (`*RecordModel`),
 son propre contrôleur (`*Controller`) et ses propres vues dédiées :
-`views/front/modules/<module>/manage.php` et `views/back/modules/<module>/manage.php`.
+`mvc/views/front/modules/<module>/manage.php` et `mvc/views/back/modules/<module>/manage.php`.
 Ces vues composent des partials CRUD communs, sans partager une vue unique entre modules.
 
 La **gestion des utilisateurs** suit exactement le même principe, avec son propre
-contrôleur (`controllers/UserController.php`), son modèle (`models/UserModel.php`) et
-ses vues (`views/back/modules/users/{manage,form}.php`), sans passer par `AdminController`.
+contrôleur (`mvc/controllers/UserController.php`), son modèle (`mvc/models/UserModel.php`) et
+ses vues (`mvc/views/back/modules/users/{manage,form}.php`), sans passer par `AdminController`.
 
 ---
 
@@ -45,9 +45,9 @@ ORDER BY r.id DESC;
 
 | Élément | Fichier / règle |
 | --- | --- |
-| Contrôleur | `controllers/UserController.php` — `index`, `form`, `save`, `delete`, `toggle` (Admin uniquement) |
-| Modèle | `models/UserModel.php` — `all`, `find`, `create`, `update`, `remove`, `toggleStatus`, `validate` |
-| Vues | `views/back/modules/users/manage.php` (liste, filtres, stats) et `form.php` (création/édition) |
+| Contrôleur | `mvc/controllers/UserController.php` — `index`, `form`, `save`, `delete`, `toggle` (Admin uniquement) |
+| Modèle | `mvc/models/UserModel.php` — `all`, `find`, `create`, `update`, `remove`, `toggleStatus`, `validate` |
+| Vues | `mvc/views/back/modules/users/manage.php` (liste, filtres, stats) et `form.php` (création/édition) |
 | Validation client | `assets/back/js/users.js` — nom 3–80, e-mail, rôle/statut fermés, mot de passe ≥ 6 + confirmation |
 | Validation serveur | `UserModel::validate()` — mêmes règles + e-mail unique + protections du compte courant |
 | Tables | `users` ; les six tables de modules pointent vers elle par `user_id` |
@@ -94,5 +94,5 @@ ORDER BY r.id DESC;
 - « Quelle est la jointure ? » → `<table_module>.user_id = users.id`, avec
   `INNER JOIN` et affichage de `users.name` dans le front **et** le back.
 - « La gestion des utilisateurs est-elle un module comme les autres ? » → oui :
-  `UserController` + `UserModel` + `views/back/modules/users/`, avec sa validation
+  `UserController` + `UserModel` + `mvc/views/back/modules/users/`, avec sa validation
   client/serveur et ses règles métier (e-mail unique, protections admin).

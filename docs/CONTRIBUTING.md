@@ -6,13 +6,13 @@ Les branches suivies dans le dépôt (voir capture GitHub) :
 
 | Branche | Responsable | Contenu |
 | --- | --- | --- |
-| `feature/user-auth` | Connexion / inscription | `AuthController`, `views/front/login.php`, sessions |
-| `feature/user-profile` | Profil utilisateur | `views/front/profile.php`, `user_space.php` |
+| `feature/user-auth` | Connexion / inscription | `AuthController`, `mvc/views/front/login.php`, sessions |
+| `feature/user-profile` | Profil utilisateur | `mvc/views/front/profile.php`, `user_space.php` |
 | `docs/contributors` | Documentation | `README.md`, `CONTRIBUTING.md`, `PROJECT_BOARD.md` |
 | `feature/security-sessions` | Sécurité | CSRF, `session_regenerate_id()`, logout total |
 | `feature/user-database` | Base de données | `config/database.php`, `database.sql`, `UserModel` |
 | `feature/user-validation` | Validation | `assets/front/js/form-validation.js`, contrôles PHP |
-| `feature/user-backoffice` | Back office | `AdminController`, `views/back/*`, `assets/back/*` |
+| `feature/user-backoffice` | Back office | `AdminController`, `mvc/views/back/*`, `assets/back/*` |
 
 ## Règles
 

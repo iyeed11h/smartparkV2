@@ -28,17 +28,17 @@ if (!in_array($lang, array('fr', 'en', 'ar'), true)) {
 $_SESSION['lang'] = $lang;
 $SMARTPARK_LANG = require __DIR__ . '/config/lang/' . $lang . '.php';
 
-require_once __DIR__ . '/controllers/Controller.php';
-require_once __DIR__ . '/controllers/FrontController.php';
-require_once __DIR__ . '/controllers/AuthController.php';
-require_once __DIR__ . '/controllers/AdminController.php';
-require_once __DIR__ . '/controllers/UserController.php';
-require_once __DIR__ . '/controllers/ParkingController.php';
-require_once __DIR__ . '/controllers/ReservationController.php';
-require_once __DIR__ . '/controllers/ServicesController.php';
-require_once __DIR__ . '/controllers/SubscriptionController.php';
-require_once __DIR__ . '/controllers/VehicleController.php';
-require_once __DIR__ . '/controllers/ComplaintController.php';
+require_once __DIR__ . '/mvc/controllers/Controller.php';
+require_once __DIR__ . '/mvc/controllers/FrontController.php';
+require_once __DIR__ . '/mvc/controllers/AuthController.php';
+require_once __DIR__ . '/mvc/controllers/AdminController.php';
+require_once __DIR__ . '/mvc/controllers/UserController.php';
+require_once __DIR__ . '/mvc/controllers/ParkingController.php';
+require_once __DIR__ . '/mvc/controllers/ReservationController.php';
+require_once __DIR__ . '/mvc/controllers/ServicesController.php';
+require_once __DIR__ . '/mvc/controllers/SubscriptionController.php';
+require_once __DIR__ . '/mvc/controllers/VehicleController.php';
+require_once __DIR__ . '/mvc/controllers/ComplaintController.php';
 
 $page = isset($_GET['page']) ? trim((string) $_GET['page'], '/') : '';
 $definition = route_definition($page);

@@ -11,14 +11,14 @@ Correspondance entre les exigences et les fichiers livrés.
 | Opération | Fichier |
 | --- | --- |
 | Create | `UserModel::create()` via `UserController::save()` |
-| Read | `UserModel::all()/find()/findByEmail()`, `views/back/modules/users/manage.php` |
+| Read | `UserModel::all()/find()/findByEmail()`, `mvc/views/back/modules/users/manage.php` |
 | Update | `UserModel::update()` (rôle, statut, mot de passe) via `UserController::save()` |
 | Delete | `UserModel::remove()` (dernier administrateur protégé) via `UserController::delete()` |
 | Toggle statut | `UserModel::toggleStatus()` via `UserController::toggle()` |
 | Validation | `UserModel::validate()` + `assets/back/js/users.js` |
 
 Le module Utilisateurs a donc son propre MVC (`UserController`, `UserModel`,
-`views/back/modules/users/`), distinct du dashboard `AdminController`.
+`mvc/views/back/modules/users/`), distinct du dashboard `AdminController`.
 
 **Deux entités liées par une jointure** : chaque module possède une table avec
 `user_id` → `users.id` et une requête `INNER JOIN users` (`ModuleCrudModel::allWithOwner()`).
@@ -32,9 +32,9 @@ La jointure est visible dans le front (colonnes « Auteur ») et le back
   `UserController::__construct()`, `ModuleCrudController`).
 - Inscription publique (`AuthController::register()`) → rôle forcé `Conducteur`.
 - Activer/désactiver, changer rôle, réinitialiser MDP depuis
-  `views/back/modules/users/manage.php` et `form.php`.
+  `mvc/views/back/modules/users/manage.php` et `form.php`.
 - Scripts : `assets/back/js/users.js`, `assets/back/js/admin.js`.
-- SOCLE des modules : `models/ModuleCrudModel.php`, `controllers/ModuleCrudController.php`,
+- SOCLE des modules : `mvc/models/ModuleCrudModel.php`, `mvc/controllers/ModuleCrudController.php`,
   vues dédiées par module + partials `_form.php` / `_table.php`,
   `assets/js/module.validation.js`.
 
@@ -42,12 +42,12 @@ La jointure est visible dans le front (colonnes « Auteur ») et le back
 
 | Exigence | Fichier |
 | --- | --- |
-| Session PHP + `session_regenerate_id()` | `controllers/AuthController.php` |
+| Session PHP + `session_regenerate_id()` | `mvc/controllers/AuthController.php` |
 | Logout utilisateur et admin | `AuthController::logout()` → `?page=logout` |
-| Login admin dédié | `AuthController::adminLogin*()`, `views/back/pages/login.php` |
-| Conducteur ne voit rien de l'admin | `index.php`, `views/front/includes/*`, `views/back/*` |
-| Hash bcrypt | `models/UserModel.php` |
-| Requêtes préparées | `models/Model.php` |
+| Login admin dédié | `AuthController::adminLogin*()`, `mvc/views/back/pages/login.php` |
+| Conducteur ne voit rien de l'admin | `index.php`, `mvc/views/front/includes/*`, `mvc/views/back/*` |
+| Hash bcrypt | `mvc/models/UserModel.php` |
+| Requêtes préparées | `mvc/models/Model.php` |
 | CSRF | `config/routes.php` + `Controller::checkCsrf()` |
 | XSS | `e()` dans les vues |
 | Hash non exposé | `public_user()` |

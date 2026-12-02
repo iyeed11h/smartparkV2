@@ -78,7 +78,7 @@ des branches réelles, de `docs/PROJECT_BOARD.md` et de `docs/REGLES_METIER.md`.
 > Back office Admin avec jointure sur `users`. J’ai aussi assuré l’intégration finale sur `main` :
 > routes, contrôle d’accès par rôle, sidebar/navbar, `database.sql`, documentation
 > (`CRITERES_VALIDATION.md`, `REGLES_METIER.md`, `PREPARATION_VALIDATION.md`) et le
-> module Utilisateurs en MVC dédié (`UserController`, `views/back/modules/users/`).
+> module Utilisateurs en MVC dédié (`UserController`, `mvc/views/back/modules/users/`).
 
 **Commits à citer :** `feat(services): services complémentaires en MVC`, `feat(crud): CRUD service PDO/JSON, jointure users, validation et back office`, `feat(js): validation client des formulaires CRUD`, `docs: grille de validation et règles métiers des modules CRUD`.
 

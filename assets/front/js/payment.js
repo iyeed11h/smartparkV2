@@ -2,7 +2,7 @@
    payment.js — paiement simulé + enregistrement de la réservation
    ============================================================ */
 
-/* on relit les infos envoyées par index.php?page=legacy/parking dans l'URL */
+/* on relit les infos envoyées par index.php?page=parking dans l'URL */
 const pid = query('parking') || 'lafayette';
 const chosen = PARKINGS.find(function (p) { return p.id === pid; }) || PARKINGS[1];
 const spot = query('spot') || 'B04';
