@@ -14,5 +14,5 @@ Voir `CONTRIBUTING.md` pour les branches et le workflow, et `PROJECT_BOARD.md` p
 
 Les six modules métier partagent le même socle : `users` + `<module>_records` joints par
 `user_id`, CRUD front/back, validation client (`assets/js/module.validation.js`) et serveur
-(`validate()` des `*RecordModel`). Le module Utilisateurs est décrit dans
-`docs/MVC_UTILISATEURS.md` ; les six autres dans `docs/MVC_MODULES.md`.
+(`validate()` des `*RecordModel`). Tout le code MVC est regroupé dans `mvc/` :
+`mvc/controllers/`, `mvc/models/`, `mvc/views/`.

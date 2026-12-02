@@ -125,8 +125,7 @@ smartpark/
 │                          # modules/<module>/manage.php, modules/users/{manage,form}.php, partials/
 ├── docs/                  # DB_INSTALL, ARCHITECTURE_EXPLICATION, CRITERES_VALIDATION,
 │                          # REGLES_METIER, CONTRIBUTING, PROJECT_BOARD, BOARD_VUES_PAR_MEMBRE,
-│                          # PREPARATION_VALIDATION, IA_TRANSPARENCE, MVC_MODULES, MVC_UTILISATEURS,
-│                          # contributors
+│                          # PREPARATION_VALIDATION, IA_TRANSPARENCE, contributors
 ├── storage/               # généré : users.json, <module>_records.json, mail.log — jamais commité
 ├── index.php              # routeur unique (session, langue, filtre de rôle)
 ├── database.sql
@@ -142,8 +141,6 @@ smartpark/
 - [`docs/ARCHITECTURE_EXPLICATION.md`](docs/ARCHITECTURE_EXPLICATION.md) — expliquer le MVC à l'oral.
 - [`docs/CRITERES_VALIDATION.md`](docs/CRITERES_VALIDATION.md) — correspondance avec la grille.
 - [`docs/REGLES_METIER.md`](docs/REGLES_METIER.md) — jointure `users`, validation et règles par module.
-- [`docs/MVC_MODULES.md`](docs/MVC_MODULES.md) — organisation MVC des 6 modules métier.
-- [`docs/MVC_UTILISATEURS.md`](docs/MVC_UTILISATEURS.md) — organisation MVC du module Utilisateurs.
 - [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) / [`docs/PROJECT_BOARD.md`](docs/PROJECT_BOARD.md) — branches et suivi.
 - [`docs/BOARD_VUES_PAR_MEMBRE.md`](docs/BOARD_VUES_PAR_MEMBRE.md) — contenu des six vues du Project Board.
 - [`docs/PREPARATION_VALIDATION.md`](docs/PREPARATION_VALIDATION.md) — questions/réponses pour la soutenance.
