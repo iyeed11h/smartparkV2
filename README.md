@@ -157,12 +157,12 @@ HTTPS et journalisation à prévoir pour la production.
 
 | # | Module | Responsable | Branche | État sur `main` |
 | --- | --- | --- | --- | --- |
-| 1 | Parking | Maamoun | `01-Maamoun-Parking` | ✅ fusionné (`2622d7a`) |
-| 2 | Réservation / Paiement | Aziz | `02-Aziz-Reservation-Paiement` | ✅ fusionné (`5e072a1`) |
-| 3 | Services | Iyeed | `03-Iyeed-Services` | ✅ fusionné (`5d0e5ab`) |
-| 4 | Abonnement | Adem | `04-Adem-Abonnement` | ✅ fusionné (`9d45230`) |
-| 5 | Véhicules | Amen Allah | `05-AmenAllah-Vehicules` | ✅ fusionné (`11ee37d`) |
-| 6 | Avis / Réclamations | Youcef | `06-Youcef-Avis-Reclamations` | ✅ fusionné (`1106bf5`) |
+| 1 | Parking | Maamoun | `01-Maamoun-Parking` | 
+| 2 | Réservation / Paiement | Aziz | `02-Aziz-Reservation-Paiement` | 
+| 3 | Services | Iyeed | `03-Iyeed-Services` |
+| 4 | Abonnement | Adem | `04-Adem-Abonnement` | 
+| 5 | Véhicules | Amen Allah | `05-AmenAllah-Vehicules` |
+| 6 | Avis / Réclamations | Youcef | `06-Youcef-Avis-Reclamations` | 
 
 Chaque module suit le même contrat :
 
