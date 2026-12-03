@@ -68,14 +68,6 @@ $serviceLinks = array(
         'desc'  => 'Avis et réclamations',
     ),
 );
-
-$servicesActive = false;
-foreach ($serviceLinks as $serviceLink) {
-    if (in_array($pageKey, $serviceLink['match'], true)) {
-        $servicesActive = true;
-        break;
-    }
-}
 ?>
 <!-- Le theme est applique dans head.php ; ici seulement le bouton de bascule. -->
 
@@ -91,26 +83,21 @@ foreach ($serviceLinks as $serviceLink) {
       <a class="nav-link" href="<?= $homeUrl ?>#cest-quoi">Découvrir</a>
       <a class="nav-link" href="<?= $homeUrl ?>#comment-ca-marche">Parcours</a>
       <?php if ($u): ?>
-        <div class="nav-dropdown">
-          <button type="button" class="nav-link nav-drop-toggle<?= $servicesActive ? ' active' : '' ?>" aria-expanded="false" aria-controls="nav-services-menu" aria-haspopup="menu">
-            <span>Services</span>
-            <span class="nav-drop-chevron" aria-hidden="true">▾</span>
-          </button>
-          <div class="nav-dropdown-menu" id="nav-services-menu" role="menu" aria-hidden="true">
-            <?php foreach ($serviceLinks as $serviceLink): ?>
-              <?php $itemActive = in_array($pageKey, $serviceLink['match'], true); ?>
-              <a class="nav-drop-item<?= $itemActive ? ' is-active' : '' ?>" role="menuitem" href="<?= url($serviceLink['url']) ?>"<?= $itemActive ? ' aria-current="page"' : '' ?>>
-                <span class="nav-drop-icon" aria-hidden="true"><?= $serviceLink['icon'] ?></span>
-                <span class="nav-drop-text">
-                  <b><?= e($serviceLink['label']) ?></b>
-                  <small><?= e($serviceLink['desc']) ?></small>
-                </span>
-              </a>
-            <?php endforeach; ?>
-          </div>
-        </div>
-        <a class="nav-link<?= nav_active('user-space', $pageKey) ?>" href="<?= url('user-space') ?>">Mon espace</a>
-        <a class="nav-link<?= nav_active('profile', $pageKey) ?>" href="<?= url('profile') ?>">Mon profil</a>
+        <?php /* Les services SmartPark sont affichés directement dans la barre,
+                 côte à côte, juste avant « Mon espace » (pas de menu déroulant). */ ?>
+        <span class="nav-services" aria-label="Services SmartPark">
+          <?php foreach ($serviceLinks as $serviceLink): ?>
+            <?php $itemActive = in_array($pageKey, $serviceLink['match'], true); ?>
+            <a class="nav-link nav-service<?= $itemActive ? ' active' : '' ?>"
+               href="<?= url($serviceLink['url']) ?>"
+               title="<?= e($serviceLink['label'] . ' — ' . $serviceLink['desc']) ?>"<?= $itemActive ? ' aria-current="page"' : '' ?>>
+              <span class="nav-service-icon" aria-hidden="true"><?= $serviceLink['icon'] ?></span>
+              <span class="nav-service-label"><?= e($serviceLink['label']) ?></span>
+            </a>
+          <?php endforeach; ?>
+        </span>
+        <a class="nav-link nav-account<?= nav_active('user-space', $pageKey) ?>" href="<?= url('user-space') ?>">Mon espace</a>
+        <a class="nav-link nav-account<?= nav_active('profile', $pageKey) ?>" href="<?= url('profile') ?>">Mon profil</a>
       <?php endif; ?>
     </nav>
 

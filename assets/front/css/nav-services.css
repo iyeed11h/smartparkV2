@@ -1,191 +1,149 @@
 /* ============================================================
-   assets/front/css/nav-services.css — menu déroulant « Services ».
+   assets/front/css/nav-services.css — services SmartPark affichés
+   directement dans la navbar, côte à côte, avant « Mon espace ».
    Complète style.css / app.css / theme.css (thème sombre par défaut).
    ============================================================ */
 
-.nav-dropdown {
-  position: relative;
-  display: inline-flex;
-}
-
-/* Le bouton reprend l'apparence d'un .nav-link, sans bord ni fond natif. */
-.nav-drop-toggle {
+/* Groupe de liens inline : aucune liste déroulante. */
+.nav-services {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  width: auto;
-  border: 0;
-  background: transparent;
-  font-family: inherit;
-  line-height: inherit;
-  cursor: pointer;
-  appearance: none;
-  -webkit-appearance: none;
-}
-
-.nav-drop-chevron {
-  display: inline-block;
-  font-size: 10px;
-  line-height: 1;
-  opacity: .65;
-  transition: transform .2s ease;
-}
-
-.nav-dropdown.is-open .nav-drop-chevron,
-.nav-drop-toggle[aria-expanded="true"] .nav-drop-chevron {
-  transform: rotate(180deg);
-}
-
-/* Panneau flottant sur grand écran. */
-.nav-dropdown-menu {
-  position: absolute;
-  top: calc(100% + 10px);
-  left: 0;
-  z-index: 120;
-  display: grid;
-  gap: 2px;
-  width: min(320px, calc(100vw - 32px));
-  padding: 8px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--panel);
-  box-shadow: var(--shadow-md, 0 18px 50px rgba(0, 0, 0, .35));
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(-6px) scale(.98);
-  transform-origin: top left;
-  pointer-events: none;
-  transition: opacity .18s ease, transform .18s ease, visibility .18s;
-}
-
-.nav-dropdown.is-open .nav-dropdown-menu,
-.nav-dropdown-menu[aria-hidden="false"] {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-  pointer-events: auto;
-}
-
-.nav-drop-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 9px 10px;
-  border-radius: 10px;
-  color: var(--muted);
-  text-decoration: none;
-  transition: background .15s ease, color .15s ease;
-}
-
-.nav-drop-item:hover,
-.nav-drop-item:focus-visible,
-.nav-drop-item.is-active {
-  color: var(--text);
-  background: var(--accent-soft, rgba(56, 232, 208, .1));
-  outline: none;
-}
-
-.nav-drop-item:focus-visible {
-  box-shadow: 0 0 0 2px var(--accent-line, rgba(56, 232, 208, .35));
-}
-
-.nav-drop-icon {
-  flex: 0 0 28px;
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 9px;
-  background: rgba(255, 255, 255, .05);
-  font-size: 15px;
-  line-height: 1;
-}
-
-.nav-drop-text {
-  display: grid;
+  flex-wrap: wrap;
   gap: 1px;
-  min-width: 0;
 }
 
-.nav-drop-text b {
-  color: var(--text);
+.nav-service {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 8px;
   font-size: 12.5px;
-  font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.1;
+  white-space: nowrap;
 }
 
-.nav-drop-text small {
-  color: var(--muted);
-  font-size: 10.5px;
-  line-height: 1.35;
+.nav-service-icon {
+  display: inline-block;
+  font-size: 13px;
+  line-height: 1;
+  transform: translateY(-.5px);
 }
 
-.nav-drop-item.is-active .nav-drop-text b {
-  color: var(--mint);
+/* Léger retrait avant les liens de compte pour distinguer les deux groupes. */
+.nav-services + .nav-account {
+  margin-left: 4px;
 }
 
-/* ---------- Thème clair ---------- */
-html[data-theme="light"] .nav-dropdown-menu {
-  background: var(--panel);
-  box-shadow: var(--shadow-md);
-}
-
-html[data-theme="light"] .nav-drop-icon {
-  background: rgba(15, 32, 58, .05);
-}
-
-html[data-theme="light"] .nav-drop-item:hover,
-html[data-theme="light"] .nav-drop-item:focus-visible,
-html[data-theme="light"] .nav-drop-item.is-active {
-  background: var(--accent-soft);
-}
-
-/* ---------- Mobile : accordéon dans le menu vertical ---------- */
-@media (max-width: 900px) {
-  .nav-dropdown {
-    display: block;
-    width: 100%;
+/* ---------- Desktop : libellés lisibles, sans icônes ----------
+   La barre s'élargit un peu au-delà du conteneur de page afin que les
+   7 services, « Mon espace » et « Mon profil » tiennent sur une ligne. */
+@media (min-width: 1366px) {
+  .front-nav .container {
+    width: min(1400px, 100% - 40px);
   }
 
-  .nav-drop-toggle {
-    width: 100%;
-    justify-content: space-between;
+  .nav-service-icon {
+    display: none;
   }
 
-  .nav-dropdown-menu {
-    position: static;
-    width: 100%;
-    max-height: 0;
-    margin-top: 0;
+  .nav-links > .nav-link {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .nav-service {
+    padding: 7px 6px;
+  }
+}
+
+/* ---------- Écrans intermédiaires : icônes seules ----------
+   L'infobulle (title) reprend le libellé et la description, de sorte que
+   les 7 services restent tous visibles côte à côte sur une seule ligne. */
+@media (min-width: 1000px) and (max-width: 1365px) {
+  .nav-service {
+    padding: 7px 7px;
+  }
+
+  .nav-service-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
     padding: 0;
+    margin: -1px;
     overflow: hidden;
-    border: 1px solid transparent;
-    border-radius: 12px;
-    background: transparent;
-    box-shadow: none;
-    opacity: 1;
-    visibility: hidden;
-    transform: none;
-    pointer-events: none;
-    transition: max-height .28s ease, padding .28s ease, visibility .28s, border-color .28s, background .28s;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+/* 1000–1199 px : la barre est étroite, on resserre aussi les liens principaux
+   afin d'éviter un retour à la ligne de « Mon profil ». */
+@media (min-width: 1000px) and (max-width: 1199px) {
+  .nav-links {
+    gap: 2px;
   }
 
-  .nav-dropdown.is-open .nav-dropdown-menu,
-  .nav-dropdown-menu[aria-hidden="false"] {
-    max-height: 580px;
+  .nav-links > .nav-link {
+    padding: 9px 5px;
+  }
+
+  .nav-service {
+    gap: 2px;
+    padding: 7px 4px;
+  }
+
+  .nav-services + .nav-account {
+    margin-left: 2px;
+  }
+}
+
+/* ---------- Mobile : liens empilés dans le menu vertical ---------- */
+@media (max-width: 1000px) {
+  .nav-services {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 2px;
+    margin: 4px 0;
     padding: 6px;
-    visibility: visible;
-    pointer-events: auto;
-    border-color: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 12px;
     background: rgba(255, 255, 255, .03);
   }
 
-  html[data-theme="light"] .nav-dropdown.is-open .nav-dropdown-menu,
-  html[data-theme="light"] .nav-dropdown-menu[aria-hidden="false"] {
-    background: rgba(15, 32, 58, .03);
+  .nav-services::before {
+    content: "Services SmartPark";
+    padding: 2px 8px 6px;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-transform: uppercase;
   }
 
-  .nav-drop-item {
-    padding: 10px;
+  .nav-service {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .nav-service-label {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+
+  .nav-services + .nav-account {
+    margin-left: 0;
+  }
+
+  html[data-theme="light"] .nav-services {
+    background: rgba(15, 32, 58, .03);
   }
 }
