@@ -1,5 +1,5 @@
 /* ============================================================
-   search.js — filtres, tri et carte de la page recherche
+   search.js — filtres, tri, résultats et carte de la recherche
    ============================================================ */
 
 document.getElementById('dest').value = query('q');
@@ -56,24 +56,114 @@ function draw() {
   document.getElementById('results').innerHTML = list.length
     ? list.map(parkingCardHTML).join('')
     : '<div class="card text-center">Aucun parking ne correspond à votre recherche.</div>';
+
+  /* les cartes n'ont pas d'identifiant dans common.js : on l'ajoute ici. */
+  const cards = document.querySelectorAll('#results .parking-card');
+  list.forEach(function (p, i) {
+    if (cards[i]) cards[i].setAttribute('data-parking-id', p.id);
+  });
+
+  /* la carte suit exactement la liste filtrée / triée. */
+  if (window.SmartParkMap && typeof window.SmartParkMap.setParkings === 'function') {
+    window.SmartParkMap.setParkings(list);
+  }
+
   setupReveal();
 }
 
-/* la carte: on place les 6 parkings avec des pastilles colorées */
-function drawMap() {
-  const positions = [[18, 30], [40, 20], [64, 22], [82, 46], [30, 66], [58, 76]];
-  const html = PARKINGS.map(function (p, i) {
-    const pos = positions[i];
-    return '<a href="?page=parking&id=' + p.id + '" title="' + p.name + '" style="position:absolute;left:' + pos[0] + '%;top:' + pos[1] + '%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;border:2px solid ' + p.color + ';background:' + p.color + '22;color:' + p.color + ';display:grid;place-items:center;font-weight:900;box-shadow:0 0 18px ' + p.color + '55">P</a>';
-  }).join('');
-  document.getElementById('map').innerHTML = html + '<div style="position:absolute;bottom:10px;left:10px;font-size:11px;color:var(--muted)">Carte simplifiée des parkings de Tunis</div>';
+/* ---------- survol / focus d'une carte résultat -> marqueur ---------- */
+const resultsEl = document.getElementById('results');
+
+function cardFromEvent(event) {
+  if (!event || !event.target || !event.target.closest) return null;
+  return event.target.closest('.parking-card[data-parking-id]');
 }
 
-document.getElementById('map-btn').addEventListener('click', function () {
-  const map = document.getElementById('map');
-  map.classList.toggle('hidden');
-  if (!map.classList.contains('hidden')) drawMap();
-});
+function setCardActive(card, on) {
+  if (!card) return;
+  if (on) {
+    document.querySelectorAll('#results .parking-card.is-map-active').forEach(function (other) {
+      if (other !== card) other.classList.remove('is-map-active');
+    });
+    card.classList.add('is-map-active');
+  } else {
+    card.classList.remove('is-map-active');
+  }
+}
+
+if (resultsEl) {
+  let hoveredCard = null;
+
+  resultsEl.addEventListener('mouseover', function (event) {
+    const card = cardFromEvent(event);
+    if (!card || card === hoveredCard) return;
+    if (card.contains(event.relatedTarget)) return;
+
+    hoveredCard = card;
+    setCardActive(card, true);
+    if (window.SmartParkMap) {
+      window.SmartParkMap.highlight(card.getAttribute('data-parking-id'), true);
+      window.SmartParkMap.open(card.getAttribute('data-parking-id'));
+    }
+  });
+
+  resultsEl.addEventListener('mouseout', function (event) {
+    const card = cardFromEvent(event);
+    if (!card || card !== hoveredCard) return;
+    if (card.contains(event.relatedTarget)) return;
+
+    hoveredCard = null;
+    setCardActive(card, false);
+    if (window.SmartParkMap) {
+      window.SmartParkMap.highlight(card.getAttribute('data-parking-id'), false);
+    }
+  });
+
+  resultsEl.addEventListener('focusin', function (event) {
+    const card = cardFromEvent(event);
+    if (!card) return;
+    setCardActive(card, true);
+    if (window.SmartParkMap) {
+      window.SmartParkMap.highlight(card.getAttribute('data-parking-id'), true);
+      window.SmartParkMap.open(card.getAttribute('data-parking-id'));
+    }
+  });
+
+  resultsEl.addEventListener('focusout', function (event) {
+    const card = cardFromEvent(event);
+    if (!card) return;
+    if (card.contains(event.relatedTarget)) return;
+    setCardActive(card, false);
+    if (window.SmartParkMap) {
+      window.SmartParkMap.highlight(card.getAttribute('data-parking-id'), false);
+    }
+  });
+}
+
+/* ---------- bouton carte : afficher / masquer élégamment ---------- */
+const mapBtn = document.getElementById('map-btn');
+const mapPanel = document.getElementById('smartpark-map-panel');
+
+function setMapExpanded(expanded) {
+  if (!mapBtn) return;
+  mapBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+  mapBtn.classList.toggle('is-active', expanded);
+  const label = mapBtn.querySelector('.map-btn-label');
+  if (label) label.textContent = expanded ? 'Masquer la carte' : 'Afficher la carte';
+}
+
+if (mapBtn && mapPanel) {
+  setMapExpanded(!mapPanel.classList.contains('is-collapsed'));
+
+  mapBtn.addEventListener('click', function () {
+    const collapsed = mapPanel.classList.toggle('is-collapsed');
+    setMapExpanded(!collapsed);
+
+    if (!collapsed && window.SmartParkMap && window.SmartParkMap.invalidate) {
+      setTimeout(function () { window.SmartParkMap.invalidate(); }, 420);
+    }
+  });
+}
 
 document.getElementById('search-form').addEventListener('submit', function (e) { e.preventDefault(); draw(); });
 
