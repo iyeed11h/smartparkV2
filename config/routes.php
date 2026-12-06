@@ -17,10 +17,22 @@ function smartpark_routes()
         'user-space'          => array('FrontController', 'userSpace',     array('Admin', 'Agent', 'Conducteur')),
         'assistant'           => array('AssistantController', 'chat',      null),
 
+        /* Temps réel — billets QR, console Agent, notifications */
+        'agent'               => array('AgentController', 'console',        array('Admin', 'Agent')),
+        'agent/feed'          => array('AgentController', 'feed',           array('Admin', 'Agent')),
+        'agent/validate'      => array('AgentController', 'validate',       array('Admin', 'Agent')),
+        'ticket/create'       => array('TicketController', 'create',        array('Admin', 'Agent', 'Conducteur')),
+        'notifications'       => array('NotificationController', 'index',   array('Admin', 'Agent', 'Conducteur')),
+        'notifications/feed'  => array('NotificationController', 'feed',    array('Admin', 'Agent', 'Conducteur')),
+        'notifications/read'  => array('NotificationController', 'read',    array('Admin', 'Agent', 'Conducteur')),
+        'notifications/read-all' => array('NotificationController', 'readAll', array('Admin', 'Agent', 'Conducteur')),
+
         /* Back office — Admin uniquement */
         'admin/login'         => array('AuthController', 'adminLoginForm', null),
         'admin'               => array('AdminController', 'dashboard',    array('Admin')),
         'admin/dashboard'     => array('AdminController', 'dashboard',    array('Admin')),
+        'admin/analytics'     => array('AnalyticsController', 'index',    array('Admin')),
+        'admin/analytics/export' => array('AnalyticsController', 'export', array('Admin')),
         'admin/users'         => array('UserController', 'index',        array('Admin')),
         'admin/users/create'  => array('UserController', 'form',         array('Admin')),
         'admin/users/edit'    => array('UserController', 'form',         array('Admin')),
@@ -114,6 +126,18 @@ function url($path = '')
 function redirect($path = '')
 {
     header('Location: ' . url($path));
+    exit;
+}
+
+/** Réponse JSON uniforme pour les endpoints Fetch. */
+function json_response($data, $status = 200)
+{
+    http_response_code($status);
+    if (!headers_sent()) {
+        header('Content-Type: application/json; charset=utf-8');
+        header('Cache-Control: no-store');
+    }
+    echo json_encode($data, JSON_UNESCAPED_UNICODE);
     exit;
 }
 
@@ -218,8 +242,8 @@ function has_role($roles)
 function permissions_matrix()
 {
     return array(
-        'Admin'      => array('view', 'create', 'edit', 'delete', 'changeRole', 'toggleStatus', 'resetPassword', 'accessAdmin'),
-        'Agent'      => array('view'),
+        'Admin'      => array('view', 'create', 'edit', 'delete', 'changeRole', 'toggleStatus', 'resetPassword', 'accessAdmin', 'accessAgent', 'accessAnalytics', 'scanTickets'),
+        'Agent'      => array('view', 'accessAgent', 'scanTickets'),
         'Conducteur' => array('view'),
     );
 }

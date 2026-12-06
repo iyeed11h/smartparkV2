@@ -1,0 +1,709 @@
+/* ============================================================
+   assets/front/css/map.css — carte interactive SmartPark.
+   Chargé après leaflet.css (vendor) sur la page recherche.
+   ============================================================ */
+
+/* ---------- 1. Panneau premium ---------- */
+.smartpark-map-panel {
+  position: relative;
+  margin: 0 0 24px;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(120% 145% at 12% 0%, rgba(56, 232, 208, .16), transparent 58%),
+    radial-gradient(120% 145% at 92% 6%, rgba(139, 124, 255, .18), transparent 60%),
+    linear-gradient(160deg, #0a1220, #0e1a2f 55%, #0a1120);
+  box-shadow: 0 26px 66px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(255, 255, 255, .05);
+  overflow: hidden;
+  max-height: 520px;
+  opacity: 1;
+  transition:
+    max-height .5s cubic-bezier(.22, .8, .3, 1),
+    opacity .35s ease,
+    margin .5s ease,
+    border-color .3s ease;
+}
+
+.smartpark-map-panel.is-collapsed {
+  max-height: 0;
+  opacity: 0;
+  margin-bottom: 0;
+  border-color: transparent;
+  pointer-events: none;
+}
+
+/* Le conteneur Leaflet crée son propre contexte d'empilement : la barre
+   d'outils et la légende passent ainsi au-dessus des tuiles et popups. */
+#map.smartpark-map {
+  position: relative;
+  z-index: 0;
+  height: 420px;
+  width: 100%;
+  border-radius: 21px;
+  background:
+    radial-gradient(70% 80% at 22% 12%, rgba(56, 232, 208, .16), transparent 62%),
+    radial-gradient(70% 80% at 84% 18%, rgba(139, 124, 255, .18), transparent 62%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, .035) 0 1px, transparent 1px 46px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .035) 0 1px, transparent 1px 46px),
+    linear-gradient(160deg, #0a1424, #0d1a30 58%, #091120);
+}
+
+#map.smartpark-map.leaflet-container {
+  background:
+    radial-gradient(70% 80% at 22% 12%, rgba(56, 232, 208, .16), transparent 62%),
+    radial-gradient(70% 80% at 84% 18%, rgba(139, 124, 255, .18), transparent 62%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, .035) 0 1px, transparent 1px 46px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .035) 0 1px, transparent 1px 46px),
+    linear-gradient(160deg, #0a1424, #0d1a30 58%, #091120);
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+}
+
+/* Si les tuiles échouent, le dégradé reste visible (les tuiles cassées sont
+   masquées par map.js). */
+#map.smartpark-map.has-tile-errors {
+  background:
+    radial-gradient(80% 90% at 20% 8%, rgba(56, 232, 208, .20), transparent 62%),
+    radial-gradient(80% 90% at 86% 16%, rgba(139, 124, 255, .22), transparent 64%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, .04) 0 1px, transparent 1px 52px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .04) 0 1px, transparent 1px 52px),
+    linear-gradient(160deg, #0b1626, #0e1c33 55%, #091120);
+}
+
+/* ---------- 2. Barre d'outils ---------- */
+.smartpark-map-toolbar {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  max-width: calc(100% - 90px);
+}
+
+.map-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 13px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  background: rgba(9, 16, 29, .80);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .30);
+  transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+.map-tool:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent-line, rgba(56, 232, 208, .42));
+  background: rgba(12, 22, 39, .94);
+  box-shadow: 0 13px 30px rgba(0, 0, 0, .38), 0 0 0 1px rgba(56, 232, 208, .08);
+}
+
+.map-tool:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 2px;
+}
+
+.map-tool:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.map-tool.is-loading {
+  color: var(--mint);
+}
+
+.map-tool__icon {
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* Statut (géolocalisation, etc.) */
+.smartpark-map-status {
+  position: absolute;
+  top: 58px;
+  left: 14px;
+  z-index: 900;
+  max-width: calc(100% - 28px);
+  padding: 6px 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(56, 232, 208, .28);
+  background: rgba(9, 16, 29, .84);
+  color: var(--mint);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .28);
+}
+
+.smartpark-map-status:empty {
+  display: none;
+}
+
+/* ---------- 3. Légende + attribution ---------- */
+.smartpark-map-legend {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  background: rgba(9, 16, 29, .80);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .30);
+}
+
+.map-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.map-legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 9px currentColor;
+  color: var(--mint);
+  flex: 0 0 auto;
+}
+
+.map-legend-dot.is-busy { background: var(--orange); color: var(--orange); }
+.map-legend-dot.is-full { background: var(--red); color: var(--red); }
+
+.smartpark-map-attrib {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 900;
+  padding: 3px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, .08);
+  background: rgba(9, 16, 29, .68);
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.smartpark-map-attrib a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.smartpark-map-attrib a:hover { color: var(--text); }
+
+/* ---------- 4. Marqueurs personnalisés ---------- */
+.map-pin-wrap {
+  background: none;
+  border: 0;
+}
+
+.map-pin {
+  position: relative;
+  display: block;
+  width: 40px;
+  height: 50px;
+  filter: drop-shadow(0 9px 14px rgba(0, 0, 0, .48));
+  transform-origin: 50% 100%;
+  transition: transform .2s cubic-bezier(.22, .8, .3, 1);
+}
+
+.map-pin-wrap:hover .map-pin,
+.map-pin-wrap.is-highlighted .map-pin {
+  transform: translateY(-3px) scale(1.1);
+}
+
+.map-pin__halo {
+  position: absolute;
+  left: 50%;
+  top: 19px;
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+  border-radius: 50%;
+  background: var(--pin, var(--mint));
+  opacity: .38;
+  pointer-events: none;
+  animation: mapPinPulse 2.4s ease-out infinite;
+}
+
+@keyframes mapPinPulse {
+  0%   { transform: scale(.62); opacity: .46; }
+  65%  { transform: scale(1.9);  opacity: 0;   }
+  100% { transform: scale(1.9);  opacity: 0;   }
+}
+
+.map-pin__body {
+  position: absolute;
+  left: 1px;
+  top: 0;
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, .88);
+  background:
+    radial-gradient(circle at 34% 26%, rgba(255, 255, 255, .55), transparent 52%),
+    var(--pin, var(--mint));
+  box-shadow: 0 7px 16px rgba(0, 0, 0, .38);
+}
+
+.map-pin-wrap.is-highlighted .map-pin__body {
+  box-shadow:
+    0 0 0 5px rgba(56, 232, 208, .22),
+    0 12px 24px rgba(0, 0, 0, .48);
+}
+
+.map-pin__letter {
+  color: #06120f;
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -.02em;
+}
+
+.map-pin__tail {
+  position: absolute;
+  left: 50%;
+  bottom: 5px;
+  z-index: 1;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--pin, var(--mint));
+  transform: translateX(-50%) rotate(45deg);
+  box-shadow: 0 7px 14px rgba(0, 0, 0, .35);
+}
+
+/* Position de l'utilisateur */
+.map-user-wrap {
+  background: none;
+  border: 0;
+}
+
+.map-user {
+  position: relative;
+  display: block;
+  width: 28px;
+  height: 28px;
+}
+
+.map-user__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(77, 163, 255, .75);
+  background: rgba(77, 163, 255, .16);
+  animation: mapUserPulse 2.6s ease-out infinite;
+}
+
+.map-user__dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: var(--blue, #4da3ff);
+  border: 2px solid #fff;
+  box-shadow: 0 0 12px rgba(77, 163, 255, .8);
+}
+
+@keyframes mapUserPulse {
+  0%   { transform: scale(.7); opacity: .8; }
+  100% { transform: scale(1.9); opacity: 0;  }
+}
+
+/* ---------- 5. Popups Leaflet ---------- */
+.smartpark-map .leaflet-popup-content-wrapper {
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: linear-gradient(160deg, rgba(14, 23, 41, .98), rgba(9, 17, 32, .985));
+  color: var(--text);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .48), inset 0 1px 0 rgba(255, 255, 255, .05);
+}
+
+.smartpark-map .leaflet-popup-content {
+  margin: 14px 16px;
+  min-width: 210px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.smartpark-map .leaflet-popup-tip {
+  background: #0c1629;
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+
+.smartpark-map .leaflet-popup-close-button {
+  color: var(--muted);
+  font-size: 18px;
+  padding: 6px 8px 0 0;
+}
+
+.smartpark-map .leaflet-popup-close-button:hover { color: var(--text); }
+
+.sp-popup__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 3px;
+}
+
+.sp-popup__name {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -.01em;
+}
+
+.sp-popup__badge {
+  flex: 0 0 auto;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  white-space: nowrap;
+}
+
+.sp-popup__badge--mint { color: #06120f; background: var(--mint); }
+.sp-popup__badge--orange { color: #1b1203; background: var(--orange); }
+.sp-popup__badge--red { color: #1b0505; background: var(--red); }
+
+.sp-popup__address {
+  color: var(--muted);
+  font-size: 11px;
+  margin-bottom: 11px;
+}
+
+.sp-popup__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  padding: 10px 11px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .035);
+}
+
+.sp-popup__grid > div { display: flex; flex-direction: column; gap: 1px; }
+
+.sp-popup__k {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.sp-popup__grid strong {
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.sp-popup__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 11px;
+  padding: 7px 12px;
+  border-radius: 9px;
+  background: linear-gradient(100deg, var(--mint), var(--lime));
+  color: #06120f;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: .01em;
+  box-shadow: 0 8px 18px rgba(56, 232, 208, .20);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.sp-popup__link:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 11px 22px rgba(56, 232, 208, .28);
+}
+
+/* Contrôles de zoom Leaflet */
+.smartpark-map .leaflet-control-zoom {
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .34);
+}
+
+.smartpark-map .leaflet-control-zoom a {
+  width: 34px;
+  height: 34px;
+  line-height: 33px;
+  background: rgba(9, 16, 29, .86);
+  color: var(--text);
+  border-bottom-color: rgba(255, 255, 255, .10);
+  font-size: 18px;
+}
+
+.smartpark-map .leaflet-control-zoom a:hover {
+  background: rgba(14, 26, 45, .96);
+  color: var(--mint);
+}
+
+/* ---------- 6. Carte de secours (sans Leaflet) ---------- */
+.map-fallback {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(80% 90% at 18% 10%, rgba(56, 232, 208, .20), transparent 60%),
+    radial-gradient(80% 90% at 86% 18%, rgba(139, 124, 255, .22), transparent 62%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, .04) 0 1px, transparent 1px 48px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .04) 0 1px, transparent 1px 48px),
+    linear-gradient(160deg, #0a1424, #0d1a30 56%, #091120);
+}
+
+.map-fallback::before,
+.map-fallback::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  opacity: .5;
+}
+
+.map-fallback::before {
+  left: -10%;
+  top: 30%;
+  width: 120%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(56, 232, 208, .28), transparent);
+  transform: rotate(-7deg);
+  box-shadow: 0 120px 0 rgba(139, 124, 255, .16), 0 -160px 0 rgba(255, 255, 255, .08);
+}
+
+.map-fallback::after {
+  left: 40%;
+  top: -10%;
+  width: 2px;
+  height: 120%;
+  background: linear-gradient(180deg, transparent, rgba(139, 124, 255, .24), transparent);
+  transform: rotate(14deg);
+  box-shadow: -220px 0 0 rgba(255, 255, 255, .06), 260px 0 0 rgba(56, 232, 208, .14);
+}
+
+.fallback-pin {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, .88);
+  background:
+    radial-gradient(circle at 34% 26%, rgba(255, 255, 255, .5), transparent 52%),
+    var(--pin, var(--mint));
+  color: #06120f;
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, .42);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.fallback-pin:hover,
+.fallback-pin.is-map-active {
+  transform: translate(-50%, -50%) scale(1.14);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, .48), 0 0 0 5px rgba(56, 232, 208, .18);
+  z-index: 4;
+}
+
+.fallback-pin.is-available::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  z-index: -1;
+  border-radius: 50%;
+  border: 2px solid var(--pin, var(--mint));
+  animation: mapPinPulse 2.4s ease-out infinite;
+}
+
+.fallback-pin__label {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 9px);
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: rgba(9, 16, 29, .92);
+  color: var(--text);
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease;
+}
+
+.fallback-pin:hover .fallback-pin__label,
+.fallback-pin:focus-visible .fallback-pin__label {
+  opacity: 1;
+}
+
+.map-fallback__note {
+  position: absolute;
+  left: 14px;
+  bottom: 38px;
+  z-index: 3;
+  padding: 4px 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, .08);
+  background: rgba(9, 16, 29, .68);
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+
+.fallback-user {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: var(--blue, #4da3ff);
+  box-shadow: 0 0 0 7px rgba(77, 163, 255, .18), 0 0 18px rgba(77, 163, 255, .75);
+}
+
+/* ---------- 7. Carte mise en avant par une carte résultat ---------- */
+.parking-card {
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.parking-card.is-map-active {
+  border-color: var(--accent-line, rgba(56, 232, 208, .42));
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .32), 0 0 0 1px rgba(56, 232, 208, .20);
+  transform: translateY(-2px);
+}
+
+/* ---------- 8. Thème clair ---------- */
+html[data-theme="light"] .smartpark-map-panel {
+  background:
+    radial-gradient(120% 145% at 12% 0%, rgba(15, 156, 136, .14), transparent 58%),
+    radial-gradient(120% 145% at 92% 6%, rgba(106, 90, 240, .14), transparent 60%),
+    linear-gradient(160deg, #ffffff, #eef4fb 60%, #e6edf7);
+  box-shadow: 0 22px 55px rgba(20, 33, 58, .16), inset 0 1px 0 #fff;
+}
+
+html[data-theme="light"] .map-tool,
+html[data-theme="light"] .smartpark-map-status,
+html[data-theme="light"] .smartpark-map-legend,
+html[data-theme="light"] .smartpark-map-attrib,
+html[data-theme="light"] .map-fallback__note {
+  background: rgba(255, 255, 255, .92);
+  border-color: rgba(15, 32, 58, .12);
+  color: var(--text);
+  box-shadow: 0 10px 24px rgba(20, 33, 58, .12);
+}
+
+html[data-theme="light"] .smartpark-map-status { color: var(--mint); }
+html[data-theme="light"] .smartpark-map-attrib { color: var(--muted); }
+
+html[data-theme="light"] .smartpark-map .leaflet-popup-content-wrapper {
+  background: linear-gradient(160deg, #ffffff, #f4f8fd);
+  color: var(--text);
+  box-shadow: 0 20px 50px rgba(20, 33, 58, .18);
+}
+
+html[data-theme="light"] .smartpark-map .leaflet-popup-tip { background: #fff; }
+
+html[data-theme="light"] .smartpark-map .leaflet-control-zoom a {
+  background: rgba(255, 255, 255, .94);
+  color: var(--text);
+  border-bottom-color: rgba(15, 32, 58, .12);
+}
+
+html[data-theme="light"] .smartpark-map .leaflet-control-zoom a:hover {
+  background: #ffffff;
+  color: var(--mint);
+}
+
+html[data-theme="light"] .fallback-pin__label {
+  background: rgba(255, 255, 255, .96);
+  color: var(--text);
+}
+
+/* ---------- 9. Responsive ---------- */
+@media (max-width: 720px) {
+  .smartpark-map-panel { border-radius: 17px; max-height: 470px; }
+  #map.smartpark-map { height: 340px; border-radius: 16px; }
+  .smartpark-map-toolbar { top: 10px; left: 10px; gap: 6px; max-width: calc(100% - 20px); }
+  .map-tool { padding: 8px 10px; font-size: 11px; }
+  .smartpark-map-status { top: 50px; left: 10px; }
+  .smartpark-map-legend {
+    right: 10px;
+    bottom: 10px;
+    left: 10px;
+    justify-content: center;
+    gap: 8px;
+    padding: 7px 9px;
+  }
+  .smartpark-map-attrib { left: 10px; bottom: 56px; }
+  .map-fallback__note { left: 10px; bottom: 62px; }
+}
+
+@media (max-width: 420px) {
+  .smartpark-map-legend { font-size: 9.5px; }
+  .map-legend-item { font-size: 9.5px; }
+  .map-tool__text { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-pin__halo,
+  .map-user__ring,
+  .fallback-pin.is-available::after { animation: none; }
+  .smartpark-map-panel,
+  .map-pin,
+  .fallback-pin,
+  .parking-card { transition: none; }
+}

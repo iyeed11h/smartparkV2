@@ -7,7 +7,13 @@ const pid = query('parking') || 'lafayette';
 const chosen = PARKINGS.find(function (p) { return p.id === pid; }) || PARKINGS[1];
 const spot = query('spot') || 'B04';
 const level = query('level') || '0';
-const date = query('date') || 'Mar. 17 nov. 2026';
+const date = query('date') || 'Aujourd’hui';
+const now = new Date();
+const dateIso = query('date_iso') || [
+  now.getFullYear(),
+  String(now.getMonth() + 1).padStart(2, '0'),
+  String(now.getDate()).padStart(2, '0')
+].join('-');
 const time = query('slot') || '14:00';
 const duration = query('duration') || '2 h';
 const hours = Number(query('hours')) || 2;
@@ -68,27 +74,70 @@ setInterval(function () {
     String(Math.floor(seconds / 60)).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0');
 }, 1000);
 
-/* paiement : on crée la réservation et on la garde dans le navigateur */
+/* paiement : on crée le billet QR côté serveur */
 document.getElementById('pay').addEventListener('click', function () {
-  const ref = 'RS-' + (1047 + Math.floor(Math.random() * 50));
-  const booking = {
-    id: ref,
-    driver: 'Karim Trabelsi',
-    parking: chosen.short,
-    spot: spot,
-    date: date,
-    slot: time + ' – ' + end,
-    amount: total,
-    payment: 'Payé',
-    status: 'Confirmée'
-  };
+  const btn = this;
+  const original = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = '⏳ Validation du paiement…';
 
-  const mine = storeGet('reservations', RESERVATIONS_SEED);
-  storeSet('reservations', [booking].concat(mine));
+  const body = new FormData();
+  const csrf = document.querySelector('meta[name="csrf-token"]');
+  body.append('csrf_token', csrf ? csrf.getAttribute('content') : '');
+  body.append('parking', chosen.name);
+  body.append('parking_id', chosen.id);
+  body.append('spot', spot);
+  body.append('date', dateIso);
+  body.append('slot', time + ' – ' + end);
+  body.append('hours', String(hours));
+  body.append('amount', String(total));
+  body.append('reservation_ref', new URLSearchParams(window.location.search).get('ref') || '');
 
-  document.getElementById('ref').textContent = ref;
-  document.getElementById('step-pay').classList.add('hidden');
-  document.getElementById('recap').classList.add('hidden');
-  document.getElementById('step-done').classList.remove('hidden');
-  toast('Réservation confirmée avec succès !');
+  fetch('?page=ticket/create', {
+    method: 'POST',
+    body: body,
+    credentials: 'same-origin',
+    headers: { 'X-Requested-With': 'XMLHttpRequest' }
+  }).then(function (response) {
+    return response.text().then(function (text) {
+      try { return JSON.parse(text); } catch (e) { return { ok: false, message: 'Réponse serveur invalide.' }; }
+    });
+  }).then(function (data) {
+    if (!data.ok || !data.ticket) {
+      throw new Error(data.message || 'Le billet n’a pas pu être créé.');
+    }
+    const ticket = data.ticket;
+
+    if (window.SmartParkTickets) {
+      window.SmartParkTickets.show(ticket);
+    }
+    const status = document.getElementById('ticket-status');
+    if (status) {
+      status.textContent = ticket.status;
+      status.className = 'badge ' + (ticket.status_tone || 'mint');
+    }
+
+    const booking = {
+      id: ticket.code,
+      driver: 'Karim Trabelsi',
+      parking: ticket.parking_short || chosen.short,
+      spot: ticket.spot,
+      date: ticket.date_label || date,
+      slot: ticket.slot,
+      amount: ticket.amount,
+      payment: 'Payé',
+      status: 'Confirmée'
+    };
+    const mine = storeGet('reservations', RESERVATIONS_SEED);
+    storeSet('reservations', [booking].concat(mine));
+
+    document.getElementById('step-pay').classList.add('hidden');
+    document.getElementById('recap').classList.add('hidden');
+    document.getElementById('step-done').classList.remove('hidden');
+    toast('Paiement accepté — billet QR ' + ticket.code + ' généré !');
+  }).catch(function (error) {
+    btn.disabled = false;
+    btn.innerHTML = original;
+    toast(error.message || 'Paiement impossible. Réessayez.');
+  });
 });

@@ -1,9 +1,11 @@
 <?php
+require_once __DIR__ . '/../../../models/NotificationModel.php';
 $u = current_user();
 $pageKey = isset($_GET['page']) ? (string) $_GET['page'] : 'admin';
 $labels = array(
     'admin'              => 'Vue d’ensemble',
     'admin/dashboard'    => 'Vue d’ensemble',
+    'admin/analytics'    => 'Analytique',
     'admin/users'        => 'Utilisateurs',
     'admin/users/create' => 'Nouvel utilisateur',
     'admin/users/edit'   => 'Modifier un utilisateur',
@@ -14,6 +16,8 @@ $labels = array(
     'admin/abonnements'  => 'Abonnements',
     'admin/vehicule'     => 'Véhicules',
     'admin/reclamations' => 'Avis / Réclamations',
+    'agent'              => 'Console Agent',
+    'notifications'      => 'Notifications',
 );
 $current = isset($labels[$pageKey]) ? $labels[$pageKey] : 'Administration';
 $initial = $u ? strtoupper(substr($u['name'], 0, 1)) : 'A';
@@ -29,6 +33,7 @@ $initial = $u ? strtoupper(substr($u['name'], 0, 1)) : 'A';
   </div>
   <div class="topbar-right">
     <span class="topbar-date"><?= e(date('d/m/Y')) ?></span>
+    <?php include __DIR__ . '/notifications_bell.php'; ?>
     <button class="icon-btn" id="theme-toggle" type="button" title="Changer de thème" aria-label="Changer de thème">🌗</button>
     <div class="user-chip">
       <span class="avatar user-avatar"><?= e($initial) ?></span>
