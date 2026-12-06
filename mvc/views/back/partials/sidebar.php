@@ -1,6 +1,10 @@
 <?php
+require_once __DIR__ . '/../../../models/NotificationModel.php';
+require_once __DIR__ . '/../../../models/TicketModel.php';
 $u = current_user();
 $pendingPwd = class_exists('PasswordResetModel') ? PasswordResetModel::pendingCount() : 0;
+$unreadNotif = $u ? NotificationModel::unreadCount($u['id'], $u['role']) : 0;
+$ticketStats = class_exists('TicketModel') ? TicketModel::stats() : array('parked' => 0);
 ?>
 <aside class="admin-sidebar" id="admin-sidebar">
   <a class="admin-brand" href="<?= url('admin') ?>">
@@ -18,6 +22,18 @@ $pendingPwd = class_exists('PasswordResetModel') ? PasswordResetModel::pendingCo
         <?php if ($pendingPwd > 0): ?><span class="nav-badge"><?= (int) $pendingPwd ?></span><?php endif; ?>
       </a>
       <a class="admin-link" href="<?= url('admin/users/create') ?>"><span class="nav-ico">＋</span> Nouvel utilisateur</a>
+    </div>
+    <div class="nav-group">
+      <span class="nav-group-label">Temps réel</span>
+      <a class="admin-link" href="<?= url('agent') ?>">
+        <span class="nav-ico">🛡</span> Console Agent
+        <?php if ((int) $ticketStats['parked'] > 0): ?><span class="nav-badge"><?= (int) $ticketStats['parked'] ?></span><?php endif; ?>
+      </a>
+      <a class="admin-link" href="<?= url('admin/analytics') ?>"><span class="nav-ico">◔</span> Analytique</a>
+      <a class="admin-link" href="<?= url('notifications') ?>">
+        <span class="nav-ico">🔔</span> Notifications
+        <?php if ($unreadNotif > 0): ?><span class="nav-badge"><?= (int) $unreadNotif ?></span><?php endif; ?>
+      </a>
     </div>
     <div class="nav-group">
       <span class="nav-group-label">Module Parking</span>

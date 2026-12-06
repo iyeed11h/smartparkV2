@@ -3,4 +3,5 @@
 <script src="<?= url('assets/front/js/script.js') ?>?v=6"></script>
 <script src="<?= url('assets/front/js/scene3d.js') ?>?v=1"></script>
 <script src="<?= url('assets/front/js/assistant.js') ?>?v=1"></script>
+<script src="<?= url('assets/front/js/notifications.js') ?>?v=1"></script>
 <script>SPARK.initPage();</script>

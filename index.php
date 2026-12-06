@@ -41,6 +41,10 @@ require_once __DIR__ . '/mvc/controllers/ServicesController.php';
 require_once __DIR__ . '/mvc/controllers/SubscriptionController.php';
 require_once __DIR__ . '/mvc/controllers/VehicleController.php';
 require_once __DIR__ . '/mvc/controllers/ComplaintController.php';
+require_once __DIR__ . '/mvc/controllers/TicketController.php';
+require_once __DIR__ . '/mvc/controllers/AgentController.php';
+require_once __DIR__ . '/mvc/controllers/NotificationController.php';
+require_once __DIR__ . '/mvc/controllers/AnalyticsController.php';
 
 $page = isset($_GET['page']) ? trim((string) $_GET['page'], '/') : '';
 $definition = route_definition($page);

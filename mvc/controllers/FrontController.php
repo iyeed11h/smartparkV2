@@ -6,6 +6,7 @@
 require_once __DIR__ . '/Controller.php';
 require_once __DIR__ . '/../models/UserModel.php';
 require_once __DIR__ . '/../models/PasswordResetModel.php';
+require_once __DIR__ . '/../models/NotificationModel.php';
 require_once __DIR__ . '/../../config/Mailer.php';
 
 class FrontController extends Controller
@@ -58,6 +59,13 @@ class FrontController extends Controller
                 $user = UserModel::findByEmail($email);
                 if ($user) {
                     PasswordResetModel::createFor($user);
+                    NotificationModel::pushRole(
+                        'Admin',
+                        'Nouvelle demande de mot de passe',
+                        $user['name'] . ' (' . $user['email'] . ') demande une réinitialisation.',
+                        'warning',
+                        url('admin/password-requests')
+                    );
                     Mailer::send(
                         $user['email'],
                         'SmartPark — demande de réinitialisation',

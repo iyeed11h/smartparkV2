@@ -1,6 +1,7 @@
 <?php
 /* Barre de navigation du front office.
    $u contient l'utilisateur connecté, ou null pour un visiteur. */
+require_once __DIR__ . '/../../../models/NotificationModel.php';
 $u = current_user();
 $pageKey = isset($_GET['page']) ? (string) $_GET['page'] : '';
 
@@ -104,6 +105,12 @@ $serviceLinks = array(
     <div class="nav-actions">
       <!-- Bascule de theme : Admin, Conducteur, Agent ou visiteur. -->
       <button class="icon-link theme-toggle" id="theme-toggle" type="button" title="Changer de thème" aria-label="Changer de thème">🌗</button>
+
+      <?php if ($u): ?><?php include __DIR__ . '/notifications_bell.php'; ?><?php endif; ?>
+
+      <?php if (has_role(array('Agent'))): ?>
+        <a class="btn outline sm" href="<?= url('agent') ?>">🛡 Console</a>
+      <?php endif; ?>
 
       <!-- Le lien back office n'existe QUE pour le rôle Admin. -->
       <?php if ($isAdmin): ?>

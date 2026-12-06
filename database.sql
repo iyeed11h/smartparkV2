@@ -109,7 +109,47 @@ CREATE TABLE IF NOT EXISTS password_reset_requests (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ------------------------------------------------------------
---  4. Données de démonstration
+--  4. Billets QR, validations Agent et notifications temps réel
+--     (créées aussi automatiquement par les modèles au premier accès)
+-- ------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS parking_tickets (
+  id              INT AUTO_INCREMENT PRIMARY KEY,
+  user_id         INT NOT NULL DEFAULT 0,
+  code            VARCHAR(20) NOT NULL,
+  reservation_ref VARCHAR(30) NOT NULL DEFAULT '',
+  parking         VARCHAR(120) NOT NULL DEFAULT '',
+  parking_id      VARCHAR(60) NOT NULL DEFAULT '',
+  spot            VARCHAR(10) NOT NULL DEFAULT '',
+  date            DATE NULL,
+  slot            VARCHAR(40) NOT NULL DEFAULT '',
+  hours           DECIMAL(5,2) NOT NULL DEFAULT 1,
+  amount          DECIMAL(8,2) NOT NULL DEFAULT 0,
+  status          ENUM('Réservé', 'Entré', 'Sorti', 'Annulé', 'Expiré') NOT NULL DEFAULT 'Réservé',
+  entry_at        DATETIME NULL,
+  exit_at         DATETIME NULL,
+  created_at      DATETIME NOT NULL,
+  UNIQUE KEY uq_ticket_code (code),
+  KEY idx_ticket_user (user_id),
+  KEY idx_ticket_status (status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS notifications (
+  id         INT AUTO_INCREMENT PRIMARY KEY,
+  user_id    INT NOT NULL DEFAULT 0,
+  `role`     VARCHAR(20) NOT NULL DEFAULT '',
+  title      VARCHAR(160) NOT NULL DEFAULT '',
+  body       VARCHAR(500) NOT NULL DEFAULT '',
+  type       VARCHAR(20) NOT NULL DEFAULT 'info',
+  link       VARCHAR(255) NOT NULL DEFAULT '',
+  read_at    DATETIME NULL,
+  created_at DATETIME NOT NULL,
+  KEY idx_notification_user (user_id),
+  KEY idx_notification_role (`role`),
+  KEY idx_notification_read (read_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ------------------------------------------------------------
+--  5. Données de démonstration
 --     (les utilisateurs d'abord : les modules référencent users.id)
 -- ------------------------------------------------------------
 INSERT INTO users (id, name, email, password_hash, role, status, created) VALUES

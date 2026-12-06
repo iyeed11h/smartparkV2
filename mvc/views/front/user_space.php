@@ -34,6 +34,13 @@
     <a class="card" href="<?= url('recherche') ?>"><h3>🔍 Rechercher</h3><p class="muted">Trouver un parking disponible.</p></a>
     <a class="card" href="<?= url('reservations') ?>"><h3>📅 Réservations</h3><p class="muted">Voir les réservations et leur statut.</p></a>
     <a class="card" href="<?= url('paiement') ?>"><h3>💳 Paiement</h3><p class="muted">Régler une réservation en ligne.</p></a>
+    <a class="card" href="<?= url('notifications') ?>"><h3>🔔 Notifications</h3><p class="muted">Suivre les alertes et billets en temps réel.</p></a>
+    <?php if (has_role(array('Admin', 'Agent'))): ?>
+      <a class="card" href="<?= url('agent') ?>"><h3>🛡 Console Agent</h3><p class="muted">Valider les entrées / sorties et scanner les QR.</p></a>
+    <?php endif; ?>
+    <?php if (has_role(array('Admin'))): ?>
+      <a class="card" href="<?= url('admin/analytics') ?>"><h3>📈 Analytique</h3><p class="muted">Revenus, occupation et export CSV.</p></a>
+    <?php endif; ?>
     <a class="card" href="<?= url('services') ?>"><h3>🧼 Services</h3><p class="muted">Découvrir les services complémentaires.</p></a>
     <a class="card" href="<?= url('abonnement') ?>"><h3>🎫 Abonnement</h3><p class="muted">Comparer les formules disponibles.</p></a>
     <a class="card" href="<?= url('vehicules') ?>"><h3>🚗 Véhicules</h3><p class="muted">Gérer et consulter mes véhicules.</p></a>
