@@ -48,10 +48,19 @@
     <span class="badge mint">Paiement accepté</span>
     <h2 class="mt16">Réservation confirmée !</h2>
     <p class="muted mt16" style="max-width:440px;margin:16px auto 0">Présentez le QR code ci-dessous à l’entrée du parking — la barrière s’ouvrira automatiquement.</p>
-    <div class="panel mt32" style="width:190px;margin:32px auto 0;padding:18px">
-      <div style="width:130px;height:130px;margin:0 auto;background:repeating-linear-gradient(45deg,#eaf2ff 0 6px,transparent 6px 12px);border-radius:8px"></div>
-      <strong class="tiny mt8" style="display:block" id="ref"></strong>
+
+    <div class="payment-ticket" id="payment-ticket">
+      <div id="ticket-qr" class="qr-box" style="width:150px;height:150px"></div>
+      <div>
+        <span class="badge mint" id="ticket-status">Billet QR</span>
+        <h4 class="mt8">Billet <code id="ref" data-ticket-field="code">…</code></h4>
+        <p><span data-ticket-field="parking">…</span> · place <span data-ticket-field="spot">…</span></p>
+        <p><span data-ticket-field="date">…</span> · <span data-ticket-field="slot">…</span></p>
+        <p><strong data-ticket-field="amount">…</strong></p>
+        <button class="btn outline sm mt16" type="button" data-ticket-qr="" id="ticket-open">Afficher / imprimer le QR</button>
+      </div>
     </div>
+
     <div class="cta-row mt32" style="justify-content:center">
       <a class="btn" href="<?= url('reservations') ?>">Voir mes réservations</a>
       <a class="btn outline" href="<?= url('') ?>">Retour à l’accueil</a>
@@ -72,5 +81,7 @@
   </div>
 <script src="<?= url('assets/front/js/data.js') ?>"></script>
 <script src="<?= url('assets/front/js/common.js') ?>"></script>
-<script src="<?= url('assets/front/js/payment.js') ?>"></script>
+<script src="<?= url('assets/front/vendor/qrcode/qrcode.min.js') ?>"></script>
+<script src="<?= url('assets/front/js/tickets.js') ?>?v=1"></script>
+<script src="<?= url('assets/front/js/payment.js') ?>?v=2"></script>
 </section>

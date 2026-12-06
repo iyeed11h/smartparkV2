@@ -100,13 +100,20 @@ function hoursCount() {
   return selectedDuration === 'Journée' ? 10 : parseInt(selectedDuration, 10);
 }
 
+const dateSelect = document.getElementById('date');
+
+function selectedDateLabel() {
+  const option = dateSelect.options[dateSelect.selectedIndex];
+  return option ? option.textContent : dateSelect.value;
+}
+
 function updateSummary() {
   const hours = hoursCount();
   const end = String((parseInt(selectedTime, 10) + hours) % 24).padStart(2, '0') + ':00';
   const price = parking.price * hours + 0.5;
 
   document.getElementById('sum-spot').textContent = selectedSpot ? 'Place ' + selectedSpot + ' · Niveau ' + level : 'Choisissez votre place';
-  document.getElementById('sum-date').textContent = document.getElementById('date').value;
+  document.getElementById('sum-date').textContent = selectedDateLabel();
   document.getElementById('sum-slot').textContent = selectedTime + ' – ' + end;
   document.getElementById('sum-duration').textContent = selectedDuration;
   document.getElementById('sum-price').textContent = dt(parking.price * hours);
@@ -122,7 +129,8 @@ document.getElementById('continue').addEventListener('click', function () {
     parking: parking.id,
     spot: selectedSpot,
     level: level,
-    date: document.getElementById('date').value,
+    date: selectedDateLabel(),
+    date_iso: dateSelect.value,
     slot: selectedTime,
     duration: selectedDuration,
     hours: hoursCount()

@@ -1,5 +1,15 @@
 <?php
 /** Vue MVC du module Parking — layout views/front/layout.php. */
+$dayNames = array('Dim.', 'Lun.', 'Mar.', 'Mer.', 'Jeu.', 'Ven.', 'Sam.');
+$monthNames = array(1 => 'janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.');
+$dateOptions = array();
+for ($i = 0; $i < 3; $i++) {
+    $ts = strtotime('+' . $i . ' day');
+    $dateOptions[] = array(
+        'iso'   => date('Y-m-d', $ts),
+        'label' => $dayNames[(int) date('w', $ts)] . ' ' . date('d', $ts) . ' ' . $monthNames[(int) date('n', $ts)] . ' ' . date('Y', $ts),
+    );
+}
 ?>
 <section class="section container page">
 <?= flash_html() ?>
@@ -49,7 +59,11 @@
         <h3>Choisissez votre créneau</h3>
         <div class="divider"></div>
         <div class="field mb16"><label>Date</label>
-          <select id="date" class="input"><option>Mar. 17 nov. 2026</option><option>Mer. 18 nov. 2026</option><option>Jeu. 19 nov. 2026</option></select>
+          <select id="date" class="input">
+            <?php foreach ($dateOptions as $dateOption): ?>
+              <option value="<?= e($dateOption['iso']) ?>"><?= e($dateOption['label']) ?></option>
+            <?php endforeach; ?>
+          </select>
         </div>
         <label class="tiny upper muted">Heure d’arrivée</label>
         <div class="filters mt8" id="time-slots"></div>
