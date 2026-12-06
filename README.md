@@ -24,6 +24,8 @@
 
 <p align="center">
   <b>🌐 Dépôt :</b> <a href="https://github.com/iyeed11h/smartparkV2">github.com/iyeed11h/smartparkV2</a>
+  &nbsp;·&nbsp;
+  <b>📋 Project Board :</b> <a href="https://github.com/users/iyeed11h/projects/1/views/">6 vues, une par membre</a>
 </p>
 
 ---
@@ -211,6 +213,7 @@ git config user.email "prenom@exemple.tn"
 | [`docs/PROJECT_BOARD.md`](docs/PROJECT_BOARD.md) | Suivi des tâches |
 | [`docs/BOARD_VUES_PAR_MEMBRE.md`](docs/BOARD_VUES_PAR_MEMBRE.md) | Vues du Project Board par membre |
 | [`docs/PREPARATION_VALIDATION.md`](docs/PREPARATION_VALIDATION.md) | Questions/réponses pour la soutenance |
+| [`docs/PLAN_VALIDATION.md`](docs/PLAN_VALIDATION.md) | Plan de la semaine : board, démo, checklist |
 | [`docs/IA_TRANSPARENCE.md`](docs/IA_TRANSPARENCE.md) | Usage de l'IA générative |
 
 **Limites assumées** : paiement et e-mails simulés, réinitialisation sans token signé,
