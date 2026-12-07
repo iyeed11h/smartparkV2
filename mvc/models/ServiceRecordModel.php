@@ -25,6 +25,9 @@ class ServiceRecordModel extends ModuleCrudModel
             array('id' => 2, 'user_id' => 1, 'name' => 'Maintenance véhicule', 'category' => 'Entretien', 'price' => 25, 'duration' => '1 h'),
             array('id' => 3, 'user_id' => 1, 'name' => 'Borne de recharge', 'category' => 'Énergie', 'price' => 8, 'duration' => '45 min'),
             array('id' => 4, 'user_id' => 1, 'name' => 'Detailing premium', 'category' => 'Entretien', 'price' => 35, 'duration' => '1 h 30'),
+            /* Ligne du compte de démonstration conducteur (Karim, user 3) :
+               rend la jointure users visible dès le front, sans créer de données. */
+            array('id' => 5, 'user_id' => 3, 'name' => 'Nettoyage express', 'category' => 'Nettoyage', 'price' => 15, 'duration' => '20 min'),
         );
     }
 
