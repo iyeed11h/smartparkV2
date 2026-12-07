@@ -174,7 +174,8 @@ INSERT IGNORE INTO service_records (id, user_id, name, category, price, duration
   (1, 1, 'Lavage véhicule', 'Entretien', 12.00, '30 min'),
   (2, 1, 'Maintenance véhicule', 'Entretien', 25.00, '1 h'),
   (3, 1, 'Borne de recharge', 'Énergie', 8.00, '45 min'),
-  (4, 1, 'Detailing premium', 'Entretien', 35.00, '1 h 30');
+  (4, 1, 'Detailing premium', 'Entretien', 35.00, '1 h 30'),
+  (5, 3, 'Nettoyage express', 'Nettoyage', 15.00, '20 min');
 
 INSERT IGNORE INTO subscription_records (id, user_id, plan, price, start, status) VALUES
   (1, 1, 'Mensuel', 120.00, '2026-11-01', 'Actif');
