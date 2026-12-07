@@ -22,6 +22,9 @@ class ServiceRecordModel extends ModuleCrudModel
     {
         return array(
             array('id' => 1, 'user_id' => 1, 'name' => 'Lavage véhicule', 'category' => 'Entretien', 'price' => 12, 'duration' => '30 min'),
+            array('id' => 2, 'user_id' => 1, 'name' => 'Maintenance véhicule', 'category' => 'Entretien', 'price' => 25, 'duration' => '1 h'),
+            array('id' => 3, 'user_id' => 1, 'name' => 'Borne de recharge', 'category' => 'Énergie', 'price' => 8, 'duration' => '45 min'),
+            array('id' => 4, 'user_id' => 1, 'name' => 'Detailing premium', 'category' => 'Entretien', 'price' => 35, 'duration' => '1 h 30'),
         );
     }
 

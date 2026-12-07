@@ -53,7 +53,7 @@ document.getElementById('parking').innerHTML = PARKINGS.map(function (p) {
 /* 5. فحص التوافق الكهربائي */
 function checkCompat() {
   const box = document.getElementById('compat');
-  if (chosenService.id !== 'recharge') { box.classList.add('hidden'); return; }
+  if (chosenService.category !== 'Énergie') { box.classList.add('hidden'); return; }
   box.classList.remove('hidden');
   const vehicles = storeGet('vehicles', VEHICLES_SEED);
   const ev = vehicles.filter(function (v) { return v.ev; });
@@ -86,7 +86,7 @@ function updatePrice() {
 
 document.getElementById('order').addEventListener('click', function () {
   const compatText = document.getElementById('compat-text').textContent;
-  if (chosenService.id === 'recharge' && compatText.indexOf('⚠') === 0) {
+  if (chosenService.category === 'Énergie' && compatText.indexOf('⚠') === 0) {
     toast('Choisissez un parking avec borne de recharge.');
     return;
   }
