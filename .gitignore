@@ -16,3 +16,4 @@ desktop.ini
 # Dépendances (aucune pour l'instant)
 /vendor/
 /node_modules/
+.DS_Store
