@@ -115,9 +115,13 @@ par jointure, **dans le front ET le back office**.
 | **Prestation « Énergie » non supprimable** (contrat) | `canDelete()` | suppression refusée, message flash |
 | Propriété des données | `ModuleCrudController::owned()` | un conducteur ne touche pas aux lignes d'un autre |
 
-**Démo de la règle métier** : ouvrir `?page=service/manage`, cliquer « Supprimer » sur
-**Borne de recharge** (Énergie) → message « Suppression refusée par une règle métier. »
-Puis supprimer une ligne non-Énergie → succès.
+**Démo de la règle métier** : se connecter en **Admin**, ouvrir `?page=admin/service`,
+cliquer « Supprimer » sur **Borne de recharge** (Énergie) → message « Suppression refusée
+par une règle métier. » Puis supprimer une ligne non-Énergie → succès.
+
+**Démo de la propriété** (front, compte Karim) : cliquer « Supprimer » sur une ligne
+d'Admin (ex. Borne de recharge) → « Accès refusé : cet enregistrement appartient à un
+autre compte. » Deux contrôles différents, deux messages différents.
 
 **À dire**
 
@@ -299,11 +303,12 @@ Le détail et les preuves sont dans **`docs/IA_TRANSPARENCE.md`** (§0).
 | 1:40 | **Create** : « Lavage express », Entretien, 20 DT, 30 min → Ajouter | « Create : `user_id` est pris dans la session, jamais dans le formulaire. » |
 | 2:30 | **Update** : Modifier → prix 22 → Enregistrer | « Update : le formulaire est pré-rempli, la validation repasse. » |
 | 3:10 | **Delete** la ligne créée | « Delete : CSRF vérifié, propriété vérifiée. » |
-| 3:40 | Tenter Delete sur **Borne de recharge** (Énergie) | « Règle métier : `canDelete()` refuse, car Énergie = contrat. » |
-| 4:20 | Validation : nom `ab` → message JS ; puis prix 600 après avoir modifié `max` dans l'inspecteur | « HTML5, JS, puis PHP autoritaire : `validate()` refuse 600. » |
+| 3:40 | Tenter Delete sur **Borne de recharge** (ligne d'Admin) | « Contrôle de propriété : `owned()` refuse, ce n'est pas ma ligne. » |
+| 4:20 | Validation : nom `ab` puis **Tab** → message JS ; puis prix 600 après avoir modifié `max` dans l'inspecteur | « HTML5, JS, puis PHP autoritaire : `validate()` refuse 600. » |
 | 5:30 | Montrer `ServiceRecordModel::validate()` et `canDelete()` | « La règle est dans le modèle, pas dans la vue. » |
 | 6:00 | Déconnexion → `admin@smartpark.tn / admin123` → `?page=admin/service` | « Back office : mêmes actions, toutes les lignes, colonne Propriétaire. » |
-| 6:40 | Modifier une ligne, supprimer une ligne non-Énergie | « CRUD complet aussi côté admin. » |
+| 6:40 | Modifier une ligne ; tenter Delete sur **Borne de recharge** | « Règle métier : `canDelete()` refuse, car Énergie = contrat. » |
+| 7:00 | Supprimer une ligne non-Énergie | « CRUD complet aussi côté admin. » |
 | 7:10 | Tentative d'accès `?page=admin/service` avec le compte conducteur (optionnel) | « Contrôle de rôle : accès refusé. » |
 | 7:30 | GitHub : branche, commits, fusion ; board `Vue — Iyeed` | « Branche par module, commits réguliers, vue de suivi. » |
 | 8:30 | `docs/IA_TRANSPARENCE.md` | « Niveau N3, preuves de relecture et corrections. » |
