@@ -20,13 +20,17 @@ const PLANS = [
   { id: 'annuel', name: 'Annuel', price: 990, period: '/ an', tag: 'Meilleur prix', color: '#8b7cff', perks: ['–30 % sur les réservations', 'Réservation prioritaire', 'Services –15 %', 'Facture annuelle groupée'] },
 ];
 
-/* الخدمات الإضافية — Module Services Complémentaires */
-const SERVICES = [
-  { id: 'lavage', name: 'Lavage véhicule', icon: '✨', price: 12, duration: '30 min', color: '#38e8d0', category: 'Entretien', desc: 'Lavage extérieur et intérieur pendant votre stationnement.' },
-  { id: 'maintenance', name: 'Maintenance véhicule', icon: '🔧', price: 25, duration: '1 h', color: '#ffb84d', category: 'Entretien', desc: 'Contrôle rapide : pneus, huile, freins et batterie.' },
-  { id: 'recharge', name: 'Borne de recharge', icon: '⚡', price: 8, duration: '45 min', color: '#8b7cff', category: 'Énergie', desc: 'Recharge rapide 22 kW compatible CCS et Type 2.' },
-  { id: 'detailing', name: 'Detailing premium', icon: '💎', price: 35, duration: '1 h 30', color: '#c6f24e', category: 'Entretien', desc: 'Nettoyage approfondi, cire et traitement des sièges.' },
-];
+/* الخدمات الإضافية — Module Services Complémentaires
+   Le catalogue vient de la table service_records (injecté par services.php
+   via window.SMARTPARK_SERVICES). Repli statique si aucune donnée serveur. */
+const SERVICES = (window.SMARTPARK_SERVICES && window.SMARTPARK_SERVICES.length)
+  ? window.SMARTPARK_SERVICES
+  : [
+    { id: 'lavage', name: 'Lavage véhicule', icon: '✨', price: 12, duration: '30 min', color: '#38e8d0', category: 'Entretien', desc: 'Lavage extérieur et intérieur pendant votre stationnement.' },
+    { id: 'maintenance', name: 'Maintenance véhicule', icon: '🔧', price: 25, duration: '1 h', color: '#ffb84d', category: 'Entretien', desc: 'Contrôle rapide : pneus, huile, freins et batterie.' },
+    { id: 'recharge', name: 'Borne de recharge', icon: '⚡', price: 8, duration: '45 min', color: '#8b7cff', category: 'Énergie', desc: 'Recharge rapide 22 kW compatible CCS et Type 2.' },
+    { id: 'detailing', name: 'Detailing premium', icon: '💎', price: 35, duration: '1 h 30', color: '#c6f24e', category: 'Entretien', desc: 'Nettoyage approfondi, cire et traitement des sièges.' },
+  ];
 
 const SLOTS = ['08:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00'];
 const DURATIONS = ['1 h', '2 h', '4 h', 'Journée'];
