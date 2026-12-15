@@ -1,6 +1,7 @@
 # 03 — Iyeed · Services + intégration
 
 > **Branche :** `03-Iyeed-Services`
+> **Statut :** ✅ module fusionné dans `main` via Pull Request
 > **Module :** Services + réservations de services (`service_records` + `service_reservations`)
 > **Pages :** `?page=service/manage` · `?page=admin/service` · `?page=admin/service-reservations`
 > **Branche transverse :** `feature/security-sessions` → [`docs/SECURITY_SESSIONS.md`](../SECURITY_SESSIONS.md)
