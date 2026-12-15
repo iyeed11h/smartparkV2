@@ -234,10 +234,11 @@ INSERT IGNORE INTO reservation_records (id, user_id, parking, spot, date, amount
   (1, 1, 'Lafayette', 'B04', '2026-12-15', 3.50, 'Payé');
 
 INSERT IGNORE INTO service_records (id, user_id, name, category, price, duration) VALUES
-  (1, 1, 'Lavage véhicule', 'Entretien', 12.00, '30min'),
-  (2, 1, 'Maintenance véhicule', 'Entretien', 25.00, '1h'),
-  (3, 1, 'Borne de recharge', 'Énergie', 8.00, '45min'),
-  (4, 1, 'Detailing premium', 'Entretien', 35.00, '1h 30min');
+  (1, 1, 'Lavage véhicule', 'Entretien', 12.00, '30 min'),
+  (2, 1, 'Maintenance véhicule', 'Entretien', 25.00, '1 h'),
+  (3, 1, 'Borne de recharge', 'Énergie', 8.00, '45 min'),
+  (4, 1, 'Detailing premium', 'Entretien', 35.00, '1 h 30'),
+  (5, 3, 'Nettoyage express', 'Nettoyage', 15.00, '20 min');
 
 INSERT IGNORE INTO service_reservations (id, user_id, service, parking, date, slot, amount, status, created_at) VALUES
   (1, 3, 'Lavage véhicule', 'Lafayette', '2026-12-15', '14:00', 12.00, 'Confirmé', '2026-12-13 09:00:00');
