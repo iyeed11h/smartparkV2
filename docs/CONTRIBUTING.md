@@ -16,6 +16,9 @@ Les branches suivies dans le dépôt (voir capture GitHub) :
 
 ## Règles
 
+> Le guide détaillé, avec **un fichier par membre** (commandes push + merge),
+> est dans [`docs/GIT/README.md`](GIT/README.md).
+
 1. Créer une branche depuis `main` : `git checkout -b feature/xxx`.
 2. Ne jamais committer `storage/users.json`, `storage/*.log`, ni `.env`.
 3. Un commit = une modification cohérente, message préfixé :
