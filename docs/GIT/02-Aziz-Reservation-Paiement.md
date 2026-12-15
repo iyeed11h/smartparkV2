@@ -27,6 +27,7 @@
 git fetch origin --prune
 git checkout 02-Aziz-Reservation-Paiement
 git pull origin 02-Aziz-Reservation-Paiement
+git merge main
 git status
 ```
 

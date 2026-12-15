@@ -27,6 +27,7 @@
 git fetch origin --prune
 git checkout 01-Maamoun-Parking
 git pull origin 01-Maamoun-Parking
+git merge main
 git status
 ```
 
