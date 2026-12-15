@@ -215,6 +215,7 @@ git config user.email "prenom@exemple.tn"
 | [`docs/PREPARATION_VALIDATION.md`](docs/PREPARATION_VALIDATION.md) | Questions/réponses pour la soutenance |
 | [`docs/PLAN_VALIDATION.md`](docs/PLAN_VALIDATION.md) | Plan de la semaine : board, démo, checklist |
 | [`docs/IA_TRANSPARENCE.md`](docs/IA_TRANSPARENCE.md) | Usage de l'IA générative |
+| [`docs/GIT/README.md`](docs/GIT/README.md) | Un guide Git par membre : push + merge |
 
 **Limites assumées** : paiement et e-mails simulés, réinitialisation sans token signé,
 HTTPS et journalisation à prévoir pour la production.
