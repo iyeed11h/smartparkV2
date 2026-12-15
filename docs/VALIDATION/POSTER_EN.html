@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SmartPark — Commercial Poster (A3)</title>
+<style>
+  @page { size: A3 portrait; margin: 0; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #0b1020;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: #ffffff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* ---- aide à l'impression (jamais imprimée) ---- */
+  .noprint {
+    width: 297mm; padding: 8mm 16mm;
+    background: #101830; color: #9fb3d9; font-size: 10pt; line-height: 1.5;
+    border-bottom: 1px solid #1d2a4a;
+  }
+  .noprint b { color: #7ff0c0; }
+  @media print { .noprint { display: none; } }
+
+  /* ---- A3 portrait ---- */
+  .poster {
+    width: 297mm; height: 420mm; margin: 0 auto;
+    padding: 16mm 16mm 12mm;
+    display: flex; flex-direction: column;
+    background:
+      radial-gradient(900px 500px at 88% -6%, rgba(52, 211, 153, .30), transparent 62%),
+      radial-gradient(750px 520px at -8% 102%, rgba(59, 130, 246, .32), transparent 60%),
+      linear-gradient(160deg, #0b1020 0%, #111a33 55%, #0a1226 100%);
+    page-break-after: always;
+  }
+
+  /* ---- en-tête ---- */
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 6mm; }
+  .brand { font-size: 9pt; letter-spacing: .22em; text-transform: uppercase; color: #9fb3d9; white-space: nowrap; }
+  .brand b { color: #ffffff; letter-spacing: .14em; }
+  .tag {
+    font-size: 8pt; letter-spacing: .12em; text-transform: uppercase;
+    border: 1px solid rgba(127, 240, 192, .45); color: #7ff0c0;
+    padding: 2.5mm 4mm; border-radius: 40px; white-space: nowrap;
+  }
+
+  /* ---- titre ---- */
+  h1 {
+    margin-top: 16mm; font-size: 66pt; line-height: .96;
+    letter-spacing: -.02em; font-weight: 800;
+  }
+  h1 span {
+    background: linear-gradient(100deg, #7ff0c0 10%, #5eead4 45%, #93c5fd 90%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .lead { margin-top: 7mm; font-size: 16pt; line-height: 1.45; color: #c9d6ef; max-width: 215mm; }
+  .lead b { color: #ffffff; }
+
+  .rule { height: 1px; background: linear-gradient(90deg, rgba(127,240,192,.7), rgba(147,197,253,.15), transparent); margin: 11mm 0 9mm; }
+
+  /* ---- bénéfices ---- */
+  .benefits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; }
+  .card {
+    background: rgba(255, 255, 255, .045);
+    border: 1px solid rgba(255, 255, 255, .10);
+    border-radius: 6mm; padding: 7mm 7mm 6mm;
+  }
+  .ico { width: 12mm; height: 12mm; color: #7ff0c0; }
+  .ico svg { width: 100%; height: 100%; display: block; }
+  .card:nth-child(2) .ico { color: #93c5fd; }
+  .card:nth-child(3) .ico { color: #fbbf24; }
+  .card h3 { margin-top: 4mm; font-size: 14.5pt; letter-spacing: .01em; }
+  .card p { margin-top: 2.6mm; font-size: 10.5pt; line-height: 1.5; color: #a9b8d4; }
+
+  /* ---- modules ---- */
+  .section-title {
+    margin: 11mm 0 5mm; font-size: 10pt; letter-spacing: .3em;
+    text-transform: uppercase; color: #7ff0c0;
+  }
+  .modules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
+  .mod {
+    display: flex; gap: 4mm; align-items: flex-start;
+    background: rgba(255, 255, 255, .035);
+    border-left: 2.5mm solid #34d399;
+    border-radius: 3mm; padding: 5mm 5mm 5mm 5mm;
+  }
+  .mod:nth-child(2) { border-left-color: #60a5fa; }
+  .mod:nth-child(3) { border-left-color: #fbbf24; }
+  .mod:nth-child(4) { border-left-color: #a78bfa; }
+  .mod:nth-child(5) { border-left-color: #f472b6; }
+  .mod:nth-child(6) { border-left-color: #22d3ee; }
+  .mod .n { font-size: 9pt; letter-spacing: .18em; color: #8899bb; padding-top: 1mm; }
+  .mod h4 { font-size: 11.5pt; }
+  .mod p { margin-top: 1.4mm; font-size: 9pt; line-height: 1.45; color: #a9b8d4; }
+
+  /* ---- capture ---- */
+  .shot {
+    margin-top: 10mm; flex: 1;
+    border: 1px solid rgba(255, 255, 255, .13);
+    border-radius: 6mm; padding: 5mm;
+    background: rgba(255, 255, 255, .03);
+    display: flex; flex-direction: column;
+  }
+  .shot-frame {
+    flex: 1; border-radius: 3.5mm; overflow: hidden;
+    background:
+      repeating-linear-gradient(45deg, rgba(255,255,255,.028) 0 12px, transparent 12px 24px),
+      rgba(8, 14, 28, .75);
+    border: 1px dashed rgba(127, 240, 192, .35);
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    color: #6f83a8; font-size: 10pt; line-height: 1.6; padding: 8mm;
+  }
+  .shot-frame img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+  .caption { margin-top: 3.5mm; font-size: 9pt; color: #8899bb; letter-spacing: .04em; }
+
+  /* ---- techno ---- */
+  .stack { display: flex; flex-wrap: wrap; gap: 3mm; margin-top: 9mm; }
+  .chip {
+    font-size: 9.5pt; padding: 2.2mm 4.5mm; border-radius: 40px;
+    border: 1px solid rgba(147, 197, 253, .35); color: #c9d6ef;
+    background: rgba(147, 197, 253, .08);
+  }
+
+  /* ---- pied ---- */
+  .foot {
+    margin-top: 9mm; display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 8mm; padding-top: 7mm; border-top: 1px solid rgba(255, 255, 255, .12);
+  }
+  .team { font-size: 9.5pt; line-height: 1.65; color: #a9b8d4; }
+  .team b { color: #ffffff; font-size: 10.5pt; }
+  .qr { display: flex; align-items: center; gap: 5mm; }
+  .qr-box {
+    width: 27mm; height: 27mm; border-radius: 3mm;
+    border: 1px dashed rgba(127, 240, 192, .5);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 7pt; color: #6f83a8; text-align: center; padding: 2mm;
+  }
+  .qr-txt { font-size: 8.5pt; color: #8899bb; line-height: 1.5; }
+  .qr-txt b { display: block; color: #7ff0c0; font-size: 9.5pt; letter-spacing: .04em; }
+
+  /* ---- aperçu écran : fluide (l'impression garde le format A3 exact) ---- */
+  @media screen {
+    .noprint { width: 100%; max-width: 297mm; margin: 0 auto; }
+    .poster { width: 100%; max-width: 297mm; height: auto; min-height: 420mm; }
+  }
+</style>
+</head>
+<body>
+
+<div class="noprint">
+  <b>Poster A3 — English.</b> Open this file in Chrome or Edge → <b>Ctrl + P</b> →
+  Destination <b>Save as PDF</b> → Paper <b>A3</b> → Margins <b>None</b> →
+  <b>Background graphics ON</b>.<br>
+  Replace the dashed frame with a real screenshot (<code>&lt;img src="dashboard.png"&gt;</code>),
+  and the <code>.qr-box</code> with a real QR code of the repository.
+  This instructions block is <b>not printed</b>.
+</div>
+
+<div class="poster">
+
+  <div class="top">
+    <div class="brand"><b>ESPRIT</b> &nbsp;·&nbsp; School of Engineering</div>
+    <div class="tag">Integrated Project · 2A · 2025 / 2026</div>
+  </div>
+
+  <h1>Park smarter,<br><span>not harder.</span></h1>
+
+  <p class="lead">
+    <b>SmartPark</b> is one web platform to <b>find</b>, <b>book</b> and <b>pay</b>
+    for parking in Tunis — and one back office to run the entire operation.
+  </p>
+
+  <div class="rule"></div>
+
+  <div class="benefits">
+    <div class="card">
+      <div class="ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/>
+          <circle cx="12" cy="10" r="2.5"/>
+        </svg>
+      </div>
+      <h3>Find a spot</h3>
+      <p>Available spaces, prices and opening hours in a single search — no more circling the block.</p>
+    </div>
+    <div class="card">
+      <div class="ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="5" width="19" height="14" rx="2.5"/>
+          <path d="M2.5 9.5h19"/>
+          <path d="M6 15h4"/>
+        </svg>
+      </div>
+      <h3>Book &amp; pay online</h3>
+      <p>Reserve a slot in seconds, pay from the browser and receive your ticket instantly.</p>
+    </div>
+    <div class="card">
+      <div class="ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3.5 20.5h17"/>
+          <rect x="5" y="11" width="3.4" height="6.5" rx="1"/>
+          <rect x="10.3" y="6.5" width="3.4" height="11" rx="1"/>
+          <rect x="15.6" y="9" width="3.4" height="8.5" rx="1"/>
+        </svg>
+      </div>
+      <h3>Run everything</h3>
+      <p>Subscriptions, vehicles, extra services and complaints — managed from one dashboard.</p>
+    </div>
+  </div>
+
+  <div class="section-title">Six modules · one platform</div>
+
+  <div class="modules">
+    <div class="mod"><div class="n">01</div><div><h4>Parking</h4><p>Spots, bookings, automatic tickets.</p></div></div>
+    <div class="mod"><div class="n">02</div><div><h4>Reservations &amp; payments</h4><p>Lifecycle, online payment, refunds.</p></div></div>
+    <div class="mod"><div class="n">03</div><div><h4>Services</h4><p>Catalogue, service bookings, admin CRUD.</p></div></div>
+    <div class="mod"><div class="n">04</div><div><h4>Subscriptions</h4><p>Plans, renewals, full activity log.</p></div></div>
+    <div class="mod"><div class="n">05</div><div><h4>Vehicles</h4><p>Records, documents, driver profile.</p></div></div>
+    <div class="mod"><div class="n">06</div><div><h4>Reviews &amp; complaints</h4><p>Feedback, tracking, resolution.</p></div></div>
+  </div>
+
+  <div class="shot">
+    <div class="shot-frame">
+      <!-- Remplacer ce bloc par : <img src="dashboard.png" alt="SmartPark back office"> -->
+      BACK-OFFICE SCREENSHOT<br>
+      (replace this dashed frame with a real capture)
+    </div>
+    <div class="caption">One dashboard · every module · real-time indicators</div>
+  </div>
+
+  <div class="stack">
+    <div class="chip">PHP 8</div>
+    <div class="chip">Custom MVC</div>
+    <div class="chip">MySQL</div>
+    <div class="chip">PDO prepared statements</div>
+    <div class="chip">JSON fallback</div>
+    <div class="chip">CSRF protection</div>
+    <div class="chip">Role-based access</div>
+    <div class="chip">Responsive UI</div>
+  </div>
+
+  <div class="foot">
+    <div class="team">
+      <b>Team</b><br>
+      Maamoun · Aziz · Iyeed · Adem · Amen Allah · Youcef<br>
+      Supervisor: IBN ELFEKIH Oumeima &nbsp;·&nbsp; Esprit School of Engineering
+    </div>
+    <div class="qr">
+      <div class="qr-box">QR CODE<br>repository</div>
+      <div class="qr-txt">
+        <b>github.com/iyeed11h/smartparkV2</b>
+        Scan to explore the project
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

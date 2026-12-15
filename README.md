@@ -218,6 +218,11 @@ git config user.email "prenom@exemple.tn"
 | [`docs/GIT/README.md`](docs/GIT/README.md) | Un guide Git par membre : push + merge |
 | [`docs/SECURITY_SESSIONS.md`](docs/SECURITY_SESSIONS.md) | Branche `feature/security-sessions` : CSRF, sessions, rôles |
 | [`docs/TACHES_IYEED.md`](docs/TACHES_IYEED.md) | Tâches de Iyeed (module, back office, sécurité, intégration) |
+| [`docs/VALIDATION/README.md`](docs/VALIDATION/README.md) | Validation finale (semaine 13) : les 4 obligations |
+| [`docs/VALIDATION/VIDEO_SCRIPT_3MIN_EN.md`](docs/VALIDATION/VIDEO_SCRIPT_3MIN_EN.md) | Vidéo de démo 3 min — script anglais minuté |
+| [`docs/VALIDATION/POSTER_EN.html`](docs/VALIDATION/POSTER_EN.html) | Affiche commerciale A3 en anglais (→ PDF) |
+| [`docs/VALIDATION/POST_LINKEDIN_EN.md`](docs/VALIDATION/POST_LINKEDIN_EN.md) | Post LinkedIn individuel (1,5 pt) + critères |
+| [`docs/VALIDATION/CHECKLIST_PR.md`](docs/VALIDATION/CHECKLIST_PR.md) | Une Pull Request par membre (historique Git) |
 
 **Limites assumées** : paiement et e-mails simulés, réinitialisation sans token signé,
 HTTPS et journalisation à prévoir pour la production.
