@@ -3,6 +3,8 @@
 > **Branche :** `03-Iyeed-Services`
 > **Module :** Services + réservations de services (`service_records` + `service_reservations`)
 > **Pages :** `?page=service/manage` · `?page=admin/service` · `?page=admin/service-reservations`
+> **Branche transverse :** `feature/security-sessions` → [`docs/SECURITY_SESSIONS.md`](../SECURITY_SESSIONS.md)
+> **Tâches :** [`docs/TACHES_IYEED.md`](../TACHES_IYEED.md)
 
 ## 1. Les fichiers de TON module
 

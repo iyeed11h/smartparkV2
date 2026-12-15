@@ -216,6 +216,8 @@ git config user.email "prenom@exemple.tn"
 | [`docs/PLAN_VALIDATION.md`](docs/PLAN_VALIDATION.md) | Plan de la semaine : board, démo, checklist |
 | [`docs/IA_TRANSPARENCE.md`](docs/IA_TRANSPARENCE.md) | Usage de l'IA générative |
 | [`docs/GIT/README.md`](docs/GIT/README.md) | Un guide Git par membre : push + merge |
+| [`docs/SECURITY_SESSIONS.md`](docs/SECURITY_SESSIONS.md) | Branche `feature/security-sessions` : CSRF, sessions, rôles |
+| [`docs/TACHES_IYEED.md`](docs/TACHES_IYEED.md) | Tâches de Iyeed (module, back office, sécurité, intégration) |
 
 **Limites assumées** : paiement et e-mails simulés, réinitialisation sans token signé,
 HTTPS et journalisation à prévoir pour la production.
