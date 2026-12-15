@@ -21,6 +21,38 @@ Chaque membre a **son propre fichier** avec :
 | Amen Allah | Véhicules + documents | `05-AmenAllah-Vehicules` | [`05-AmenAllah-Vehicules.md`](05-AmenAllah-Vehicules.md) |
 | Youcef | Avis / Réclamations | `06-Youcef-Avis-Reclamations` | [`06-Youcef-Avis-Reclamations.md`](06-Youcef-Avis-Reclamations.md) |
 
+## Branches « part/… » : la partie du membre seulement
+
+Une branche Git normale (`01-…`, `02-…`, `03-…`) contient **tout le projet**.
+C'est normal, et c'est même obligatoire : c'est ce qui permet de merger dans `main`.
+
+Pour voir ou envoyer **uniquement la partie d'un membre**, six branches
+supplémentaires existent, sans historique et sans le reste du projet. Elles
+contiennent seulement : le code du module (front + back office), `GUIDE_GIT.md`
+et `TACHES_BACKOFFICE.md`.
+
+| Membre | Branche « part » | Contenu |
+| --- | --- | --- |
+| Maamoun | `part/01-Maamoun-Parking` | 9 fichiers code + 2 guides |
+| Aziz | `part/02-Aziz-Reservation-Paiement` | 11 fichiers code + 2 guides |
+| Iyeed | `part/03-Iyeed-Services` | 12 fichiers code + 2 guides |
+| Adem | `part/04-Adem-Abonnement` | 10 fichiers code + 2 guides |
+| Amen Allah | `part/05-AmenAllah-Vehicules` | 15 fichiers code + 2 guides |
+| Youcef | `part/06-Youcef-Avis-Reclamations` | 7 fichiers code + 2 guides |
+
+```bash
+# Récupérer une branche « part » et voir son contenu
+git fetch origin --prune
+git checkout part/01-Maamoun-Parking
+git ls-tree -r --name-only HEAD
+```
+
+> ⚠️ Ces branches `part/…` ne servent **pas** à merger dans `main`.
+> Pour travailler et merger, on utilise la branche complète (`01-…`, `02-…`, …).
+
+Liste des branches sur GitHub :
+<https://github.com/iyeed11h/smartparkV2/branches/all>
+
 ## Les 2 règles d'or
 
 1. **On ne pousse jamais directement sur `main`.**
