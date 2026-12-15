@@ -15,6 +15,8 @@ $stats = isset($stats) ? $stats : array('total' => 0);
   <span class="badge mint"><?= e($stats['total']) ?> enregistrement(s)</span>
 </div>
 
+<div class="mb16"><?= back_button('admin', '← Retour au tableau de bord') ?> <a class="btn outline sm" href="<?= url('admin/abonnement-logs') ?>">Journal des abonnements</a></div>
+
 <?= flash_html() ?>
 
 <div class="panel mb24">

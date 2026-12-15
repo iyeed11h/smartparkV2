@@ -1,28 +1,80 @@
 <?php
-/** Vue MVC du module Véhicules — layout views/front/layout.php. */
+/**
+ * Vue MVC du module Véhicules — layout views/front/layout.php.
+ * Liste réelle (PDO) des véhicules du conducteur, avec modification,
+ * suppression et accès aux documents du véhicule.
+ */
+$vehicles = isset($vehicles) ? $vehicles : array();
+$stats    = isset($stats) ? $stats : array('total' => 0, 'primary' => 0, 'secondary' => 0);
+
+$docTotal   = 0;
+$docExpired = 0;
+$docSoon    = 0;
+foreach ($vehicles as $vehicle) {
+    $docTotal   += (int) $vehicle['doc_total'];
+    $docExpired += (int) $vehicle['doc_expired'];
+    $docSoon    += (int) $vehicle['doc_soon'];
+}
 ?>
 <section class="section container page">
 <?= flash_html() ?>
-<p class="tiny muted mb16">Modèle <code>VehicleModel</code> : <?= count($vehicles) ?> véhicules, <?= (int) $stats['ev'] ?> électrique(s).</p>
-  <div class="flex between center wrap gap24 mb32">
-    <div><div class="eyebrow">Mon espace</div><h1 class="mt8" style="font-size:clamp(30px,4vw,48px)">Mes véhicules</h1>
-    <p class="muted mt8">Gérez vos voitures et vérifiez la compatibilité électrique.</p></div>
-    <button class="btn" id="add-btn">+ Ajouter un véhicule</button>
-  </div>
+<div class="mb16"><?= back_button('user-space') ?></div>
 
-  <div class="card mb24 hidden" id="add-form">
-    <h3>Nouveau véhicule</h3><div class="divider"></div>
-    <div class="grid g2 gap16">
-      <div class="field"><label>Immatriculation</label><input class="input" id="plate" placeholder="123 TUN 4567"></div>
-      <div class="field"><label>Marque et modèle</label><input class="input" id="brand" placeholder="Peugeot 308"></div>
-      <div class="field"><label>Type</label><select class="input" id="type"><option>Citadine</option><option>Berline</option><option>SUV</option><option>Électrique</option></select></div>
-      <label class="checkbox" style="align-self:end"><input type="checkbox" id="ev"> Véhicule électrique</label>
-    </div>
-    <button class="btn mt24" id="save-vehicle">Enregistrer</button>
+<div class="flex between center wrap gap24 mb32">
+  <div>
+    <div class="eyebrow">Mon espace</div>
+    <h1 class="mt8" style="font-size:clamp(30px,4vw,48px)">Mes véhicules</h1>
+    <p class="muted mt8">
+      <?= (int) $stats['total'] ?> véhicule(s) · <?= (int) $docTotal ?> document(s)
+      <?php if ($docExpired > 0): ?> · <span style="color:#ff9a9a"><?= (int) $docExpired ?> à régulariser</span><?php endif; ?>
+      <?php if ($docSoon > 0): ?> · <span style="color:var(--orange)"><?= (int) $docSoon ?> expire bientôt</span><?php endif; ?>
+    </p>
   </div>
+  <div class="flex gap8 wrap">
+    <a class="btn primary" href="<?= e(url('vehicule/manage')) ?>">+ Ajouter un véhicule</a>
+    <a class="btn outline" href="<?= e(url('vehicule-documents/manage')) ?>">📄 Documents</a>
+  </div>
+</div>
 
-  <div class="grid g2" id="list"></div>
-<script src="<?= url('assets/front/js/data.js') ?>"></script>
-<script src="<?= url('assets/front/js/common.js') ?>"></script>
-<script src="<?= url('assets/front/js/vehicles.js') ?>"></script>
+<?php if (!$vehicles): ?>
+  <div class="card" style="padding:28px">
+    <h3>Aucun véhicule enregistré</h3>
+    <p class="muted mt8">Ajoutez votre premier véhicule pour gérer ses papiers : assurance, carte grise, visite technique et vignette.</p>
+    <a class="btn primary mt16" href="<?= e(url('vehicule/manage')) ?>">Ajouter mon véhicule</a>
+  </div>
+<?php else: ?>
+  <div class="grid g2">
+    <?php foreach ($vehicles as $vehicle): ?>
+      <div class="card">
+        <div class="flex between center">
+          <div style="font-size:34px">🚗</div>
+          <div class="flex gap8 wrap">
+            <span class="badge <?= $vehicle['role'] === 'Principal' ? 'mint' : 'violet' ?>"><?= e($vehicle['role']) ?></span>
+            <?php if ((int) $vehicle['doc_expired'] > 0): ?>
+              <span class="badge red">⚠ <?= (int) $vehicle['doc_expired'] ?> à régulariser</span>
+            <?php elseif ((int) $vehicle['doc_soon'] > 0): ?>
+              <span class="badge orange">⏳ <?= (int) $vehicle['doc_soon'] ?> expire bientôt</span>
+            <?php elseif ((int) $vehicle['doc_total'] > 0): ?>
+              <span class="badge mint">✓ Documents valides</span>
+            <?php else: ?>
+              <span class="badge">Sans document</span>
+            <?php endif; ?>
+          </div>
+        </div>
+        <h3 class="mt16"><?= e($vehicle['brand']) ?></h3>
+        <p class="muted small mt8"><?= e($vehicle['plate']) ?> · <?= e($vehicle['type']) ?></p>
+        <div class="divider"></div>
+        <div class="flex gap8 wrap">
+          <a class="btn outline sm" href="<?= e(url('vehicule/manage')) ?>&id=<?= e($vehicle['id']) ?>">Modifier</a>
+          <a class="btn ghost sm" href="<?= e(url('vehicule-documents/manage')) ?>&vehicle_id=<?= e($vehicle['id']) ?>">Documents (<?= (int) $vehicle['doc_total'] ?>)</a>
+          <form method="post" action="<?= e(url('vehicule/delete')) ?>" class="inline-form" data-confirm="Supprimer ce véhicule ?">
+            <?= csrf_field() ?>
+            <input type="hidden" name="id" value="<?= e($vehicle['id']) ?>">
+            <button class="btn danger sm" type="submit">Supprimer</button>
+          </form>
+        </div>
+      </div>
+    <?php endforeach; ?>
+  </div>
+<?php endif; ?>
 </section>

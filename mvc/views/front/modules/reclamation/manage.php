@@ -9,6 +9,7 @@ $moduleIntro = "Suivez vos avis et réclamations jusqu'à leur résolution.";
 ?>
 <section class="container" style="padding-top:44px;padding-bottom:60px">
   <?= flash_html() ?>
+  <div class="mb16"><?= back_button('user-space') ?></div>
   <div class="section-head">
     <div class="eyebrow">Espace conducteur · Module Réclamation</div>
     <h1><?= e($moduleTitle) ?></h1>

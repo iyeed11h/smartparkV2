@@ -16,8 +16,9 @@ class SubscriptionController extends ModuleCrudController
     protected static $backView = 'views/back/modules/abonnement/manage.php';
     protected static $ruleTexts = array(
             'Validation : formule connue, prix > 0, date valide, statut admis.',
-            'Règle métier : résilier un abonnement avant de pouvoir le supprimer.',
+            'Règle métier : résilier un abonnement avant de pouvoir le supprimer ; un abonnement avec journal est conservé.',
     );
+    protected static $deleteDeniedMessage = 'Suppression refusée : résiliez l’abonnement ou vérifiez son journal.';
 
     /** ?page=abonnement — plans, avantages et activation. */
     public function index()

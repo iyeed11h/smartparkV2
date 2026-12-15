@@ -10,14 +10,38 @@ class ComplaintRecordModel extends ModuleCrudModel
     protected static $table = 'complaint_records';
     protected static $jsonFile = 'complaint_records';
 
+    /** Liste fermée des parkings proposés dans le formulaire d'avis. */
+    protected static $parkings = array(
+        'Lafayette',
+        'Centre Urbain',
+        'Berges du Lac',
+        'La Marsa',
+        'Habib Bourguiba',
+        'Gare de Tunis',
+    );
+
     protected static $fields = array(
         'subject' => array('label' => 'Sujet', 'type' => 'textarea', 'required' => true, 'minlength' => 8, 'maxlength' => 255),
-        'parking' => array('label' => 'Parking concerné', 'type' => 'text', 'required' => true, 'minlength' => 2, 'maxlength' => 80),
+        'parking' => array('label' => 'Parking concerné', 'type' => 'select', 'required' => true, 'options' => array()),
         'priority' => array('label' => 'Priorité', 'type' => 'select', 'required' => true,
             'options' => array('Basse', 'Moyenne', 'Haute')),
         'status' => array('label' => 'Statut', 'type' => 'select', 'required' => true,
             'options' => array('À traiter', 'En cours', 'Résolu')),
     );
+
+    /** Injecte la liste fermée des parkings dans les options du champ. */
+    public static function fields()
+    {
+        $fields = static::$fields;
+        $fields['parking']['options'] = static::$parkings;
+        return $fields;
+    }
+
+    /** Liste des parkings autorisés. */
+    public static function parkings()
+    {
+        return static::$parkings;
+    }
 
     protected static function seeds()
     {
@@ -30,11 +54,15 @@ class ComplaintRecordModel extends ModuleCrudModel
     public static function validate($data, $id = null)
     {
         $errors = array();
-        if (mb_strlen(trim(isset($data['subject']) ? $data['subject'] : '')) < 8) {
+        $subject = trim(isset($data['subject']) ? $data['subject'] : '');
+        if (mb_strlen($subject) < 8) {
             $errors[] = 'Le sujet doit contenir au moins 8 caractères.';
         }
-        if (trim(isset($data['parking']) ? $data['parking'] : '') === '') {
+        $parking = trim(isset($data['parking']) ? $data['parking'] : '');
+        if ($parking === '') {
             $errors[] = 'Le parking concerné est obligatoire.';
+        } elseif (!in_array($parking, static::$parkings, true)) {
+            $errors[] = 'Le parking choisi ne fait pas partie de la liste.';
         }
         if (!in_array(isset($data['priority']) ? $data['priority'] : '', array('Basse', 'Moyenne', 'Haute'), true)) {
             $errors[] = 'Priorité invalide.';

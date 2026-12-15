@@ -117,20 +117,8 @@ document.getElementById('pay').addEventListener('click', function () {
       status.className = 'badge ' + (ticket.status_tone || 'mint');
     }
 
-    const booking = {
-      id: ticket.code,
-      driver: 'Karim Trabelsi',
-      parking: ticket.parking_short || chosen.short,
-      spot: ticket.spot,
-      date: ticket.date_label || date,
-      slot: ticket.slot,
-      amount: ticket.amount,
-      payment: 'Payé',
-      status: 'Confirmée'
-    };
-    const mine = storeGet('reservations', RESERVATIONS_SEED);
-    storeSet('reservations', [booking].concat(mine));
-
+    /* La réservation est créée côté serveur par TicketController : inutile de
+       la dupliquer dans le stockage local du navigateur. */
     document.getElementById('step-pay').classList.add('hidden');
     document.getElementById('recap').classList.add('hidden');
     document.getElementById('step-done').classList.remove('hidden');

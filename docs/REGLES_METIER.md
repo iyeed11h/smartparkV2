@@ -57,12 +57,37 @@ ORDER BY r.id DESC;
 
 | Branche / auteur | Entité liée à `users` | Table SQL | Front CRUD | Back office | Validation serveur | Règle métier avancée |
 | --- | --- | --- | --- | --- | --- | --- |
-| `01-Maamoun-Parking` — Maamoun | `ParkingRecordModel` | `parking_records` | `?page=parkings/manage` | `?page=admin/parkings` | Nom ≥ 3, ville requise, capacité 1–500 | Un parking de plus de 100 places ne peut pas être supprimé |
-| `02-Aziz-Reservation-Paiement` — Aziz Ben Ahmed | `ReservationRecordModel` | `reservation_records` | `?page=reservation/manage` | `?page=admin/reservation` | Place `A01`–`D10`, date future, montant > 0, paiement admis | Une réservation **Payée** est conservée (historique comptable) |
-| `03-Iyeed-Services` — Iyeed | `ServiceRecordModel` | `service_records` | `?page=service/manage` | `?page=admin/service` | Nom ≥ 3, catégorie fermée, prix 0–500, durée requise | Une prestation « Énergie » ne peut pas être supprimée (contrat) |
-| `04-Adem-Abonnement` — Adem | `SubscriptionRecordModel` | `subscription_records` | `?page=abonnements/manage` | `?page=admin/abonnements` | Formule fermée, prix > 0, date valide, statut fermé | Un abonnement **Actif** doit d'abord être résilié |
-| `05-AmenAllah-Vehicules` — Amen Jebri | `VehicleRecordModel` | `vehicle_records` | `?page=vehicule/manage` | `?page=admin/vehicule` | Plaque `123 TUN 4567`, unique par compte, type et rôle fermés | Le véhicule **Principal** ne peut pas être supprimé |
-| `06-Youcef-Avis-Reclamations` — khoufyy | `ComplaintRecordModel` | `complaint_records` | `?page=reclamations/manage` | `?page=admin/reclamations` | Sujet ≥ 8, parking requis, priorité et statut fermés | Une réclamation non **Résolue** est conservée |
+| `01-Maamoun-Parking` — Maamoun | `ParkingRecordModel` | `parking_records` + `parking_tickets` | `?page=parkings/manage` | `?page=admin/parkings` + `?page=admin/parking-tickets` | Nom 3–80 sans chiffres, ville choisie dans la liste tunisienne, capacité entière 1–500 (saisie libre sans flèches) | Un parking associé à des billets ou des réservations ne peut pas être supprimé |
+| `02-Aziz-Reservation-Paiement` — Aziz Ben Ahmed | `ReservationRecordModel` + `RemboursementRecordModel` | `reservation_records` + `remboursement_records` | `?page=reservation/manage` + `?page=reservations` | `?page=admin/reservation` + `?page=admin/remboursements` | Place `A01`–`D10`, date future, montant > 0, paiement admis ; remboursement éligible et montant calculé côté serveur | Une réservation **Payée** est conservée ; annulation : 100 % à ≥ 48 h, 50 % entre 24 h et 48 h, 0 % à < 24 h ; au plus un remboursement par réservation |
+| `03-Iyeed-Services` — Iyeed | `ServiceRecordModel` + `ServiceReservationRecordModel` | `service_records` + `service_reservations` | `?page=service/manage` | `?page=admin/service` | Nom ≥ 3 lettres (caractères spéciaux refusés), catégorie fermée, prix entier 1–500, durée avec unité h/min | Un service déjà réservé ne peut pas être supprimé (historique conservé) |
+| `04-Adem-Abonnement` — Adem | `SubscriptionRecordModel` + `SubscriptionLogRecordModel` | `subscription_records` + `subscription_logs` | `?page=abonnements/manage` + `?page=abonnement-logs/manage` | `?page=admin/abonnements` + `?page=admin/abonnement-logs` | Formule fermée, prix > 0, date valide, statut fermé ; journal lié à un abonnement existant, date non future et détails 5–255 | Un abonnement **Actif** doit d'abord être résilié ; un abonnement avec journal est conservé |
+| `05-AmenAllah-Vehicules` — Amen Jebri | `VehicleRecordModel` + `VehicleDocumentRecordModel` | `vehicle_records` + `vehicle_documents` | `?page=vehicule/manage` + `?page=vehicule-documents/manage` | `?page=admin/vehicule` + `?page=admin/vehicule-documents` | Plaque libre 4–20 caractères, unique par conducteur, marque choisie dans le catalogue filtrable par lettre, type et rôle fermés | Le véhicule **Principal** ne peut pas être supprimé ; un véhicule avec documents non plus |
+| `06-Youcef-Avis-Reclamations` — khoufyy | `ComplaintRecordModel` | `complaint_records` | `?page=reclamations/manage` | `?page=admin/reclamations` | Sujet ≥ 8, parking dans la liste fermée, priorité et statut fermés | Une réclamation non **Résolue** est conservée |
+
+### Module Réservation & Paiement — annulation et remboursement
+
+| Élément | Règle |
+| --- | --- |
+| Cycle réservation | `status` : `Confirmée` → `Annulée` ; `payment` : `Payé`, `À régler`, `Remboursé`, `Partiellement remboursé` |
+| Éligibilité | Réservation payée, date future, montant remboursable > 0 ; le montant n'est jamais fourni par le navigateur |
+| Barème | ≥ 48 h avant la date : 100 % ; entre 24 h et 48 h : 50 % ; < 24 h : aucun remboursement |
+| Table liée | `remboursement_records.reservation_id` → `reservation_records.id` (et `user_id` → `users.id`) |
+| Statuts remboursement | `En attente` → `Accepté` ou `Refusé` ; `Accepté` → `Effectué` ; `Effectué` met le paiement à `Remboursé` (ou `Partiellement remboursé`) |
+| Unicité | Une réservation ne peut avoir qu'une seule demande de remboursement |
+| Traitement | Uniquement l'Admin, via `?page=admin/remboursements` ; chaque transition est vérifiée côté serveur |
+| Suppression | L'historique des remboursements n'est jamais supprimé |
+
+### Module Véhicule — documents du véhicule
+
+| Élément | Règle |
+| --- | --- |
+| Table liée | `vehicle_documents.vehicle_id` → `vehicle_records.id` (et `user_id` → `users.id`) |
+| Types | `Assurance`, `Carte grise`, `Visite technique`, `Vignette` |
+| Unicité | Un seul document par type et par véhicule ; numéro de document unique |
+| Validité | Champ `valide` (`Oui` / `Non`) saisi par le conducteur ou l'admin |
+| Statut calculé | `Expiré` si la date est passée, `Non valide` si `valide = Non`, `Expire bientôt` à moins de 30 jours, sinon `Valide` |
+| Propriétaire | Le document reste rattaché au propriétaire du véhicule, même si un Admin le crée |
+| Suppression | Un document peut être supprimé ; un véhicule qui possède des documents ne peut pas être supprimé |
 
 ---
 

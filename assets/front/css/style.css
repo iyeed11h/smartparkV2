@@ -85,7 +85,11 @@ small { font-size: 12px; }
 
 /* Cards & badges */
 .card { background: linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018)); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; transition: transform .3s, border-color .3s; }
-.card:hover { transform: translateY(-4px); border-color: rgba(56,232,208,.35); }
+.card:hover { border-color: rgba(56,232,208,.35); }
+/* Une carte qui contient des contrôles ne se déplace pas au survol.
+   Sinon le bouton bouge sous le curseur, ce qui provoque un clignotement
+   (survol perdu/retrouvé) et empêche de cliquer dessus. */
+.card:not(:has(a, button, input, select, textarea, table)):hover { transform: translateY(-4px); }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
 .badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; border: 1px solid var(--line); background: rgba(255,255,255,.05); color: var(--muted); }
 .badge.mint { color: var(--mint); background: rgba(56,232,208,.1); border-color: rgba(56,232,208,.25); }
@@ -175,7 +179,13 @@ small { font-size: 12px; }
 .field label { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 700; }
 .input { width: 100%; padding: 12px 14px; border-radius: 11px; border: 1px solid var(--line); background: rgba(255,255,255,.04); color: var(--text); outline: 0; }
 .input:focus { border-color: var(--mint); }
-.select option { background: #0e1628; }
+/* Listes déroulantes natives : sans color-scheme, le menu s'ouvre en blanc
+   avec le texte clair du thème sombre (illisible). On force un menu sombre. */
+select { color-scheme: dark; }
+select option,
+.select option { background-color: #0e1628; color: var(--text); }
+/* Options survolées/choisies : contraste garanti quel que soit le navigateur */
+select option:checked { background-color: #16324f; color: #ffffff; }
 textarea.input { resize: vertical; min-height: 110px; }
 .checkbox { display: flex; align-items: center; gap: 9px; font-size: 13px; color: var(--muted); }
 .checkbox input { accent-color: var(--mint); }

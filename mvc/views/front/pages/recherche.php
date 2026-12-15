@@ -5,6 +5,7 @@
 <link rel="stylesheet" href="<?= url('assets/front/css/map.css') ?>?v=1">
 <section class="section container page">
 <?= flash_html() ?>
+<div class="mb16"><?= back_button('user-space') ?></div>
 <p class="tiny muted mb16">Modèle <code>ParkingModel</code> : <?= count($parkings) ?> parkings, <?= (int) $stats['free'] ?> places libres.</p>
   <div class="eyebrow">Recherche</div>
   <h1 class="mt8" style="font-size:clamp(32px,4vw,50px)">Trouvez votre place à Tunis</h1>

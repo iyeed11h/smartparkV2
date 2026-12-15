@@ -13,6 +13,8 @@ abstract class ModuleCrudModel extends Model
     protected static $table = '';
     protected static $jsonFile = '';
     protected static $fields = array();
+    /** Requête CREATE TABLE optionnelle (création automatique si la table manque). */
+    protected static $createSql = '';
 
     private static $ready = array();
     private static $owners = null;
@@ -46,6 +48,15 @@ abstract class ModuleCrudModel extends Model
     {
     }
 
+    /**
+     * Migration légère exécutée une seule fois par requête, après vérification
+     * de la table. Les modules peuvent y ajouter une colonne manquante sans
+     * casser une base déjà installée.
+     */
+    protected static function ensureSchema()
+    {
+    }
+
     /** La table existe-t-elle ? Évite de mélanger PDO et JSON sur une même session. */
     protected static function dbReady()
     {
@@ -57,8 +68,20 @@ abstract class ModuleCrudModel extends Model
                     db()->query('SELECT 1 FROM ' . $key . ' LIMIT 1');
                     $ok = true;
                 } catch (PDOException $e) {
-                    $ok = false;
+                    /* Table absente : on tente de la créer si le module fournit un schéma. */
+                    if (static::$createSql !== '') {
+                        try {
+                            db()->exec(static::$createSql);
+                            db()->query('SELECT 1 FROM ' . $key . ' LIMIT 1');
+                            $ok = true;
+                        } catch (PDOException $e2) {
+                            $ok = false;
+                        }
+                    }
                 }
+            }
+            if ($ok) {
+                static::ensureSchema();
             }
             self::$ready[$key] = $ok;
         }
@@ -112,6 +135,10 @@ abstract class ModuleCrudModel extends Model
         );
         foreach (static::$fields as $key => $label) {
             $out[$key] = isset($row[$key]) ? $row[$key] : '';
+            /* Un champ peut demander une normalisation (ex. prix entier). */
+            if (is_array($label) && isset($label['cast']) && $label['cast'] === 'int') {
+                $out[$key] = (string) (int) $out[$key];
+            }
         }
         return $out;
     }
@@ -129,7 +156,7 @@ abstract class ModuleCrudModel extends Model
 
     public static function all()
     {
-        if (self::dbReady()) {
+        if (static::dbReady()) {
             $rows = static::fetchAll('SELECT * FROM ' . static::$table . ' ORDER BY id DESC');
             $out = array();
             foreach ($rows as $r) {
@@ -154,7 +181,7 @@ abstract class ModuleCrudModel extends Model
      */
     public static function allWithOwner()
     {
-        if (self::dbReady()) {
+        if (static::dbReady()) {
             try {
                 $rows = static::fetchAll(
                     'SELECT r.*, u.name AS owner_from_user
@@ -181,10 +208,32 @@ abstract class ModuleCrudModel extends Model
         return $out;
     }
 
+    /**
+     * Attribue une ligne à un autre compte (usage interne uniquement).
+     * Sert aux actions d'administration qui agissent pour le propriétaire,
+     * par exemple une demande de remboursement créée par un Admin.
+     */
+    public static function assignOwner($id, $uid)
+    {
+        if (static::dbReady()) {
+            return self::run(
+                'UPDATE ' . static::$table . ' SET user_id = :uid WHERE id = :id',
+                array(':uid' => $uid, ':id' => $id)
+            );
+        }
+        $list = self::load();
+        foreach ($list as $i => $row) {
+            if ((string) (isset($row['id']) ? $row['id'] : '') === (string) $id) {
+                $list[$i]['user_id'] = $uid;
+            }
+        }
+        return self::save($list);
+    }
+
     /** Variante filtrée de la jointure : uniquement les données du compte courant. */
     public static function forUserWithOwner($uid)
     {
-        if (self::dbReady()) {
+        if (static::dbReady()) {
             try {
                 $rows = static::fetchAll(
                     'SELECT r.*, u.name AS owner_from_user
@@ -216,7 +265,7 @@ abstract class ModuleCrudModel extends Model
 
     public static function find($id)
     {
-        if (self::dbReady()) {
+        if (static::dbReady()) {
             return self::normalize(self::fetchOne(
                 'SELECT * FROM ' . static::$table . ' WHERE id = :id LIMIT 1',
                 array(':id' => $id)
@@ -237,7 +286,7 @@ abstract class ModuleCrudModel extends Model
         foreach (static::$fields as $key => $label) {
             $row[$key] = trim(isset($data[$key]) ? (string) $data[$key] : '');
         }
-        if (self::dbReady()) {
+        if (static::dbReady()) {
             $cols = array_merge(array('user_id'), array_keys(static::$fields));
             $marks = array();
             foreach ($cols as $c) {
@@ -276,7 +325,7 @@ abstract class ModuleCrudModel extends Model
         foreach (static::$fields as $key => $label) {
             $row[$key] = trim(isset($data[$key]) ? (string) $data[$key] : '');
         }
-        if (self::dbReady()) {
+        if (static::dbReady()) {
             $sets = array();
             $params = array(':id' => $id);
             foreach (static::$fields as $key => $label) {
@@ -309,7 +358,7 @@ abstract class ModuleCrudModel extends Model
         if (!$record || !static::canDelete($record)) {
             return false;
         }
-        if (self::dbReady()) {
+        if (static::dbReady()) {
             return self::run('DELETE FROM ' . static::$table . ' WHERE id = :id', array(':id' => $id));
         }
         $list = self::load();
