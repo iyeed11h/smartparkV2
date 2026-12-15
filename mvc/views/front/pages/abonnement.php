@@ -3,6 +3,7 @@
 ?>
 <section class="section container page">
 <?= flash_html() ?>
+<div class="mb16"><?= back_button('user-space') ?></div>
 <p class="tiny muted mb16">Modèle <code>SubscriptionModel</code> : <?= count($plans) ?> plans proposés.</p>
   <div class="flex between center wrap gap24 mb32">
     <div><div class="eyebrow">Nouveau module</div><h1 class="mt8" style="font-size:clamp(30px,4vw,48px)">Module Abonnement</h1>

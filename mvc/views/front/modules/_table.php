@@ -8,8 +8,9 @@ $fields    = isset($fields) ? $fields : array();
 $edit      = isset($edit) ? $edit : null;
 $manageUrl = isset($manageUrl) ? $manageUrl : '';
 $deleteUrl = isset($deleteUrl) ? $deleteUrl : '';
+$tableTitle = isset($tableTitle) ? $tableTitle : 'Historique';
 ?>
-<h2 class="mb16">Historique</h2>
+<h2 class="mb16"><?= e($tableTitle) ?></h2>
 <?php if (!$records): ?>
   <p class="muted">Aucun enregistrement pour le moment.</p>
 <?php else: ?>
@@ -22,7 +23,12 @@ $deleteUrl = isset($deleteUrl) ? $deleteUrl : '';
       <tbody>
         <?php foreach ($records as $row): ?>
           <tr>
-            <?php foreach ($fields as $key => $field): ?><td><?= e(isset($row[$key]) ? $row[$key] : '') ?></td><?php endforeach; ?>
+            <?php foreach ($fields as $key => $field):
+              $cell = isset($row[$key]) ? $row[$key] : '';
+              if (isset($field['format']) && $field['format'] === 'dt') {
+                  $cell = format_dt($cell);
+              }
+            ?><td><?= e($cell) ?></td><?php endforeach; ?>
             <!-- Nom issu de la jointure SQL users <-> module. -->
             <td><?= e(isset($row['owner_name']) ? $row['owner_name'] : '') ?></td>
             <td style="white-space:nowrap">

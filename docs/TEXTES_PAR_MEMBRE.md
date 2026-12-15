@@ -27,10 +27,12 @@ des branches réelles, de `docs/PROJECT_BOARD.md` et de `docs/REGLES_METIER.md`.
 > J’ai livré la recherche et la fiche détail d’un parking en MVC, puis le CRUD complet sur
 > `parking_records`, entité liée à `users` via `user_id`. Côté client, `assets/js/module.validation.js`
 > vérifie les champs requis et les valeurs numériques ; côté serveur, `ParkingRecordModel::validate()`
-> impose un nom d’au moins 3 caractères, une ville et une capacité entre 1 et 500, avec
-> ré-affichage des erreurs. Règle métier avancée : un parking de plus de 100 places ne peut pas
-> être supprimé. Le back office Admin affiche toutes les lignes avec la colonne « Propriétaire »
-> issue de la jointure SQL. Persistance PDO préparée avec repli `storage/parking_records.json`.
+> impose un nom de 3 à 80 caractères sans chiffres, une ville choisie dans la liste des villes
+> tunisiennes et une capacité entière entre 1 et 500, avec ré-affichage des erreurs. Règle métier
+> avancée : un parking associé à des billets ou à des réservations ne peut pas être supprimé.
+> Le back office Admin affiche toutes les lignes avec la colonne « Propriétaire » issue de la
+> jointure SQL, ainsi que la gestion des billets (`?page=admin/parking-tickets`).
+> Persistance PDO préparée avec repli `storage/parking_records.json`.
 
 **Commits à citer :** `feat(parking): recherche et detail parking en MVC`, `feat(crud): CRUD parking PDO/JSON, jointure users, validation et back office`, `feat(js): validation client des formulaires CRUD`.
 
@@ -91,22 +93,26 @@ des branches réelles, de `docs/PROJECT_BOARD.md` et de `docs/REGLES_METIER.md`.
 ## 4. Adem — Module Abonnement
 
 - **Branche** : `04-Adem-Abonnement`
-- **Carte board** : `Module Abonnement — CRUD + actif non supprimable`
-- **Table / routes** : `subscription_records` · `?page=abonnements/manage` · `?page=admin/abonnements`
+- **Carte board** : `Module Abonnement — CRUD + journal + actif non supprimable`
+- **Table / routes** : `subscription_records` + `subscription_logs` · `?page=abonnements/manage` + `?page=abonnement-logs/manage` · `?page=admin/abonnements` + `?page=admin/abonnement-logs`
 
 **Description à copier :**
 > J’ai créé les plans et la gestion des abonnements en MVC, puis le CRUD complet sur
 > `subscription_records` liée à `users`. Validation HTML5/JS et PHP : formule dans une liste
 > fermée, prix strictement positif, date valide, statut fermé (`Actif`, `Résilié`, `Expiré`).
-> Règle métier : un abonnement **Actif** doit d’abord être résilié avant suppression. La vue
-> back office Admin liste tous les abonnements avec le propriétaire issu de la jointure SQL.
+> J’ai ajouté une 2e table liée, `subscription_logs`, pour journaliser les événements
+> (création, renouvellement, suspension, réactivation, résiliation, expiration, modification).
+> Règle métier : un abonnement **Actif** doit d’abord être résilié avant suppression, et un
+> abonnement qui possède un journal est conservé. La vue back office Admin liste tous les
+> abonnements avec le propriétaire issu de la jointure SQL.
 > Données en PDO préparé avec repli JSON, CSRF vérifié sur chaque écriture.
 
-**Commits à citer :** `feat(abonnement): plans et abonnement en MVC`, `feat(crud): CRUD abonnement PDO/JSON, jointure users, validation et back office`, `feat(js): validation client des formulaires CRUD`.
+**Commits à citer :** `feat(abonnement): plans et abonnement en MVC`, `feat(crud): CRUD abonnement PDO/JSON, jointure users, validation et back office`, `feat(abonnement): journal subscription_logs`, `feat(js): validation client des formulaires CRUD`.
 
 **À dire à l’oral :**
 > « Je montre la résiliation : je passe le statut à `Résilié`, et seulement après la suppression
-> est autorisée. C’est une règle métier simple à expliquer et visible dans l’interface. »
+> est autorisée. Le journal `subscription_logs` conserve l’historique des événements et empêche
+> aussi la suppression d’un abonnement déjà journalisé. »
 
 ---
 
@@ -159,10 +165,10 @@ des branches réelles, de `docs/PROJECT_BOARD.md` et de `docs/REGLES_METIER.md`.
 
 | Membre | Module | Table liée à `users` | Règle métier avancée | Statut |
 | --- | --- | --- | --- | --- |
-| Maamoun | Parking | `parking_records` | > 100 places non supprimable | Done |
+| Maamoun | Parking | `parking_records` + `parking_tickets` | Billets/réservations liés non supprimables | Done |
 | Aziz Ben Ahmed | Réservation / Paiement | `reservation_records` | Payée non supprimable | Done |
 | Iyeed | Services + intégration | `service_records` | Énergie non supprimable | Done |
-| Adem | Abonnement | `subscription_records` | Actif doit être résilié | Done |
+| Adem | Abonnement | `subscription_records` + `subscription_logs` | Actif à résilier ; abonnement avec journal conservé | Done |
 | Amen Jebri | Véhicules | `vehicle_records` | Principal non supprimable | Done |
 | Youcef (khoufyy) | Avis / Réclamations | `complaint_records` | Non Résolue conservée | Done |
 

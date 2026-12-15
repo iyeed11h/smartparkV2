@@ -324,11 +324,19 @@ section[id], [id="demarrer"] { scroll-margin-top: 88px; }
 
 /* ---------- 13. Finitions interactives ---------- */
 /* Légère inclinaison 3D au survol des cartes de l'accueil. */
-.bento .card, .space-card, .step-card, .impact-card {
+.space-card, .step-card, .impact-card {
   transform-style: preserve-3d;
   transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
 }
-.bento .card:hover, .space-card:hover, .step-card:hover, .impact-card:hover {
+/* Seules les cartes décoratives (sans lien, bouton ni champ) s'inclinent.
+   Les cartes de gestion contiennent formulaires/tableaux : les faire bouger
+   rendait les boutons Modifier/Supprimer/Enregistrer difficiles à viser. */
+.bento .card:not(:has(a, button, input, select, textarea, table)) {
+  transform-style: preserve-3d;
+  transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+}
+.space-card:hover, .step-card:hover, .impact-card:hover,
+.bento .card:not(:has(a, button, input, select, textarea, table)):hover {
   transform: perspective(900px) rotateX(3deg) rotateY(-3deg) translateY(-6px);
   border-color: var(--accent-line);
   box-shadow: 0 22px 50px rgba(0,0,0,.34);

@@ -143,10 +143,10 @@ Puis il montre, sans expliquer le code ligne par ligne :
 
 | Membre | Règle |
 | --- | --- |
-| Maamoun | Parking de plus de 100 places non supprimable |
+| Maamoun | Parking avec billets ou réservations non supprimable |
 | Aziz | Réservation **Payée** non supprimable (historique comptable) |
 | Iyeed | Prestation **Énergie** non supprimable |
-| Adem | Abonnement **Actif** à résilier avant suppression |
+| Adem | Abonnement **Actif** à résilier avant suppression ; abonnement avec journal conservé |
 | Amen Allah | Véhicule **Principal** non supprimable + plaque unique par compte |
 | Youcef | Réclamation non **Résolue** conservée |
 

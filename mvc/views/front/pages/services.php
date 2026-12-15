@@ -1,9 +1,29 @@
 <?php
 /** Vue MVC du module Services — layout views/front/layout.php. */
+$services       = isset($services) ? $services : array();
+$categories     = isset($categories) ? $categories : array();
+$myReservations = isset($myReservations) ? $myReservations : array();
+$parkings       = isset($parkings) ? $parkings : array();
+$slots          = isset($slots) ? $slots : array();
+$errors         = isset($errors) ? $errors : array();
+$values         = isset($values) ? $values : array();
+
+/** Valeur courante d'un champ du formulaire de réservation. */
+if (!function_exists('service_value')) {
+    function service_value($values, $key, $default = '')
+    {
+        return isset($values[$key]) ? (string) $values[$key] : $default;
+    }
+}
+$selectedService = service_value($values, 'service', isset($services[0]) ? $services[0]['name'] : '');
+$selectedParking = service_value($values, 'parking', isset($parkings[0]) ? $parkings[0] : '');
+$selectedDate    = service_value($values, 'date', date('Y-m-d'));
+$selectedSlot    = service_value($values, 'slot', isset($slots[0]) ? $slots[0] : '08:00');
 ?>
 <section class="section container page">
 <?= flash_html() ?>
-<p class="tiny muted mb16">Modèle <code>ServiceModel</code> : <?= count($services) ?> services dans <?= count($categories) ?> catégories.</p>
+<div class="mb16"><?= back_button('user-space') ?></div>
+  <p class="tiny muted mb16">Modèle <code>ServiceModel</code> : <?= count($services) ?> services dans <?= count($categories) ?> catégories.</p>
   <div class="flex between center wrap gap24 mb32">
     <div>
       <div class="eyebrow">Nouveau module</div>
@@ -13,54 +33,84 @@
     <span class="badge lime">✨ Nouveau</span>
   </div>
 
-  <div class="grid g4 mb48" id="service-cards"></div>
-
-  <!-- الحجز -->
   <div class="grid" style="grid-template-columns:minmax(0,1fr) 340px;gap:24px">
+    <!-- Formulaire de réservation : enregistré dans service_reservations -->
     <div class="panel">
       <h3>Réserver un service</h3>
       <p class="muted small mt8">Choisissez le service, le créneau et le parking.</p>
       <div class="divider"></div>
 
-      <label class="tiny upper muted">1. Service</label>
-      <div class="filters mt8 mb24" id="choose-service"></div>
+      <?php if ($errors): ?>
+        <div class="alert alert-error" role="alert">
+          <strong>Veuillez corriger :</strong>
+          <ul class="mt8" style="padding-left:20px"><?php foreach ($errors as $err): ?><li><?= e($err) ?></li><?php endforeach; ?></ul>
+        </div>
+      <?php endif; ?>
 
-      <label class="tiny upper muted">2. Créneau souhaité</label>
-      <div class="filters mt8 mb24" id="choose-slot"></div>
+      <form method="post" action="<?= e(url('services')) ?>" class="mt16">
+        <?= csrf_field() ?>
 
-      <label class="tiny upper muted">3. Parking</label>
-      <select class="input mb24" id="parking"></select>
+        <label class="field" style="display:block;margin-bottom:16px">
+          <span class="tiny upper muted">1. Service</span>
+          <select class="input mt8" name="service" required>
+            <?php foreach ($services as $service): ?>
+              <option value="<?= e($service['name']) ?>" <?= $selectedService === $service['name'] ? 'selected' : '' ?>>
+                <?= e($service['name']) ?> — <?= format_dt($service['price']) ?>
+              </option>
+            <?php endforeach; ?>
+          </select>
+        </label>
 
-      <div id="compat" class="card hidden mb24">
-        <div class="flex center gap12"><span style="font-size:22px">⚡</span>
-          <div><h4>Vérification du véhicule électrique</h4>
-          <p class="muted small mt8" id="compat-text">…</p></div></div>
-      </div>
+        <label class="field" style="display:block;margin-bottom:16px">
+          <span class="tiny upper muted">2. Date</span>
+          <input class="input mt8" type="date" name="date" required min="<?= e(date('Y-m-d')) ?>" value="<?= e($selectedDate) ?>">
+        </label>
 
-      <label class="checkbox mb24"><input type="checkbox" id="auto"> Ajouter au prochain stationnement</label>
-      <button class="btn lg full" id="order">Réserver et payer <span id="order-price">…</span> →</button>
+        <label class="field" style="display:block;margin-bottom:16px">
+          <span class="tiny upper muted">3. Créneau souhaité</span>
+          <select class="input mt8" name="slot" required>
+            <?php foreach ($slots as $slot): ?>
+              <option value="<?= e($slot) ?>" <?= $selectedSlot === $slot ? 'selected' : '' ?>><?= e($slot) ?></option>
+            <?php endforeach; ?>
+          </select>
+        </label>
+
+        <label class="field" style="display:block;margin-bottom:16px">
+          <span class="tiny upper muted">4. Parking</span>
+          <select class="input mt8" name="parking" required>
+            <?php foreach ($parkings as $parking): ?>
+              <option value="<?= e($parking) ?>" <?= $selectedParking === $parking ? 'selected' : '' ?>><?= e($parking) ?></option>
+            <?php endforeach; ?>
+          </select>
+        </label>
+
+        <button class="btn lg full" type="submit">Réserver ce service →</button>
+      </form>
     </div>
 
-    <!-- السجل -->
+    <!-- Réservations de services du compte connecté -->
     <div class="panel" style="height:fit-content">
-      <div class="flex between center"><h3>Mes services</h3><span class="badge mint" id="history-count">0</span></div>
+      <div class="flex between center"><h3>Mes services réservés</h3><span class="badge mint"><?= count($myReservations) ?></span></div>
       <div class="divider"></div>
-      <div id="history"></div>
-    </div>
-  </div>
 
-  <!-- تأكيد -->
-  <div id="done" class="card text-center hidden" style="padding:50px">
-    <div style="width:70px;height:70px;border-radius:50%;background:rgba(198,242,78,.12);color:var(--lime);display:grid;place-items:center;margin:0 auto 20px;font-size:36px">✓</div>
-    <span class="badge lime">Service réservé</span>
-    <h2 class="mt16">C'est confirmé !</h2>
-    <p class="muted mt16" id="done-text">…</p>
-    <div class="cta-row mt24" style="justify-content:center">
-      <button class="btn" id="again">Réserver un autre service</button>
-      <a class="btn outline" href="<?= url('reservations') ?>">Voir mes réservations</a>
+      <?php if (!$myReservations): ?>
+        <p class="muted small">Aucune réservation de service pour le moment.</p>
+      <?php else: ?>
+        <?php foreach ($myReservations as $reservation): ?>
+          <div class="flex between gap12 mb16" style="align-items:flex-start">
+            <div>
+              <b><?= e($reservation['service']) ?></b>
+              <p class="muted small mt8"><?= e($reservation['parking']) ?> · <?= e($reservation['date']) ?> · <?= e($reservation['slot']) ?></p>
+            </div>
+            <div style="text-align:right;white-space:nowrap">
+              <span class="badge mint"><?= e($reservation['status']) ?></span>
+              <p class="muted small mt8"><?= format_dt($reservation['amount']) ?></p>
+            </div>
+          </div>
+        <?php endforeach; ?>
+      <?php endif; ?>
+
+      <a class="btn outline sm full mt16" href="<?= e(url('service-reservations/manage')) ?>">Gérer mes réservations de services</a>
     </div>
   </div>
-<script src="<?= url('assets/front/js/data.js') ?>"></script>
-<script src="<?= url('assets/front/js/common.js') ?>"></script>
-<script src="<?= url('assets/front/js/services.js') ?>"></script>
 </section>

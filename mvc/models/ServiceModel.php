@@ -1,48 +1,67 @@
 <?php
 /**
- * models/ServiceModel.php — module Services complémentaires (Iyeed).
+ * models/ServiceModel.php — catalogue du module Services complémentaires.
+ *
+ * Le catalogue n'est plus codé en dur : il lit la table service_records.
+ * Ainsi, un service ajouté par un administrateur apparaît immédiatement
+ * sur la page ?page=services et dans les formulaires de réservation.
  */
-require_once __DIR__ . '/../../config/database.php';
-require_once __DIR__ . '/Model.php';
+require_once __DIR__ . '/ServiceRecordModel.php';
 
-class ServiceModel extends Model
+class ServiceModel
 {
-    protected static $table = 'services';
-
-    public static function all()
+    /** Icône et couleur associées à une catégorie. */
+    private static function meta($category)
     {
-        return array(
-            array('id' => 'lavage', 'name' => 'Lavage véhicule', 'icon' => '✨', 'price' => 12,
-                  'duration' => '30 min', 'color' => '#38e8d0', 'category' => 'Entretien',
-                  'desc' => 'Lavage extérieur et intérieur pendant votre stationnement.'),
-            array('id' => 'maintenance', 'name' => 'Maintenance véhicule', 'icon' => '🔧', 'price' => 25,
-                  'duration' => '1 h', 'color' => '#ffb84d', 'category' => 'Entretien',
-                  'desc' => 'Contrôle rapide : pneus, huile, freins et batterie.'),
-            array('id' => 'recharge', 'name' => 'Borne de recharge', 'icon' => '⚡', 'price' => 8,
-                  'duration' => '45 min', 'color' => '#8b7cff', 'category' => 'Énergie',
-                  'desc' => 'Recharge rapide 22 kW compatible CCS et Type 2.'),
-            array('id' => 'detailing', 'name' => 'Detailing premium', 'icon' => '💎', 'price' => 35,
-                  'duration' => '1 h 30', 'color' => '#c6f24e', 'category' => 'Entretien',
-                  'desc' => 'Nettoyage approfondi, cire et traitement des sièges.'),
-        );
+        switch ($category) {
+            case 'Énergie':
+                return array('icon' => '⚡', 'color' => '#8b7cff');
+            case 'Nettoyage':
+                return array('icon' => '🧼', 'color' => '#4da3ff');
+            default:
+                return array('icon' => '✨', 'color' => '#38e8d0');
+        }
     }
 
-    public static function history()
+    /** Catalogue prêt pour la vue : ajoute icône, couleur et description. */
+    public static function all()
     {
-        return array(
-            array('id' => 'SR-201', 'service' => 'Lavage véhicule', 'date' => '14 nov. 2026',
-                  'spot' => 'Lafayette · B04', 'amount' => 12, 'status' => 'Terminé'),
-            array('id' => 'SR-198', 'service' => 'Borne de recharge', 'date' => '9 nov. 2026',
-                  'spot' => 'Habib Bourguiba · A12', 'amount' => 8, 'status' => 'Terminé'),
-        );
+        $out = array();
+        foreach (ServiceRecordModel::all() as $row) {
+            $meta = self::meta((string) $row['category']);
+            $out[] = array(
+                'id'       => (string) $row['id'],
+                'name'     => (string) $row['name'],
+                'icon'     => $meta['icon'],
+                'price'    => (float) $row['price'],
+                'duration' => (string) $row['duration'],
+                'color'    => $meta['color'],
+                'category' => (string) $row['category'],
+                'desc'     => 'Prestation « ' . $row['name'] . ' » — ' . $row['duration'] . '.',
+            );
+        }
+        return $out;
     }
 
     public static function categories()
     {
         $out = array();
-        foreach (self::all() as $s) {
-            if (!in_array($s['category'], $out, true)) { $out[] = $s['category']; }
+        foreach (self::all() as $service) {
+            if (!in_array($service['category'], $out, true)) {
+                $out[] = $service['category'];
+            }
         }
         return $out;
+    }
+
+    /** Retrouve un service du catalogue par son identifiant. */
+    public static function find($id)
+    {
+        foreach (self::all() as $service) {
+            if ($service['id'] === (string) $id) {
+                return $service;
+            }
+        }
+        return null;
     }
 }

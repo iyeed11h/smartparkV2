@@ -9,6 +9,7 @@ $moduleIntro = "Gérez vos formules d'abonnement et leurs statuts.";
 ?>
 <section class="container" style="padding-top:44px;padding-bottom:60px">
   <?= flash_html() ?>
+  <div class="mb16"><?= back_button('user-space') ?> <a class="btn outline sm" href="<?= url('abonnement-logs/manage') ?>">Journal des abonnements</a></div>
   <div class="section-head">
     <div class="eyebrow">Espace conducteur · Module Abonnement</div>
     <h1><?= e($moduleTitle) ?></h1>

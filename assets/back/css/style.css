@@ -211,7 +211,10 @@ body.back .card, body.back .panel {
   box-shadow: var(--lab-shadow);
 }
 body.back .card { padding: 22px; transition: .22s ease; }
-body.back .card:hover { transform: translateY(-3px); border-color: var(--lab-accent-line); }
+body.back .card:hover { border-color: var(--lab-accent-line); }
+/* Pas de déplacement pour les cartes qui contiennent des actions : le bouton
+   survolé glissait avec la carte et devenait difficile à cliquer. */
+body.back .card:not(:has(.btn, button, input, select, textarea, table)):hover { transform: translateY(-3px); }
 body.back .divider { background: var(--lab-border); }
 body.back .muted { color: var(--lab-muted); }
 
@@ -250,6 +253,18 @@ body.back .muted { color: var(--lab-muted); }
 .quick-card small { color: var(--lab-muted); font-size: 11px; }
 
 /* ---------- 6. Tableaux ---------- */
+/* Bootstrap définit des variables de tableau claires (--bs-table-bg = blanc).
+   Sans ce rebranchement, les lignes restaient blanches en thème sombre. */
+body.back .table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--lab-text);
+  --bs-table-border-color: var(--lab-border);
+  --bs-table-striped-bg: var(--lab-hover);
+  --bs-table-striped-color: var(--lab-text);
+  --bs-table-active-bg: var(--lab-hover);
+  --bs-table-hover-bg: var(--lab-hover);
+  --bs-table-hover-color: var(--lab-text);
+}
 body.back .table-wrap { border: 1px solid var(--lab-border); border-radius: 14px; background: var(--lab-panel); }
 body.back table { width: 100%; min-width: 680px; color: var(--lab-text); border-collapse: collapse; }
 body.back th {
@@ -285,7 +300,10 @@ body.back .input:focus, body.back .form-control:focus {
   box-shadow: 0 0 0 3px var(--lab-accent-soft);
   outline: 0;
 }
+body.back select { color-scheme: dark; }
+body.back select option,
 body.back select.input option { background: var(--lab-panel-solid); color: var(--lab-text); }
+body.back select option:checked { background: var(--lab-accent, #38e8d0); color: #06120f; }
 body.back .field-error { color: var(--lab-danger); }
 
 /* ---------- 8. Connexion ---------- */

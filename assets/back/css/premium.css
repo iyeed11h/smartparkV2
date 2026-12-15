@@ -241,9 +241,13 @@ body.back .panel::before {
 
 body.back .card:hover,
 body.back .panel:hover {
-  transform: translateY(-2px);
   border-color: rgba(56,232,208,.18);
   box-shadow: 0 20px 50px rgba(0,0,0,.22), 0 0 0 1px rgba(56,232,208,.06);
+}
+/* Les panneaux de gestion (formulaire + tableau) restent fixes au survol. */
+body.back .card:not(:has(.btn, button, input, select, textarea, table)):hover,
+body.back .panel:not(:has(.btn, button, input, select, textarea, table)):hover {
+  transform: translateY(-2px);
 }
 
 body.back .card:hover::before,
@@ -1277,6 +1281,10 @@ html[data-theme="light"] body.back tbody td {
 html[data-theme="light"] body.back tbody tr:hover {
   background: linear-gradient(90deg, rgba(13,148,136,.05), rgba(255,255,255,0));
 }
+
+html[data-theme="light"] body.back select { color-scheme: light; }
+html[data-theme="light"] body.back select option { background: #ffffff; color: var(--lab-text); }
+html[data-theme="light"] body.back select option:checked { background: #e8f1ff; color: var(--lab-text); }
 
 html[data-theme="light"] body.back .input,
 html[data-theme="light"] body.back .form-control,

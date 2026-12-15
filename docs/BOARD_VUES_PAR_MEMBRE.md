@@ -48,14 +48,16 @@ Pour chaque carte, trois lignes suffisent :
 | --- | --- | --- | --- | --- |
 | Done | Recherche + détail parking | `ParkingController`, vues parking, routage MVC | `?page=recherche`, fiche parking | — |
 | Done | CRUD Parking + jointure | `ParkingRecordModel`, `ParkingController`, `parking_records` | `?page=parkings/manage` et `?page=admin/parkings` | — |
-| Done | Validation + règle métier | validation JS/PHP, `canDelete()` | capacité 1–500 ; parking > 100 places non supprimable | — |
+| Done | Gestion des billets | `ParkingTicketController`, `parking_tickets` | `?page=admin/parking-tickets` (filtres, annulation, suppression) | — |
+| Done | Validation + règle métier | validation JS/PHP, `canDelete()` | nom sans chiffres, ville dans la liste tunisienne, capacité entière 1–500 ; parking avec billets/réservations non supprimable | — |
 | To do | Démo orale | préparation des 3 phrases | — | Répéter la démonstration |
 
 **Texte de carte :**
 > CRUD Parking livré sur `parking_records` liée à `users` (`user_id`). Jointure `INNER JOIN users`
-> pour afficher le propriétaire. Validation client + PHP : nom ≥ 3, ville, capacité 1–500.
-> Règle métier : un parking de plus de 100 places ne peut pas être supprimé. Front et back office
-> testés.
+> pour afficher le propriétaire. Validation client + PHP : nom 3–80 sans chiffres, ville choisie
+> dans la liste des villes tunisiennes, capacité entière 1–500 saisie librement.
+> Règle métier : un parking associé à des billets ou des réservations ne peut pas être supprimé.
+> Front et back office testés, plus la page `?page=admin/parking-tickets`.
 
 ### Vue — Aziz Ben Ahmed (Réservation / Paiement)
 
@@ -95,13 +97,16 @@ Pour chaque carte, trois lignes suffisent :
 | --- | --- | --- | --- | --- |
 | Done | Plans + abonnement MVC | `SubscriptionController`, vues abonnement | `?page=abonnement` | — |
 | Done | CRUD Abonnement + jointure | `SubscriptionRecordModel`, `subscription_records` | `?page=abonnements/manage` et `?page=admin/abonnements` | — |
-| Done | Validation + règle métier | validation JS/PHP, `canDelete()` | formule fermée, prix > 0, date valide ; abonnement Actif non supprimable | — |
+| Done | Journal des abonnements | `SubscriptionLogRecordModel`, `SubscriptionLogController`, `subscription_logs` | `?page=abonnement-logs/manage` et `?page=admin/abonnement-logs` | — |
+| Done | Validation + règle métier | validation JS/PHP, `canDelete()` | formule fermée, prix > 0, date valide ; abonnement Actif ou avec journal non supprimable | — |
 | To do | Démo orale | préparation des 3 phrases | — | Répéter la démonstration |
 
 **Texte de carte :**
 > CRUD Abonnement sur `subscription_records` lié à `users`, jointure `INNER JOIN users`.
 > Validation client + PHP : formule fermée, prix > 0, date valide, statut fermé.
-> Règle métier : un abonnement **Actif** doit être résilié avant suppression.
+> Règle métier : un abonnement **Actif** doit être résilié avant suppression, et un abonnement
+> qui possède un journal (`subscription_logs`) est conservé. Le journal se gère sur
+> `?page=abonnement-logs/manage` (front) et `?page=admin/abonnement-logs` (back office).
 
 ### Vue — Amen Jebri (Véhicules)
 

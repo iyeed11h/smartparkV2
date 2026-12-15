@@ -43,11 +43,26 @@ CREATE TABLE IF NOT EXISTS reservation_records (
   spot     VARCHAR(10) NOT NULL,
   date     DATE NOT NULL,
   amount   DECIMAL(8,2) NOT NULL,
-  payment  ENUM('Payé', 'À régler', 'Remboursé') NOT NULL DEFAULT 'À régler',
+  payment  ENUM('Payé', 'À régler', 'Remboursé', 'Partiellement remboursé') NOT NULL DEFAULT 'À régler',
+  status   ENUM('Confirmée', 'Annulée') NOT NULL DEFAULT 'Confirmée',
   CONSTRAINT fk_reservation_records_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Module Services (Iyeed)
+-- Module Réservation/Paiement — demandes de remboursement (2e table).
+-- Une demande est liée à une réservation payée et à son propriétaire.
+CREATE TABLE IF NOT EXISTS remboursement_records (
+  id                    INT AUTO_INCREMENT PRIMARY KEY,
+  user_id               INT NOT NULL,
+  reservation_id        INT NOT NULL,
+  date_remboursement    DATE NOT NULL,
+  montant_rembourse     DECIMAL(8,2) NOT NULL DEFAULT 0,
+  motif_remboursement   VARCHAR(255) NOT NULL,
+  statut_remboursement  ENUM('En attente', 'Accepté', 'Refusé', 'Effectué') NOT NULL DEFAULT 'En attente',
+  CONSTRAINT fk_remboursement_records_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  CONSTRAINT fk_remboursement_records_reservation FOREIGN KEY (reservation_id) REFERENCES reservation_records(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Module Services (Iyeed) — 1re table : le catalogue des prestations
 CREATE TABLE IF NOT EXISTS service_records (
   id        INT AUTO_INCREMENT PRIMARY KEY,
   user_id   INT NOT NULL,
@@ -56,6 +71,22 @@ CREATE TABLE IF NOT EXISTS service_records (
   price     DECIMAL(8,2) NOT NULL,
   duration  VARCHAR(40) NOT NULL,
   CONSTRAINT fk_service_records_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Module Services (Iyeed) — 2e table : les réservations faites par les conducteurs.
+-- Une réservation garde le nom du service (instantané) pour rester lisible même
+-- si le catalogue est ensuite modifié par un administrateur.
+CREATE TABLE IF NOT EXISTS service_reservations (
+  id         INT AUTO_INCREMENT PRIMARY KEY,
+  user_id    INT NOT NULL,
+  service    VARCHAR(120) NOT NULL,
+  parking    VARCHAR(120) NOT NULL,
+  date       DATE NOT NULL,
+  slot       VARCHAR(40) NOT NULL,
+  amount     DECIMAL(8,2) NOT NULL DEFAULT 0,
+  status     ENUM('Confirmé', 'En cours', 'Terminé', 'Annulé') NOT NULL DEFAULT 'Confirmé',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_service_reservations_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Module Abonnement (Adem)
@@ -69,6 +100,21 @@ CREATE TABLE IF NOT EXISTS subscription_records (
   CONSTRAINT fk_subscription_records_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Module Abonnement - 2e table : journal des événements (Adem).
+-- Chaque entrée est rattachée à un abonnement et à son propriétaire.
+CREATE TABLE IF NOT EXISTS subscription_logs (
+  id              INT AUTO_INCREMENT PRIMARY KEY,
+  user_id         INT NOT NULL,
+  subscription_id INT NOT NULL,
+  action          ENUM('Création', 'Renouvellement', 'Suspension', 'Réactivation', 'Résiliation', 'Expiration', 'Modification') NOT NULL,
+  log_date        DATE NOT NULL,
+  details         VARCHAR(255) NOT NULL,
+  created_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_subscription_logs_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  CONSTRAINT fk_subscription_logs_subscription FOREIGN KEY (subscription_id) REFERENCES subscription_records(id) ON DELETE CASCADE,
+  KEY idx_subscription_logs_subscription (subscription_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- Module Véhicules (Amen Allah)
 CREATE TABLE IF NOT EXISTS vehicle_records (
   id      INT AUTO_INCREMENT PRIMARY KEY,
@@ -78,6 +124,23 @@ CREATE TABLE IF NOT EXISTS vehicle_records (
   type    VARCHAR(40) NOT NULL,
   role    ENUM('Principal', 'Secondaire') NOT NULL DEFAULT 'Secondaire',
   CONSTRAINT fk_vehicle_records_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Module Véhicules — 2e table : documents du véhicule (Amen Allah).
+-- Une ligne par document ; le statut est calculé par l'application.
+CREATE TABLE IF NOT EXISTS vehicle_documents (
+  id              INT AUTO_INCREMENT PRIMARY KEY,
+  user_id         INT NOT NULL,
+  vehicle_id      INT NOT NULL,
+  type_document   ENUM('Assurance', 'Carte grise', 'Visite technique', 'Vignette') NOT NULL,
+  numero          VARCHAR(40) NOT NULL,
+  date_expiration DATE NOT NULL,
+  valide          ENUM('Oui', 'Non') NOT NULL DEFAULT 'Oui',
+  created_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_vehicle_documents_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  CONSTRAINT fk_vehicle_documents_vehicle FOREIGN KEY (vehicle_id) REFERENCES vehicle_records(id) ON DELETE CASCADE,
+  UNIQUE KEY uq_vehicle_documents_type (vehicle_id, type_document),
+  UNIQUE KEY uq_vehicle_documents_numero (numero)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Module Avis/Réclamations (Youcef)
@@ -171,13 +234,25 @@ INSERT IGNORE INTO reservation_records (id, user_id, parking, spot, date, amount
   (1, 1, 'Lafayette', 'B04', '2026-12-15', 3.50, 'Payé');
 
 INSERT IGNORE INTO service_records (id, user_id, name, category, price, duration) VALUES
-  (1, 1, 'Lavage véhicule', 'Entretien', 12.00, '30 min');
+  (1, 1, 'Lavage véhicule', 'Entretien', 12.00, '30min'),
+  (2, 1, 'Maintenance véhicule', 'Entretien', 25.00, '1h'),
+  (3, 1, 'Borne de recharge', 'Énergie', 8.00, '45min'),
+  (4, 1, 'Detailing premium', 'Entretien', 35.00, '1h 30min');
+
+INSERT IGNORE INTO service_reservations (id, user_id, service, parking, date, slot, amount, status, created_at) VALUES
+  (1, 3, 'Lavage véhicule', 'Lafayette', '2026-12-15', '14:00', 12.00, 'Confirmé', '2026-12-13 09:00:00');
 
 INSERT IGNORE INTO subscription_records (id, user_id, plan, price, start, status) VALUES
   (1, 1, 'Mensuel', 120.00, '2026-11-01', 'Actif');
 
+INSERT IGNORE INTO subscription_logs (id, user_id, subscription_id, action, log_date, details) VALUES
+  (1, 1, 1, 'Création', '2026-11-01', 'Abonnement Mensuel activé.');
+
 INSERT IGNORE INTO vehicle_records (id, user_id, plate, brand, type, role) VALUES
-  (1, 1, '123 TUN 4567', 'Peugeot 308', 'Citadine', 'Principal');
+  (1, 1, '123 TUN 4567', 'Peugeot', 'Citadine', 'Principal');
+
+INSERT IGNORE INTO vehicle_documents (id, user_id, vehicle_id, type_document, numero, date_expiration, valide) VALUES
+  (1, 1, 1, 'Assurance', 'ASS-2026-0001', '2027-06-30', 'Oui');
 
 INSERT IGNORE INTO complaint_records (id, user_id, subject, parking, priority, status) VALUES
   (1, 1, 'Éclairage insuffisant niveau 2', 'Lafayette', 'Haute', 'À traiter');

@@ -50,6 +50,9 @@ function smartpark_routes()
         'parkings/save'        => array('ParkingController', 'save',        array('Admin', 'Agent', 'Conducteur')),
         'parkings/delete'      => array('ParkingController', 'delete',      array('Admin', 'Agent', 'Conducteur')),
         'admin/parkings'       => array('ParkingController', 'adminManage', array('Admin')),
+        'admin/parking-tickets'        => array('ParkingTicketController', 'adminManage', array('Admin')),
+        'admin/parking-tickets/cancel' => array('ParkingTicketController', 'cancel',      array('Admin')),
+        'admin/parking-tickets/delete' => array('ParkingTicketController', 'delete',      array('Admin')),
 
         'reservations'        => array('ReservationController', 'index',      array('Admin', 'Agent', 'Conducteur')),
         'paiement'            => array('ReservationController', 'payment',    array('Admin', 'Agent', 'Conducteur')),
@@ -57,7 +60,14 @@ function smartpark_routes()
         'reservation/manage'      => array('ReservationController', 'manage',      array('Admin', 'Agent', 'Conducteur')),
         'reservation/save'        => array('ReservationController', 'save',        array('Admin', 'Agent', 'Conducteur')),
         'reservation/delete'      => array('ReservationController', 'delete',      array('Admin', 'Agent', 'Conducteur')),
+        'reservation/cancel'      => array('ReservationController', 'cancel',      array('Admin', 'Agent', 'Conducteur')),
+        'reservation/refund'      => array('ReservationController', 'requestRefund', array('Admin', 'Agent', 'Conducteur')),
         'admin/reservation'       => array('ReservationController', 'adminManage', array('Admin')),
+        /* Remboursements : consultation et traitement par l'administrateur. */
+        'admin/remboursements'    => array('RemboursementController', 'adminManage', array('Admin')),
+        'remboursements/accept'   => array('RemboursementController', 'accept',      array('Admin')),
+        'remboursements/refuse'   => array('RemboursementController', 'refuse',      array('Admin')),
+        'remboursements/effectuer'=> array('RemboursementController', 'effectuer',   array('Admin')),
 
         'services'            => array('ServicesController', 'index',        array('Admin', 'Agent', 'Conducteur')),
         /* CRUD Service : front (propriétaire) + back office (Admin). */
@@ -65,6 +75,11 @@ function smartpark_routes()
         'service/save'        => array('ServicesController', 'save',        array('Admin', 'Agent', 'Conducteur')),
         'service/delete'      => array('ServicesController', 'delete',      array('Admin', 'Agent', 'Conducteur')),
         'admin/service'       => array('ServicesController', 'adminManage', array('Admin')),
+        /* 2e table du module Services : réservations de services. */
+        'service-reservations/manage' => array('ServiceReservationController', 'manage',      array('Admin', 'Agent', 'Conducteur')),
+        'service-reservations/save'   => array('ServiceReservationController', 'save',        array('Admin', 'Agent', 'Conducteur')),
+        'service-reservations/delete' => array('ServiceReservationController', 'delete',      array('Admin', 'Agent', 'Conducteur')),
+        'admin/service-reservations'  => array('ServiceReservationController', 'adminManage', array('Admin')),
 
         'abonnement'          => array('SubscriptionController', 'index',     array('Admin', 'Agent', 'Conducteur')),
         /* CRUD Abonnement : front (propriétaire) + back office (Admin). */
@@ -72,6 +87,11 @@ function smartpark_routes()
         'abonnements/save'        => array('SubscriptionController', 'save',        array('Admin', 'Agent', 'Conducteur')),
         'abonnements/delete'      => array('SubscriptionController', 'delete',      array('Admin', 'Agent', 'Conducteur')),
         'admin/abonnements'       => array('SubscriptionController', 'adminManage', array('Admin')),
+        /* 2e table du module Abonnement : journal des événements. */
+        'abonnement-logs/manage' => array('SubscriptionLogController', 'manage',      array('Admin', 'Agent', 'Conducteur')),
+        'abonnement-logs/save'   => array('SubscriptionLogController', 'save',        array('Admin', 'Agent', 'Conducteur')),
+        'abonnement-logs/delete' => array('SubscriptionLogController', 'delete',      array('Admin', 'Agent', 'Conducteur')),
+        'admin/abonnement-logs'  => array('SubscriptionLogController', 'adminManage', array('Admin')),
 
         'vehicules'           => array('VehicleController', 'index',         array('Admin', 'Agent', 'Conducteur')),
         /* CRUD Véhicule : front (propriétaire) + back office (Admin). */
@@ -79,8 +99,14 @@ function smartpark_routes()
         'vehicule/save'        => array('VehicleController', 'save',        array('Admin', 'Agent', 'Conducteur')),
         'vehicule/delete'      => array('VehicleController', 'delete',      array('Admin', 'Agent', 'Conducteur')),
         'admin/vehicule'       => array('VehicleController', 'adminManage', array('Admin')),
+        /* 2e table du module Véhicule : documents (assurance, visite technique…). */
+        'vehicule-documents/manage' => array('VehicleDocumentController', 'manage',      array('Admin', 'Agent', 'Conducteur')),
+        'vehicule-documents/save'   => array('VehicleDocumentController', 'save',        array('Admin', 'Agent', 'Conducteur')),
+        'vehicule-documents/delete' => array('VehicleDocumentController', 'delete',      array('Admin', 'Agent', 'Conducteur')),
+        'admin/vehicule-documents'  => array('VehicleDocumentController', 'adminManage', array('Admin')),
 
         'avis'                => array('ComplaintController', 'index',        array('Admin', 'Agent', 'Conducteur')),
+        'avis/send'           => array('ComplaintController', 'send',         array('Admin', 'Agent', 'Conducteur')),
         /* CRUD Réclamation : front (propriétaire) + back office (Admin). */
         'reclamations/manage'      => array('ComplaintController', 'manage',      array('Admin', 'Agent', 'Conducteur')),
         'reclamations/save'        => array('ComplaintController', 'save',        array('Admin', 'Agent', 'Conducteur')),
@@ -147,13 +173,36 @@ function e($value)
 }
 
 /**
+ * Affiche un montant en dinars : entier si possible, sinon 2 décimales.
+ * Les prix des services sont désormais des entiers (pas de float).
+ */
+function format_dt($amount)
+{
+    $amount = (float) $amount;
+    $decimals = (floor($amount) == $amount) ? 0 : 2;
+    return number_format($amount, $decimals, ',', ' ') . ' DT';
+}
+
+/**
+ * Bouton « Retour » réutilisable.
+ * Il revient à la page précédente via l'historique du navigateur ;
+ * si l'historique est vide, le lien de secours (route) reste utilisable.
+ */
+function back_button($fallback = 'user-space', $label = '← Retour')
+{
+    return '<a class="btn outline sm" href="' . e(url($fallback)) . '"'
+        . ' onclick="if (window.history.length > 1) { window.history.back(); return false; }">'
+        . e($label) . '</a>';
+}
+
+/**
  * Attributs HTML5 de validation d'un champ de module, à partir de ses métadonnées.
  * Une seule définition (dans les *RecordModel) alimente le HTML et le JavaScript.
  */
 function module_field_attributes($field)
 {
     $attrs = array();
-    foreach (array('minlength', 'maxlength', 'min', 'max') as $key) {
+    foreach (array('minlength', 'maxlength', 'min', 'max', 'step', 'inputmode', 'placeholder') as $key) {
         if (isset($field[$key]) && $field[$key] !== '') {
             $attrs[$key] = $field[$key];
         }
@@ -166,6 +215,9 @@ function module_field_attributes($field)
     }
     if (!empty($field['future'])) {
         $attrs['data-future'] = '1';
+    }
+    if (!empty($field['integer'])) {
+        $attrs['data-integer'] = '1';
     }
     $html = '';
     foreach ($attrs as $key => $value) {

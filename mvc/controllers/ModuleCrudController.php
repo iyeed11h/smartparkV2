@@ -13,8 +13,17 @@ abstract class ModuleCrudController extends Controller
      */
     private function isAdminContext()
     {
+        if (!has_role(array('Admin'))) {
+            return false;
+        }
         $page = isset($_GET['page']) ? (string) $_GET['page'] : '';
-        return strpos($page, 'admin/') === 0 && has_role(array('Admin'));
+        if (strpos($page, 'admin/') === 0) {
+            return true;
+        }
+        /* Les formulaires du back office ajoutent ce champ : il évite de
+           retomber sur le front après un save/delete lancé depuis l'admin.
+           Le rôle est vérifié ; un conducteur ne peut donc pas le falsifier. */
+        return $this->post('admin_context') === '1';
     }
 
     protected static $model = '';
@@ -23,6 +32,8 @@ abstract class ModuleCrudController extends Controller
     protected static $frontView = '';
     protected static $backView = '';
     protected static $ruleTexts = array();
+    /** Message affiché lorsqu'une règle métier bloque la suppression. */
+    protected static $deleteDeniedMessage = 'Suppression refusée par une règle métier.';
 
     protected function crudData($extra = array())
     {
@@ -138,7 +149,7 @@ abstract class ModuleCrudController extends Controller
         $adminContext = $this->isAdminContext();
         $record = $class::find($id);
         if ($record && !$class::canDelete($record)) {
-            set_flash('Suppression refusée par une règle métier.', 'error');
+            set_flash(static::$deleteDeniedMessage, 'error');
             redirect($adminContext ? 'admin/' . static::$baseRoute : static::$baseRoute . '/manage');
         }
         $removed = $class::remove($id);

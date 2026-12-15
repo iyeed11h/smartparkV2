@@ -1,0 +1,90 @@
+<?php
+/**
+ * Vue back office — formulaire du module Véhicule (Amen Jebri).
+ * Partial dédié : marque filtrable par première lettre + contexte admin.
+ */
+$fields  = isset($fields) ? $fields : array();
+$values  = isset($values) ? $values : array();
+$errors  = isset($errors) ? $errors : array();
+$rules   = isset($rules) ? $rules : array();
+$edit    = isset($edit) ? $edit : null;
+$saveUrl = isset($saveUrl) ? $saveUrl : '';
+
+$currentBrand  = isset($values['brand']) ? trim((string) $values['brand']) : '';
+$brands        = VehicleRecordModel::brands();
+$letters       = VehicleRecordModel::brandLetters();
+$currentLetter = $currentBrand !== '' ? VehicleRecordModel::brandLetter($currentBrand) : '';
+?>
+<h2 class="mb16"><?= $edit ? 'Modifier le véhicule #' . e($edit['id']) : 'Ajouter un véhicule' ?></h2>
+
+<?php if ($errors): ?>
+  <div class="alert alert-error" role="alert">
+    <strong>Erreurs de validation :</strong>
+    <ul class="mt8" style="padding-left:20px"><?php foreach ($errors as $err): ?><li><?= e($err) ?></li><?php endforeach; ?></ul>
+  </div>
+<?php endif; ?>
+
+<?php if ($rules): ?>
+  <ul class="muted small" style="padding-left:18px"><?php foreach ($rules as $rule): ?><li><?= e($rule) ?></li><?php endforeach; ?></ul>
+<?php endif; ?>
+
+<form method="post" action="<?= e($saveUrl) ?>" data-module-form>
+  <?= csrf_field() ?>
+  <input type="hidden" name="admin_context" value="1">
+  <?php if ($edit): ?><input type="hidden" name="id" value="<?= e($edit['id']) ?>"><?php endif; ?>
+
+  <label class="field" style="display:block;margin-bottom:14px">
+    <span class="muted" style="display:block;margin-bottom:6px">Immatriculation *</span>
+    <input class="input" type="text" name="plate" data-validate-field
+           value="<?= e(isset($values['plate']) ? $values['plate'] : '') ?>" required
+           style="width:100%" <?= module_field_attributes($fields['plate']) ?>>
+  </label>
+
+  <div style="display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;margin-bottom:14px">
+    <label class="field" style="display:block">
+      <span class="muted" style="display:block;margin-bottom:6px">Lettre</span>
+      <select class="input" id="brand-letter" style="width:100%">
+        <option value="">Toutes</option>
+        <?php foreach ($letters as $letter): ?>
+          <option value="<?= e($letter) ?>" <?= $currentLetter === $letter ? 'selected' : '' ?>><?= e($letter) ?></option>
+        <?php endforeach; ?>
+      </select>
+    </label>
+    <label class="field" style="display:block">
+      <span class="muted" style="display:block;margin-bottom:6px">Marque *</span>
+      <select class="input" name="brand" id="brand" data-validate-field required style="width:100%">
+        <option value="">— Choisir —</option>
+        <?php foreach ($brands as $brand): ?>
+          <option value="<?= e($brand) ?>" data-letter="<?= e(VehicleRecordModel::brandLetter($brand)) ?>"
+            <?= $currentBrand === $brand ? 'selected' : '' ?>><?= e($brand) ?></option>
+        <?php endforeach; ?>
+        <?php if ($currentBrand !== '' && !in_array($currentBrand, $brands, true)): ?>
+          <option value="<?= e($currentBrand) ?>" data-letter="<?= e($currentLetter) ?>" selected><?= e($currentBrand) ?> (actuel)</option>
+        <?php endif; ?>
+      </select>
+    </label>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <label class="field" style="display:block">
+      <span class="muted" style="display:block;margin-bottom:6px">Type *</span>
+      <select class="input" name="type" data-validate-field required style="width:100%">
+        <option value="">— Choisir —</option>
+        <?php foreach ($fields['type']['options'] as $option): ?>
+          <option value="<?= e($option) ?>" <?= (isset($values['type']) && (string) $values['type'] === (string) $option) ? 'selected' : '' ?>><?= e($option) ?></option>
+        <?php endforeach; ?>
+      </select>
+    </label>
+    <label class="field" style="display:block">
+      <span class="muted" style="display:block;margin-bottom:6px">Rôle *</span>
+      <select class="input" name="role" data-validate-field required style="width:100%">
+        <option value="">— Choisir —</option>
+        <?php foreach ($fields['role']['options'] as $option): ?>
+          <option value="<?= e($option) ?>" <?= (isset($values['role']) && (string) $values['role'] === (string) $option) ? 'selected' : '' ?>><?= e($option) ?></option>
+        <?php endforeach; ?>
+      </select>
+    </label>
+  </div>
+
+  <button class="btn primary mt16" type="submit">Enregistrer</button>
+</form>

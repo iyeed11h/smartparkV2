@@ -44,8 +44,9 @@ $label     = isset($label) ? $label : 'Élément';
       <?php elseif ($type === 'select' || !empty($field['options'])): ?>
         <select class="input" name="<?= e($key) ?>" data-validate-field style="width:100%" <?= $req ? 'required' : '' ?> <?= $attributes ?>>
           <option value="">— Choisir —</option>
-          <?php foreach (!empty($field['options']) ? $field['options'] : array() as $opt): ?>
-            <option value="<?= e($opt) ?>" <?= (string) $val === (string) $opt ? 'selected' : '' ?>><?= e($opt) ?></option>
+          <?php foreach (!empty($field['options']) ? $field['options'] : array() as $optValue => $optLabel): ?>
+            <?php if (is_int($optValue)) { $optValue = $optLabel; } ?>
+            <option value="<?= e($optValue) ?>" <?= (string) $val === (string) $optValue ? 'selected' : '' ?>><?= e($optLabel) ?></option>
           <?php endforeach; ?>
         </select>
       <?php else: ?>

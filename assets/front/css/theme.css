@@ -62,6 +62,8 @@ html[data-theme="light"] .table th { background-color: rgba(15, 32, 58, .04); }
 
 html[data-theme="light"] .btn.outline:hover,
 html[data-theme="light"] .btn.ghost { background: rgba(15, 32, 58, .05); }
+html[data-theme="light"] select { color-scheme: light; }
+html[data-theme="light"] select option,
 html[data-theme="light"] .select option { background: #ffffff; color: var(--text); }
 
 /* Illustrations et grilles */

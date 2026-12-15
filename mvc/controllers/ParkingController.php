@@ -15,9 +15,10 @@ class ParkingController extends ModuleCrudController
     protected static $frontView = 'views/front/modules/parking/manage.php';
     protected static $backView = 'views/back/modules/parking/manage.php';
     protected static $ruleTexts = array(
-            'Validation : nom ≥ 3 caractères, ville requise, capacité entre 1 et 500.',
-            'Règle métier : un parking de plus de 100 places ne peut pas être supprimé.',
+            'Validation : nom de 3 à 80 caractères sans chiffres, ville choisie dans la liste, capacité entière entre 1 et 500.',
+            'Règle métier : un parking associé à des billets ou à des réservations ne peut pas être supprimé.',
     );
+    protected static $deleteDeniedMessage = 'Suppression refusée : ce parking contient des billets ou des réservations.';
 
     private function front($view, $data)
     {

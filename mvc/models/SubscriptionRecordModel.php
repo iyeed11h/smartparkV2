@@ -48,10 +48,19 @@ class SubscriptionRecordModel extends ModuleCrudModel
         return $errors;
     }
 
-    /** Règle métier de suppression. */
+    /**
+     * Règle métier de suppression :
+     *   - un abonnement actif doit d'abord être résilié ;
+     *   - un abonnement qui possède un journal (subscription_logs) est conservé.
+     */
     public static function canDelete($record)
     {
-        // Règle avancée : un abonnement actif doit d'abord être résilié.
-        return !isset($record['status']) || $record['status'] !== 'Actif';
+        if (isset($record['status']) && $record['status'] === 'Actif') {
+            return false;
+        }
+        if (!class_exists('SubscriptionLogRecordModel')) {
+            require_once __DIR__ . '/SubscriptionLogRecordModel.php';
+        }
+        return SubscriptionLogRecordModel::countForSubscription($record['id']) === 0;
     }
 }

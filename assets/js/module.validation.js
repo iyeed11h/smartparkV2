@@ -56,6 +56,16 @@
       if (max !== null && number > parseFloat(max)) return 'Valeur maximale : ' + max + '.';
     }
 
+    /* Prix entier rendu en type="text" (sans flèches ni décimales). */
+    if (attribute(input, 'data-integer') !== null) {
+      if (!/^[0-9]+$/.test(value)) return input.title || 'Nombre entier requis.';
+      var integerValue = parseInt(value, 10);
+      var intMin = attribute(input, 'min');
+      if (intMin !== null && integerValue < parseInt(intMin, 10)) return 'Valeur minimale : ' + intMin + '.';
+      var intMax = attribute(input, 'max');
+      if (intMax !== null && integerValue > parseInt(intMax, 10)) return 'Valeur maximale : ' + intMax + '.';
+    }
+
     if (input.type === 'date') {
       var date = validDate(value);
       if (!date) return 'Date invalide (AAAA-MM-JJ).';
