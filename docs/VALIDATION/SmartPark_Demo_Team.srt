@@ -1,0 +1,208 @@
+1
+00:00:00,050 --> 00:00:03,369
+In Tunis, finding a parking spot can easily waste
+
+2
+00:00:03,369 --> 00:00:05,095
+half an hour of your day.
+
+3
+00:00:05,095 --> 00:00:08,622
+Drivers circle the same block again and again,
+
+4
+00:00:08,622 --> 00:00:11,848
+and almost every payment is still in cash.
+
+5
+00:00:12,619 --> 00:00:14,986
+For the operators it is worse:
+
+6
+00:00:14,986 --> 00:00:19,492
+availability is tracked on paper, and revenue is estimated
+
+7
+00:00:19,492 --> 00:00:21,401
+at the end of the month.
+
+8
+00:00:22,164 --> 00:00:25,864
+SmartPark solves both sides with a single web platform.
+
+9
+00:00:25,864 --> 00:00:28,888
+Drivers find a spot, book it, pay online,
+
+10
+00:00:28,888 --> 00:00:32,848
+and manage their vehicles, subscriptions and services.
+
+11
+00:00:32,848 --> 00:00:36,530
+Administrators run everything from one back office.
+
+12
+00:00:37,301 --> 00:00:39,221
+Let's sign in as a driver.
+
+13
+00:00:40,006 --> 00:00:44,213
+This is the user space: every service of the platform
+
+14
+00:00:44,213 --> 00:00:47,252
+in one place, behind a single account.
+
+15
+00:00:48,039 --> 00:00:49,497
+I start with a search.
+
+16
+00:00:49,497 --> 00:00:53,863
+Each parking shows its address, its opening hours, the price,
+
+17
+00:00:53,863 --> 00:00:56,046
+and the number of free places.
+
+18
+00:00:56,816 --> 00:00:59,641
+I pick a parking, then a date and a time
+
+19
+00:00:59,641 --> 00:01:00,791
+slot.
+
+20
+00:01:00,054 --> 00:01:02,649
+The price is calculated before I confirm.
+
+21
+00:01:03,433 --> 00:01:07,545
+Once I confirm, the reservation is created and a parking
+
+22
+00:01:07,545 --> 00:01:11,657
+ticket is generated automatically, with its own QR code.
+
+23
+00:01:12,426 --> 00:01:15,091
+I can also open a monthly subscription,
+
+24
+00:01:15,091 --> 00:01:19,088
+register my vehicle and its documents, or send a complaint.
+
+25
+00:01:19,859 --> 00:01:24,047
+The agent verifies the documents, and the subscription renews
+
+26
+00:01:24,047 --> 00:01:26,073
+without leaving the platform.
+
+27
+00:01:26,836 --> 00:01:30,175
+A complaint lands directly in the back office,
+
+28
+00:01:30,175 --> 00:01:32,520
+with its status and its history.
+
+29
+00:01:33,285 --> 00:01:35,762
+Now the part I personally built:
+
+30
+00:01:35,762 --> 00:01:37,338
+the Services module.
+
+31
+00:01:37,338 --> 00:01:40,907
+On the front office, a driver browses the catalogue,
+
+32
+00:01:40,907 --> 00:01:43,937
+picks a car wash, and books it for a precise
+
+33
+00:01:43,937 --> 00:01:45,087
+date and time.
+
+34
+00:01:45,734 --> 00:01:49,375
+On the back office, the administrator creates,
+
+35
+00:01:49,375 --> 00:01:54,332
+edits and deletes services, with validation and CSRF protection
+
+36
+00:01:54,332 --> 00:01:55,494
+on every form.
+
+37
+00:01:56,263 --> 00:02:00,311
+Every reservation is listed, filtered and followed in real
+
+38
+00:02:00,311 --> 00:02:03,604
+time, so the operator knows what has been sold.
+
+39
+00:02:04,368 --> 00:02:06,750
+Validation runs twice.
+
+40
+00:02:06,750 --> 00:02:09,685
+First in the browser, for instant feedback.
+
+41
+00:02:10,457 --> 00:02:13,169
+Then on the server, which is the only one
+
+42
+00:02:13,169 --> 00:02:14,319
+that counts.
+
+43
+00:02:14,794 --> 00:02:16,755
+Access is controlled by role.
+
+44
+00:02:16,755 --> 00:02:19,229
+A driver who tries to open an admin page
+
+45
+00:02:19,229 --> 00:02:22,788
+is sent back, because the guard is enforced on the server.
+
+46
+00:02:23,571 --> 00:02:27,844
+Under the hood, six modules share one application:
+
+47
+00:02:27,844 --> 00:02:31,112
+a common MVC kernel, one MySQL schema,
+
+48
+00:02:31,112 --> 00:02:35,804
+PDO prepared statements, and role-based access control.
+
+49
+00:02:36,572 --> 00:02:41,037
+If MySQL is unavailable, the platform switches to a JSON
+
+50
+00:02:41,037 --> 00:02:44,484
+fallback, so the demonstration never stops.
+
+51
+00:02:45,253 --> 00:02:48,450
+SmartPark: park smarter, not harder.
+
+52
+00:02:48,450 --> 00:02:49,782
+Thank you for watching.
+

@@ -21,6 +21,8 @@
 | [`POSTER_EN.html`](POSTER_EN.html) | source de l'affiche (modifiable) → *Imprimer* → PDF |
 | [`dashboard.png`](dashboard.png) | capture du back office utilisée dans l'affiche |
 | [`qr.png`](qr.png) | QR code du dépôt (public) |
+| [`VIDEO_EN.md`](VIDEO_EN.md) | **la vidéo** : spécifications, découpage final, méthode de fabrication |
+| [`SmartPark_Demo_Team.srt`](SmartPark_Demo_Team.srt) | sous-titres anglais (mêmes cues que la vidéo) |
 | [`VIDEO_SCRIPT_3MIN_EN.md`](VIDEO_SCRIPT_3MIN_EN.md) | script minuté (180 s), voix off anglaise, plan de tournage |
 | [`CHECKLIST_PR.md`](CHECKLIST_PR.md) | étapes pour que chaque membre merge sa branche **via Pull Request** |
 | [`POST_LINKEDIN_EN.md`](POST_LINKEDIN_EN.md) | post prêt à publier + critères de notation (1,5 pt) |
