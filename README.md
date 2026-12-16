@@ -221,6 +221,7 @@ git config user.email "prenom@exemple.tn"
 | [`docs/VALIDATION/README.md`](docs/VALIDATION/README.md) | Validation finale (semaine 13) : les 4 obligations |
 | [`docs/VALIDATION/VIDEO_SCRIPT_3MIN_EN.md`](docs/VALIDATION/VIDEO_SCRIPT_3MIN_EN.md) | Vidéo de démo 3 min — script anglais minuté |
 | [`docs/VALIDATION/POSTER_EN.html`](docs/VALIDATION/POSTER_EN.html) | Affiche commerciale A3 en anglais (→ PDF) |
+| [`docs/VALIDATION/SmartPark_Poster_A3.pdf`](docs/VALIDATION/SmartPark_Poster_A3.pdf) | Affiche **prête** : A3, 1 page |
 | [`docs/VALIDATION/POST_LINKEDIN_EN.md`](docs/VALIDATION/POST_LINKEDIN_EN.md) | Post LinkedIn individuel (1,5 pt) + critères |
 | [`docs/VALIDATION/CHECKLIST_PR.md`](docs/VALIDATION/CHECKLIST_PR.md) | Une Pull Request par membre (historique Git) |
 

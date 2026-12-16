@@ -1,6 +1,7 @@
 # Validation finale — Semaine 13 · SmartPark
 
 > **Source :** mail de IBN ELFEKIH Oumeima
+> **Encadrant :** Amir YAZIDI
 > **Principe :** validation **technique** + livrables **en anglais** + post **LinkedIn individuel** (1,5 pt)
 
 ## Les 4 obligations
@@ -16,10 +17,16 @@
 
 | Fichier | Contenu |
 | --- | --- |
+| [`SmartPark_Poster_A3.pdf`](SmartPark_Poster_A3.pdf) | **l'affiche prête** — A3, 1 page, prête à envoyer au tuteur |
+| [`POSTER_EN.html`](POSTER_EN.html) | source de l'affiche (modifiable) → *Imprimer* → PDF |
+| [`dashboard.png`](dashboard.png) | capture du back office utilisée dans l'affiche |
+| [`qr.png`](qr.png) | QR code du dépôt (public) |
 | [`VIDEO_SCRIPT_3MIN_EN.md`](VIDEO_SCRIPT_3MIN_EN.md) | script minuté (180 s), voix off anglaise, plan de tournage |
-| [`POSTER_EN.html`](POSTER_EN.html) | affiche A3 en anglais — ouvrir dans un navigateur → *Imprimer* → PDF |
 | [`CHECKLIST_PR.md`](CHECKLIST_PR.md) | étapes pour que chaque membre merge sa branche **via Pull Request** |
 | [`POST_LINKEDIN_EN.md`](POST_LINKEDIN_EN.md) | post prêt à publier + critères de notation (1,5 pt) |
+
+> ⚠️ **Ne pas séparer `POSTER_EN.html`, `dashboard.png` et `qr.png`** : l'affiche
+> a besoin des deux images pour s'imprimer correctement.
 
 ## Plan de la semaine
 

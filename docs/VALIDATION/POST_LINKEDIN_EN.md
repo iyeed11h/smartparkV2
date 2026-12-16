@@ -68,7 +68,7 @@ Remplacer le paragraphe « My contribution… » par **le sien** :
 - [ ] Langue : **anglais**
 - [ ] **100 → 300 mots** (copier le texte dans un compteur de mots)
 - [ ] Paragraphe 2 = **mon** module
-- [ ] Mentions : `@Esprit School of Engineering`, `@IBN ELFEKIH Oumeima` (tuteur), partenaires
+- [ ] Mentions : `@Esprit School of Engineering`, `@Amir YAZIDI` (encadrant), `@IBN ELFEKIH Oumeima` (responsable module), partenaires
 - [ ] **5 hashtags max**, dont `#IntegratedProject` et `#Technologies`
 - [ ] **2 à 4 visuels** : accueil, mon module (front), mon module (back office), schéma d'architecture
 - [ ] Question finale (CTA) présente

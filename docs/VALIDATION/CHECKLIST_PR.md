@@ -153,7 +153,7 @@ git push
 | Symptôme | Cause | Solution |
 | --- | --- | --- |
 | *There isn't anything to compare* | la branche est identique à `main` | ajoute ton fichier de contribution (étape 2) |
-| *remote: Permission denied* | tu n'es pas collaborateur du dépôt/privé | demande à Iyeed : **Settings → Collaborators → Add people** |
+| *remote: Permission denied* | tu n'as pas les droits d'écriture (le dépôt est **public** : lecture seule) | demande à Iyeed **Settings → Collaborators → Add people**, ou fais un **fork** puis une Pull Request |
 | `git push` demande un mot de passe | GitHub n'accepte plus les mots de passe | utiliser un **token** (Settings → Developer settings → Tokens) |
 | *non-fast-forward* | ta branche et `main` ont divergé | `git pull --rebase origin <ta-branche>` puis push |
 | Merge bloqué « conflicts » | 2 membres ont touché le même fichier | `git merge origin/main`, résoudre, `git add` + commit |

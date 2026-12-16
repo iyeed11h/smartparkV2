@@ -49,35 +49,35 @@
 
   /* ---- titre ---- */
   h1 {
-    margin-top: 16mm; font-size: 66pt; line-height: .96;
+    margin-top: 11mm; font-size: 57pt; line-height: .96;
     letter-spacing: -.02em; font-weight: 800;
   }
   h1 span {
     background: linear-gradient(100deg, #7ff0c0 10%, #5eead4 45%, #93c5fd 90%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
-  .lead { margin-top: 7mm; font-size: 16pt; line-height: 1.45; color: #c9d6ef; max-width: 215mm; }
+  .lead { margin-top: 6mm; font-size: 15.5pt; line-height: 1.45; color: #c9d6ef; max-width: 215mm; }
   .lead b { color: #ffffff; }
 
-  .rule { height: 1px; background: linear-gradient(90deg, rgba(127,240,192,.7), rgba(147,197,253,.15), transparent); margin: 11mm 0 9mm; }
+  .rule { height: 1px; background: linear-gradient(90deg, rgba(127,240,192,.7), rgba(147,197,253,.15), transparent); margin: 9mm 0 7mm; }
 
   /* ---- bénéfices ---- */
   .benefits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; }
   .card {
     background: rgba(255, 255, 255, .045);
     border: 1px solid rgba(255, 255, 255, .10);
-    border-radius: 6mm; padding: 7mm 7mm 6mm;
+    border-radius: 5.5mm; padding: 5.5mm 6mm 5mm;
   }
   .ico { width: 12mm; height: 12mm; color: #7ff0c0; }
   .ico svg { width: 100%; height: 100%; display: block; }
   .card:nth-child(2) .ico { color: #93c5fd; }
   .card:nth-child(3) .ico { color: #fbbf24; }
   .card h3 { margin-top: 4mm; font-size: 14.5pt; letter-spacing: .01em; }
-  .card p { margin-top: 2.6mm; font-size: 10.5pt; line-height: 1.5; color: #a9b8d4; }
+  .card p { margin-top: 2.2mm; font-size: 10pt; line-height: 1.5; color: #a9b8d4; }
 
   /* ---- modules ---- */
   .section-title {
-    margin: 11mm 0 5mm; font-size: 10pt; letter-spacing: .3em;
+    margin: 8mm 0 4mm; font-size: 10pt; letter-spacing: .3em;
     text-transform: uppercase; color: #7ff0c0;
   }
   .modules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
@@ -85,7 +85,7 @@
     display: flex; gap: 4mm; align-items: flex-start;
     background: rgba(255, 255, 255, .035);
     border-left: 2.5mm solid #34d399;
-    border-radius: 3mm; padding: 5mm 5mm 5mm 5mm;
+    border-radius: 3mm; padding: 4mm 4.5mm;
   }
   .mod:nth-child(2) { border-left-color: #60a5fa; }
   .mod:nth-child(3) { border-left-color: #fbbf24; }
@@ -98,46 +98,44 @@
 
   /* ---- capture ---- */
   .shot {
-    margin-top: 10mm; flex: 1;
+    margin-top: 7mm; flex: 1; min-height: 0;
     border: 1px solid rgba(255, 255, 255, .13);
-    border-radius: 6mm; padding: 5mm;
+    border-radius: 5mm; padding: 3.5mm;
     background: rgba(255, 255, 255, .03);
     display: flex; flex-direction: column;
   }
   .shot-frame {
-    flex: 1; border-radius: 3.5mm; overflow: hidden;
-    background:
-      repeating-linear-gradient(45deg, rgba(255,255,255,.028) 0 12px, transparent 12px 24px),
-      rgba(8, 14, 28, .75);
-    border: 1px dashed rgba(127, 240, 192, .35);
-    display: flex; align-items: center; justify-content: center; text-align: center;
-    color: #6f83a8; font-size: 10pt; line-height: 1.6; padding: 8mm;
+    position: relative; flex: 1; min-height: 0; border-radius: 3mm; overflow: hidden;
+    background: #0b1020;
+    border: 1px solid rgba(255, 255, 255, .08);
+    display: flex; align-items: stretch;
   }
-  .shot-frame img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
-  .caption { margin-top: 3.5mm; font-size: 9pt; color: #8899bb; letter-spacing: .04em; }
+  .shot-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .shot-frame::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 42px; background: linear-gradient(to bottom, rgba(11,16,32,0), #0b1020); pointer-events: none; }
+  .caption { margin-top: 3mm; font-size: 9pt; color: #8899bb; letter-spacing: .04em; }
 
   /* ---- techno ---- */
-  .stack { display: flex; flex-wrap: wrap; gap: 3mm; margin-top: 9mm; }
+  .stack { display: flex; flex-wrap: nowrap; gap: 2.2mm; margin-top: 6mm; }
   .chip {
-    font-size: 9.5pt; padding: 2.2mm 4.5mm; border-radius: 40px;
+    font-size: 9pt; padding: 2mm 3.6mm; border-radius: 40px;
     border: 1px solid rgba(147, 197, 253, .35); color: #c9d6ef;
     background: rgba(147, 197, 253, .08);
   }
 
   /* ---- pied ---- */
   .foot {
-    margin-top: 9mm; display: flex; align-items: flex-end; justify-content: space-between;
-    gap: 8mm; padding-top: 7mm; border-top: 1px solid rgba(255, 255, 255, .12);
+    margin-top: 7mm; display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 8mm; padding-top: 5mm; border-top: 1px solid rgba(255, 255, 255, .12);
   }
   .team { font-size: 9.5pt; line-height: 1.65; color: #a9b8d4; }
   .team b { color: #ffffff; font-size: 10.5pt; }
   .qr { display: flex; align-items: center; gap: 5mm; }
   .qr-box {
-    width: 27mm; height: 27mm; border-radius: 3mm;
-    border: 1px dashed rgba(127, 240, 192, .5);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 7pt; color: #6f83a8; text-align: center; padding: 2mm;
+    width: 27mm; height: 27mm; border-radius: 2mm;
+    overflow: hidden; background: #ffffff;
+    border: 1px solid rgba(255, 255, 255, .18);
   }
+  .qr-box img { width: 100%; height: 100%; display: block; }
   .qr-txt { font-size: 8.5pt; color: #8899bb; line-height: 1.5; }
   .qr-txt b { display: block; color: #7ff0c0; font-size: 9.5pt; letter-spacing: .04em; }
 
@@ -154,8 +152,9 @@
   <b>Poster A3 — English.</b> Open this file in Chrome or Edge → <b>Ctrl + P</b> →
   Destination <b>Save as PDF</b> → Paper <b>A3</b> → Margins <b>None</b> →
   <b>Background graphics ON</b>.<br>
-  Replace the dashed frame with a real screenshot (<code>&lt;img src="dashboard.png"&gt;</code>),
-  and the <code>.qr-box</code> with a real QR code of the repository.
+  The poster already uses <code>dashboard.png</code> (back-office capture) and
+  <code>qr.png</code> (repository QR code): keep these three files in the
+  <b>same folder</b>, otherwise the images will not print.
   This instructions block is <b>not printed</b>.
 </div>
 
@@ -224,9 +223,7 @@
 
   <div class="shot">
     <div class="shot-frame">
-      <!-- Remplacer ce bloc par : <img src="dashboard.png" alt="SmartPark back office"> -->
-      BACK-OFFICE SCREENSHOT<br>
-      (replace this dashed frame with a real capture)
+      <img src="dashboard.png" alt="SmartPark back-office dashboard">
     </div>
     <div class="caption">One dashboard · every module · real-time indicators</div>
   </div>
@@ -246,10 +243,10 @@
     <div class="team">
       <b>Team</b><br>
       Maamoun · Aziz · Iyeed · Adem · Amen Allah · Youcef<br>
-      Supervisor: IBN ELFEKIH Oumeima &nbsp;·&nbsp; Esprit School of Engineering
+      Supervisor: Amir YAZIDI &nbsp;·&nbsp; Esprit School of Engineering
     </div>
     <div class="qr">
-      <div class="qr-box">QR CODE<br>repository</div>
+      <div class="qr-box"><img src="qr.png" alt="QR code — SmartPark repository"></div>
       <div class="qr-txt">
         <b>github.com/iyeed11h/smartparkV2</b>
         Scan to explore the project
