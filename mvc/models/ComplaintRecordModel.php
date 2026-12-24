@@ -47,6 +47,7 @@ class ComplaintRecordModel extends ModuleCrudModel
     {
         return array(
             array('id' => 1, 'user_id' => 1, 'subject' => 'Éclairage insuffisant niveau 2', 'parking' => 'Lafayette', 'priority' => 'Haute', 'status' => 'À traiter'),
+            array('id' => 2, 'user_id' => 3, 'subject' => 'Place B04 trop étroite pour un SUV', 'parking' => 'Habib Bourguiba', 'priority' => 'Moyenne', 'status' => 'En cours'),
         );
     }
 

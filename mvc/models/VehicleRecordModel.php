@@ -104,6 +104,46 @@ class VehicleRecordModel extends ModuleCrudModel
         );
     }
 
+    /** Le véhicule possède-t-il au moins un document valide (non expiré) ? */
+    public static function hasValidDocument($vehicleId)
+    {
+        require_once __DIR__ . '/VehicleDocumentRecordModel.php';
+        foreach (VehicleDocumentRecordModel::forVehicle($vehicleId) as $doc) {
+            $statut = VehicleDocumentRecordModel::statut($doc);
+            if ($statut === 'Valide' || $statut === 'Expire bientôt') {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Un seul véhicule principal par conducteur : quand un véhicule devient
+     * Principal, les autres véhicules principaux du même compte repassent
+     * en Secondaire.
+     */
+    public static function afterSave($record)
+    {
+        if (!isset($record['role']) || $record['role'] !== 'Principal') {
+            return;
+        }
+        static $running = false;
+        if ($running) {
+            return;
+        }
+        $running = true;
+        foreach (self::all() as $row) {
+            if ((string) $row['id'] !== (string) $record['id']
+                && (string) $row['user_id'] === (string) $record['user_id']
+                && isset($row['role']) && $row['role'] === 'Principal') {
+                $data = $row;
+                $data['role'] = 'Secondaire';
+                parent::update($row['id'], $data);
+            }
+        }
+        $running = false;
+    }
+
     /* ---------------------------- normalisation ----------------------------- */
 
     /** Immatriculation normalisée : majuscules, espaces simples, sans bords. */
@@ -166,6 +206,10 @@ class VehicleRecordModel extends ModuleCrudModel
         }
         if (!in_array(isset($data['role']) ? $data['role'] : '', array('Principal', 'Secondaire'), true)) {
             $errors[] = 'Le rôle doit être Principal ou Secondaire.';
+        } elseif ($data['role'] === 'Principal' && $existing
+            && (string) $existing['role'] !== 'Principal'
+            && !self::hasValidDocument($existing['id'])) {
+            $errors[] = 'Un véhicule ne peut devenir Principal que s’il possède au moins un document valide.';
         }
         return $errors;
     }

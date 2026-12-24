@@ -3,6 +3,9 @@
 $records  = isset($records) ? $records : array();
 $parkings = isset($parkings) ? $parkings : array();
 $stats    = isset($stats) ? $stats : array('total' => 0);
+$threads  = isset($threads) ? $threads : array();
+$currentUserId = isset($currentUserId) ? (string) $currentUserId : '';
+$statusTones = array('À traiter' => 'orange', 'En cours' => 'blue', 'Résolu' => 'mint');
 ?>
 <section class="section container page">
 <?= flash_html() ?>
@@ -39,6 +42,52 @@ $stats    = isset($stats) ? $stats : array('total' => 0);
           </div>
         <?php endif; ?>
       </div>
+
+      <?php foreach ($records as $row):
+          $msgs = isset($threads[(string) $row['id']]) ? $threads[(string) $row['id']] : array();
+          $tone = isset($statusTones[$row['status']]) ? $statusTones[$row['status']] : 'blue';
+      ?>
+        <div class="panel thread-card" style="margin-top:16px">
+          <div class="thread-head">
+            <div>
+              <span class="badge blue">RC-<?= e($row['id']) ?></span>
+              <strong><?= e($row['subject']) ?></strong>
+              <span class="tiny muted">· <?= e($row['parking']) ?></span>
+            </div>
+            <span class="badge <?= e($tone) ?>"><?= e($row['status']) ?></span>
+          </div>
+          <div class="divider"></div>
+          <h4 class="thread-title">Discussion <span class="badge <?= count($msgs) ? 'mint' : 'blue' ?>"><?= count($msgs) ?> message<?= count($msgs) > 1 ? 's' : '' ?></span></h4>
+          <?php if (!$msgs): ?>
+            <p class="tiny muted">Aucun message pour l’instant. Posez votre question à l’équipe ci-dessous.</p>
+          <?php else: ?>
+            <div class="thread-list">
+              <?php foreach ($msgs as $msg):
+                  $mine = (string) $msg['sender_id'] === $currentUserId;
+              ?>
+                <div class="msg<?= $mine ? ' mine' : '' ?>">
+                  <div class="msg-meta">
+                    <strong><?= e($msg['sender_name']) ?></strong>
+                    <span class="badge <?= $mine ? 'blue' : 'violet' ?>"><?= e($msg['sender_role'] !== '' ? $msg['sender_role'] : 'Équipe') ?></span>
+                    <span class="tiny muted"><?= e($msg['created_label']) ?></span>
+                    <?php if ($mine): ?>
+                      <span class="tiny <?= $msg['read_at'] !== '' ? 'msg-read' : 'msg-sent' ?>"><?= $msg['read_at'] !== '' ? '✓ Lu' : 'Envoyé' ?></span>
+                    <?php endif; ?>
+                  </div>
+                  <div class="msg-body"><?= nl2br(e($msg['message'])) ?></div>
+                </div>
+              <?php endforeach; ?>
+            </div>
+          <?php endif; ?>
+          <form method="post" action="<?= e(url('reclamations/message')) ?>" class="thread-form">
+            <?= csrf_field() ?>
+            <input type="hidden" name="complaint_id" value="<?= e($row['id']) ?>">
+            <input type="hidden" name="back" value="front">
+            <textarea class="input" name="message" rows="2" minlength="2" maxlength="500" required placeholder="Écrire un message à l’équipe…"></textarea>
+            <button class="btn sm" type="submit">Envoyer →</button>
+          </form>
+        </div>
+      <?php endforeach; ?>
     </div>
     <div class="panel" style="height:fit-content">
       <h3>Donner un avis</h3><div class="divider"></div>

@@ -107,6 +107,8 @@ function smartpark_routes()
 
         'avis'                => array('ComplaintController', 'index',        array('Admin', 'Agent', 'Conducteur')),
         'avis/send'           => array('ComplaintController', 'send',         array('Admin', 'Agent', 'Conducteur')),
+        /* 2e table du module Avis/Réclamation : suivi conversationnel. */
+        'reclamations/message' => array('ComplaintController', 'message',     array('Admin', 'Agent', 'Conducteur')),
         /* CRUD Réclamation : front (propriétaire) + back office (Admin). */
         'reclamations/manage'      => array('ComplaintController', 'manage',      array('Admin', 'Agent', 'Conducteur')),
         'reclamations/save'        => array('ComplaintController', 'save',        array('Admin', 'Agent', 'Conducteur')),

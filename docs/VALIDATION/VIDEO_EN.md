@@ -6,56 +6,60 @@
 | Élément | Valeur |
 | --- | --- |
 | Fichier | `SmartPark_Demo_Team.mp4` |
-| Durée | **2 min 53 s** (dans la fourchette 2:45 → 3:00) |
+| Durée | **2 min 59 s** (dans la fourchette 2:45 → 3:00) |
 | Format | MP4 · H.264 (High) · **1920 × 1080** · 30 i/s · AAC 192 kb/s |
-| Langue | **anglais** : voix off + sous-titres incrustés |
-| Sous-titres | incrustés **et** fichier `SmartPark_Demo_Team.srt` (même découpage) |
-| Taille | ~50 Mo — à envoyer par WeTransfer / Drive / YouTube non listé |
+| Langue | **anglais** : voix off (**« we / the team »**, jamais « I ») + sous-titres incrustés |
+| Sous-titres | incrustés **et** fichier `SmartPark_Demo_Team.srt` (même découpage, 59 cues) |
+| Taille | ~36 Mo — à envoyer par WeTransfer / Drive / YouTube non listé |
 | Musique | nappe instrumentale douce, < 10 % du mix (voix toujours dominante) |
 
-## Découpage final — 6 séquences, 20 plans
+## Découpage final — 6 séquences, 19 scènes (exécution réelle à l'écran)
 
-| # | Séquence | Plans | Contenu |
+Les scènes 04 à 16 sont de **vraies sessions navigateur enregistrées en vidéo**
+(Playwright + Edge, 1920 × 1080) : on voit le curseur se déplacer, cliquer, taper
+les identifiants et les formulaires, soumettre, et l'application répondre.
+
+| # | Séquence | Scènes | Contenu |
 | :-: | --- | :-: | --- |
-| 01 | The problem | 2 | titre + chiffres : 30 min perdues, 100 % papier, 0 visibilité |
-| 02 | SmartPark | 1 | accueil + back office côte à côte — « two sides, one platform » |
-| 03 | Driver journey | 8 | connexion → espace → recherche → réservation → ticket QR → abonnement (vérifié en back office) → réclamation suivie en back office |
-| 04 | Services module | 6 | catalogue front → CRUD back office → réservations suivies → **double validation** (navigateur puis serveur) → accès refusé |
-| 05 | Architecture | 2 | schéma MVC → PDO → MySQL, puis bascule JSON |
-| 06 | Conclusion | 1 | carte finale + QR code du dépôt + encadrant |
+| 01 | The problem | s01–s02 | titre + chiffres : 30 min perdues, 100 % papier, 0 visibilité |
+| 02 | The platform | s03 | accueil conducteur + back office côte à côte — « two sides, one platform » |
+| 03 | Driver journey | s04–s07 | connexion → recherche parkings → réservation (plan 2D, place, créneau, total) → paiement → ticket QR `SP-4XPH7Z` |
+| 04 | Services | s08–s10 | catalogue Services (compatibilité véhicule, créneau, parking) → CRUD admin + erreurs de validation → réservations de services suivies |
+| 05 | Modules in action | s11–s15 | remboursements (Accepter → Effectué) → abonnement (souscription Trimestriel + journal admin) → véhicules (ajout véhicule + document Assurance) → parkings admin (erreurs nom / capacité → Parking El Menzah) → réclamations (statut Résolu) |
+| 06 | Back office & trust | s16–s18 | notifications → analytique → console Agent (ticket `SP-4XPH7Z` validé : « Entrée validée. Barrière ouverte. ») → sécurité serveur → architecture MVC / PDO / repli JSON |
 
 ### Plan par plan
 
-| t | Plan | Écran |
+| t | Scène | Écran |
 | :-: | --- | --- |
-| 0:00 | titre | diapo « SmartPark — Intelligent parking for Tunis » |
-| 0:13 | le problème | diapo chiffres (30 min, 100 % papier, 0 visibilité) |
-| 0:22 | deux faces | accueil conducteur + back office côte à côte |
-| 0:37 | connexion | formulaire de connexion (comptes de démonstration) |
-| 0:40 | espace personnel | tableau de bord conducteur |
-| 0:48 | recherche | parkings disponibles : adresse, horaires, prix, places libres |
-| 0:57 | réservation | formulaire : parking, place, date, créneau, paiement |
-| 1:03 | ticket | « Mes réservations » + billets QR générés |
-| 1:12 | abonnement | formules d'abonnement mensuel |
-| 1:20 | vérification | back office : abonnements (l'agent valide les documents) |
-| 1:27 | réclamation | back office : réclamations, priorité et statut |
-| 1:33 | catalogue | front office Services : lavage, recharge, entretien |
-| 1:46 | back office | CRUD services, règles de validation affichées |
-| 1:56 | réservations | back office : toutes les réservations de services |
-| 2:04 | validation navigateur | champ obligatoire signalé côté client |
-| 2:10 | validation serveur | bannière « Erreurs de validation » renvoyée par PHP |
-| 2:15 | contrôle d'accès | conducteur renvoyé hors d'une page admin |
-| 2:24 | architecture | MVC partagé, PDO, MySQL, 14 tables |
-| 2:37 | repli JSON | bascule automatique si MySQL est indisponible |
-| 2:45 | fin | QR code du dépôt + « Supervisor · Amir YAZIDI » |
+| 0:00 | s01 | diapo « SmartPark — Intelligent parking for Tunis » |
+| 0:09 | s02 | le problème (30 min, 100 % papier, 0 visibilité) |
+| 0:17 | s03 | deux faces : accueil conducteur + back office |
+| 0:27 | s04 | **live** — connexion (saisie e-mail + mot de passe, tableau de bord conducteur) |
+| 0:34 | s05 | **live** — recherche : filtres, résultats, fiche parking (plan 2D) |
+| 0:43 | s06 | **live** — réservation : place B04, durée, total 2,000 DT |
+| 0:52 | s07 | **live** — paiement (carte, CVV) → réservation confirmée + QR `SP-4XPH7Z` |
+| 1:01 | s08 | **live** — front Services : service compatible Tesla, créneau, parking, confirmation |
+| 1:10 | s09 | **live** — admin Services : erreurs de validation (prix, durée) puis création « Vidange express » |
+| 1:21 | s10 | **live** — admin réservations de services : passage au statut « Terminé » |
+| 1:29 | s11 | **live** — admin remboursements : Accepter puis Marquer « Effectué » |
+| 1:38 | s12 | **live** — Abonnement : souscription Trimestrielle (320,000 DT) puis journal des abonnements en back office |
+| 1:48 | s13 | **live** — Véhicules : ajout véhicule + document Assurance (validité 31/12/2027) |
+| 1:59 | s14 | **live** — admin Parkings : erreurs nom (chiffres) / capacité (max 500) puis ajout « Parking El Menzah » |
+| 2:10 | s15 | **live** — admin Réclamations : passage au statut « Résolu » |
+| 2:18 | s16 | **live** — notifications (tout marquer lu), analytique, console Agent : validation du ticket `SP-4XPH7Z` |
+| 2:29 | s17 | diapo sécurité : bcrypt, CSRF, guards, PDO |
+| 2:39 | s18 | architecture MVC → PDO → MySQL puis bascule JSON |
+| 2:51 | s19 | carte finale + QR code du dépôt + encadrant |
 
 ## Ce que la vidéo prouve (grille de validation)
 
-- [x] **Parcours complet** : recherche → réservation → ticket QR → paiement
-- [x] **Module personnel** montré **en front office et en back office**
-- [x] **Double validation** : erreur navigateur (plan 15) **puis** erreur serveur (plan 16)
-- [x] **Contrôle d'accès par rôle** : un conducteur ne peut pas ouvrir une page admin
+- [x] **Parcours complet exécuté en direct** : recherche → réservation → ticket QR → paiement → validation à la barrière
+- [x] **Les 6 modules couverts en front et en back office** : Parking, Réservation/Paiement, Services, Abonnement, Véhicules, Avis/Réclamations
+- [x] **Validation côté client et côté serveur** : erreurs affichées en direct (services, parkings) puis règles serveur
+- [x] **Contrôle d'accès par rôle** : back office admin vs espace conducteur
 - [x] **Architecture** : MVC partagé, 14 tables, PDO préparé, CSRF, repli JSON
+- [x] **Voix d'équipe** : la narration dit toujours « we / the team »
 - [x] **Dépôt public** accessible via le QR code final
 
 ## Comment la vidéo a été fabriquée (reproductible)
@@ -64,12 +68,12 @@ Tout est scripté dans `C:\Users\iyeed\Documents\smartpark-video\` :
 
 | Fichier | Rôle |
 | --- | --- |
-| `capture.ps1` / `capture-guest.ps1` | captures d'écran réelles via Edge headless + CDP (1920 × 1080 @2x) |
+| `record.py` | enregistrement vidéo réel des scènes live : Playwright + Edge, curseur et saisie réels, 1920 × 1080 |
 | `tts.py` | voix off anglaise (`en-US-AndrewMultilingualNeural`, −8 %) + minutage des phrases |
-| `build.py` | habillage, Ken Burns, fondus, sous-titres ASS, mixage, encodage |
-| `slides/*.html` | diapositives titre / problème / architecture / fin (1920 × 1080) |
+| `build.py` | découpage / normalisation des clips, diapositives Ken Burns, fondus, overlays de section, sous-titres ASS, mixage, encodage final |
+| `slides/*.html` | diapositives titre / problème / sécurité / architecture / fin |
 
-> Les captures sont de **vraies pages** de l'application (PHP 8 + MySQL), pas des maquettes.
+> Les scènes live sont de **vraies pages** de l'application (PHP 8, repli JSON automatique), pas des maquettes.
 
 ## Envoi
 

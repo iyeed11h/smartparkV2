@@ -5,6 +5,7 @@
 require_once __DIR__ . '/Controller.php';
 require_once __DIR__ . '/ModuleCrudController.php';
 require_once __DIR__ . '/../models/ComplaintRecordModel.php';
+require_once __DIR__ . '/../models/ReclamationMessageModel.php';
 
 class ComplaintController extends ModuleCrudController
 {
@@ -23,11 +24,19 @@ class ComplaintController extends ModuleCrudController
     {
         $this->requireLogin();
         $user = current_user();
+        $records = ComplaintRecordModel::forUserWithOwner($user['id']);
+        $ids = array();
+        foreach ($records as $row) {
+            $ids[] = $row['id'];
+            ReclamationMessageModel::markRead($row['id'], $user['id']);
+        }
         $this->render('views/front/pages/avis.php', array(
-            'title'    => 'Avis & réclamations — SmartPark',
-            'records'  => ComplaintRecordModel::forUserWithOwner($user['id']),
-            'parkings' => ComplaintRecordModel::parkings(),
-            'stats'    => ComplaintRecordModel::stats(),
+            'title'         => 'Avis & réclamations — SmartPark',
+            'records'       => $records,
+            'parkings'      => ComplaintRecordModel::parkings(),
+            'stats'         => ComplaintRecordModel::stats(),
+            'threads'       => ReclamationMessageModel::threadsForComplaints($ids, false),
+            'currentUserId' => (string) $user['id'],
         ), 'views/front/layout.php');
     }
 
@@ -59,5 +68,75 @@ class ComplaintController extends ModuleCrudController
             $record ? 'success' : 'error'
         );
         redirect('avis');
+    }
+
+    /**
+     * Ajoute le suivi conversationnel (2e table reclamation_messages) aux vues CRUD.
+     * Notes internes incluses uniquement pour un administrateur.
+     */
+    protected function crudData($extra = array())
+    {
+        $data = parent::crudData($extra);
+        $user = current_user();
+        $ids = array();
+        foreach ($data['records'] as $row) {
+            $ids[] = $row['id'];
+            ReclamationMessageModel::markRead($row['id'], $user['id']);
+        }
+        $isAdmin = has_role(array('Admin'));
+        $data['threads'] = ReclamationMessageModel::threadsForComplaints($ids, $isAdmin);
+        $data['currentUserId'] = (string) $user['id'];
+        $data['isAdmin'] = $isAdmin;
+        return $data;
+    }
+
+    /** ?page=reclamations/message — message conducteur ou réponse / note interne équipe (POST). */
+    public function message()
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            redirect('avis');
+        }
+        $this->requireLogin();
+        $this->checkCsrf();
+
+        $user = current_user();
+        $isStaff = has_role(array('Admin', 'Agent'));
+        $toAdmin = $this->post('back') === 'admin' && has_role(array('Admin'));
+        $fallback = $toAdmin ? 'admin/reclamations' : 'avis';
+
+        $complaintId = $this->post('complaint_id');
+        $complaint = $complaintId !== '' ? ComplaintRecordModel::find($complaintId) : null;
+        if (!$complaint) {
+            set_flash('Réclamation introuvable.', 'error');
+            redirect($fallback);
+        }
+        if (!$isStaff && (string) $complaint['user_id'] !== (string) $user['id']) {
+            set_flash('Accès refusé : cette réclamation appartient à un autre compte.', 'error');
+            redirect('avis');
+        }
+
+        $data = array(
+            'message'     => $this->post('message'),
+            'is_internal' => ($isStaff && $this->post('is_internal') === '1') ? '1' : '0',
+        );
+        $errors = ReclamationMessageModel::validate($data, $complaintId);
+        if ($errors) {
+            set_flash(implode(' ', $errors), 'error');
+            redirect($fallback);
+        }
+
+        $internal = $data['is_internal'] === '1';
+        $record = ReclamationMessageModel::createMessage($complaintId, $data['message'], $internal);
+        if (!$record) {
+            set_flash('Envoi du message impossible.', 'error');
+            redirect($fallback);
+        }
+        set_flash(
+            $internal
+                ? 'Note interne enregistrée (visible uniquement dans le back office).'
+                : 'Message envoyé.',
+            'success'
+        );
+        redirect($fallback);
     }
 }

@@ -86,6 +86,47 @@ $currentLetter = $currentBrand !== '' ? VehicleRecordModel::brandLetter($current
     </select>
   </label>
 
+  <?php if (!$edit): ?>
+    <div class="divider"></div>
+    <h3 class="mb8">Document valide obligatoire</h3>
+    <p class="tiny muted mb16">Un véhicule ne peut pas être ajouté sans un document valide (Valide = Oui et date d’expiration non dépassée).</p>
+
+    <label class="field" style="display:block;margin-bottom:14px">
+      <span class="muted" style="display:block;margin-bottom:6px">Type de document *</span>
+      <select class="input" name="doc_type" required style="width:100%">
+        <option value="">— Choisir —</option>
+        <?php foreach (VehicleDocumentRecordModel::types() as $docType): ?>
+          <option value="<?= e($docType) ?>" <?= (isset($values['doc_type']) && (string) $values['doc_type'] === (string) $docType) ? 'selected' : '' ?>><?= e($docType) ?></option>
+        <?php endforeach; ?>
+      </select>
+    </label>
+
+    <label class="field" style="display:block;margin-bottom:14px">
+      <span class="muted" style="display:block;margin-bottom:6px">Numéro du document *</span>
+      <input class="input" type="text" name="doc_numero" required minlength="3" maxlength="40"
+             value="<?= e(isset($values['doc_numero']) ? $values['doc_numero'] : '') ?>"
+             placeholder="Ex. ASS-2026-001" style="width:100%">
+    </label>
+
+    <div style="display:grid;grid-template-columns:1fr 120px;gap:10px;margin-bottom:14px">
+      <label class="field" style="display:block">
+        <span class="muted" style="display:block;margin-bottom:6px">Date d’expiration *</span>
+        <input class="input" type="date" name="doc_date_expiration" required min="<?= e(date('Y-m-d')) ?>"
+               value="<?= e(isset($values['doc_date_expiration']) ? $values['doc_date_expiration'] : '') ?>" style="width:100%">
+      </label>
+      <label class="field" style="display:block">
+        <span class="muted" style="display:block;margin-bottom:6px">Valide ? *</span>
+        <select class="input" name="doc_valide" required style="width:100%">
+          <?php $curValide = isset($values['doc_valide']) && (string) $values['doc_valide'] !== '' ? (string) $values['doc_valide'] : 'Oui'; ?>
+          <option value="Oui" <?= $curValide === 'Oui' ? 'selected' : '' ?>>Oui</option>
+          <option value="Non" <?= $curValide === 'Non' ? 'selected' : '' ?>>Non</option>
+        </select>
+      </label>
+    </div>
+  <?php else: ?>
+    <p class="tiny muted">Le rôle Principal exige au moins un document valide : gérez les documents du véhicule avant de le passer en Principal.</p>
+  <?php endif; ?>
+
   <button class="btn primary" type="submit"><?= $edit ? 'Enregistrer' : 'Ajouter' ?></button>
   <?php if ($edit): ?><a class="btn outline" href="<?= e($manageUrl) ?>">Annuler</a><?php endif; ?>
 </form>

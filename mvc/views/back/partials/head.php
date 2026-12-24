@@ -9,7 +9,7 @@
   <title><?= e($title) ?></title>
   <script src="<?= url('assets/back/js/theme-init.js') ?>"></script>
   <link rel="stylesheet" href="<?= url('assets/back/css/vendor/bootstrap.min.css') ?>">
-  <link rel="stylesheet" href="<?= url('assets/front/css/style.css') ?>?v=10">
+  <link rel="stylesheet" href="<?= url('assets/front/css/style.css') ?>?v=11">
   <link rel="stylesheet" href="<?= url('assets/front/css/auth.css') ?>">
   <link rel="stylesheet" href="<?= url('assets/front/css/notifications.css') ?>?v=1">
   <link rel="stylesheet" href="<?= url('assets/back/css/style.css') ?>?v=3">

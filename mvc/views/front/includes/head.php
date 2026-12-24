@@ -17,7 +17,7 @@ $title = isset($title) ? $title : 'SmartPark';
   <script src="<?= url('assets/front/js/theme-init.js') ?>"></script>
 
   <!-- Base commune, puis design du front office. -->
-  <link rel="stylesheet" href="<?= url('assets/front/css/style.css') ?>?v=10">
+  <link rel="stylesheet" href="<?= url('assets/front/css/style.css') ?>?v=11">
   <link rel="stylesheet" href="<?= url('assets/front/css/app.css') ?>?v=10">
   <link rel="stylesheet" href="<?= url('assets/front/css/theme.css') ?>">
   <link rel="stylesheet" href="<?= url('assets/front/css/nav-services.css') ?>?v=9">

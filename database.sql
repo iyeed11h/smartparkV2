@@ -154,6 +154,21 @@ CREATE TABLE IF NOT EXISTS complaint_records (
   CONSTRAINT fk_complaint_records_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Module Avis/Réclamations (Youcef) - 2e table : suivi conversationnel
+CREATE TABLE IF NOT EXISTS reclamation_messages (
+  id           INT AUTO_INCREMENT PRIMARY KEY,
+  complaint_id INT NOT NULL,
+  sender_id    INT NOT NULL,
+  message      TEXT NOT NULL,
+  is_internal  TINYINT(1) NOT NULL DEFAULT 0,
+  read_at      DATETIME DEFAULT NULL,
+  created_at   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_recmsg_complaint FOREIGN KEY (complaint_id) REFERENCES complaint_records(id) ON DELETE CASCADE,
+  CONSTRAINT fk_recmsg_sender FOREIGN KEY (sender_id) REFERENCES users(id) ON DELETE CASCADE,
+  KEY idx_recmsg_complaint (complaint_id),
+  KEY idx_recmsg_sender (sender_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- ------------------------------------------------------------
 --  3. Demandes de réinitialisation de mot de passe
 --     Traitées par l'administrateur depuis le back office.
@@ -256,4 +271,15 @@ INSERT IGNORE INTO vehicle_documents (id, user_id, vehicle_id, type_document, nu
   (1, 1, 1, 'Assurance', 'ASS-2026-0001', '2027-06-30', 'Oui');
 
 INSERT IGNORE INTO complaint_records (id, user_id, subject, parking, priority, status) VALUES
-  (1, 1, 'Éclairage insuffisant niveau 2', 'Lafayette', 'Haute', 'À traiter');
+  (1, 1, 'Éclairage insuffisant niveau 2', 'Lafayette', 'Haute', 'À traiter'),
+  (2, 3, 'Place B04 trop étroite pour un SUV', 'Habib Bourguiba', 'Moyenne', 'En cours');
+
+INSERT IGNORE INTO reclamation_messages (id, complaint_id, sender_id, message, is_internal, read_at, created_at) VALUES
+  (1, 1, 3, 'Bonsoir, l''éclairage du niveau 2 est en panne depuis lundi.', 0, '2026-12-17 20:05:00', '2026-12-17 20:02:00'),
+  (2, 1, 1, 'Merci pour le signalement, une équipe passe demain matin.', 0, '2026-12-17 20:20:00', '2026-12-17 20:18:00'),
+  (3, 1, 1, 'Prévoir 2 projecteurs LED et vérifier le tableau électrique.', 1, NULL, '2026-12-17 20:19:00'),
+  (4, 1, 3, 'Toujours rien ce matin, le niveau 2 est complètement noir.', 0, NULL, '2026-12-18 08:40:00'),
+  (5, 1, 1, 'Réparé à 11 h, pouvez-vous confirmer ?', 0, NULL, '2026-12-18 11:05:00'),
+  (6, 2, 3, 'La place B04 est trop étroite, impossible d''ouvrir la portière.', 0, '2026-12-17 19:20:00', '2026-12-17 19:15:00'),
+  (7, 2, 1, 'Nous vérifions le marquage au sol cette semaine.', 0, NULL, '2026-12-17 19:18:00'),
+  (8, 2, 1, 'Voir si on peut décaler la ligne de 20 cm.', 1, NULL, '2026-12-17 19:19:00');

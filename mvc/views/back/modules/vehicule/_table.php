@@ -40,12 +40,16 @@ $deleteUrl = isset($deleteUrl) ? $deleteUrl : '';
             <td><?= e(isset($row['owner_name']) ? $row['owner_name'] : '') ?></td>
             <td style="white-space:nowrap">
               <a class="btn outline sm" href="<?= e($adminUrl) ?>&id=<?= e($row['id']) ?>">Modifier</a>
-              <form method="post" action="<?= e($deleteUrl) ?>" class="inline-form" data-confirm="Supprimer ce véhicule ?">
-                <?= csrf_field() ?>
-                <input type="hidden" name="admin_context" value="1">
-                <input type="hidden" name="id" value="<?= e($row['id']) ?>">
-                <button class="btn ghost sm" type="submit">Supprimer</button>
-              </form>
+              <?php if ($row['role'] === 'Principal'): ?>
+                <span class="tiny muted" title="Le véhicule principal ne peut pas être supprimé">🔒 Principal non supprimable</span>
+              <?php else: ?>
+                <form method="post" action="<?= e($deleteUrl) ?>" class="inline-form" data-confirm="Supprimer ce véhicule ?">
+                  <?= csrf_field() ?>
+                  <input type="hidden" name="admin_context" value="1">
+                  <input type="hidden" name="id" value="<?= e($row['id']) ?>">
+                  <button class="btn ghost sm" type="submit">Supprimer</button>
+                </form>
+              <?php endif; ?>
             </td>
           </tr>
         <?php endforeach; ?>

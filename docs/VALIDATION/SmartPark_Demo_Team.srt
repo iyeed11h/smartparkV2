@@ -1,208 +1,236 @@
 1
-00:00:00,050 --> 00:00:03,369
-In Tunis, finding a parking spot can easily waste
+00:00:00,500 --> 00:00:04,016
+Every day in Tunis, drivers circle the same blocks
 
 2
-00:00:03,369 --> 00:00:05,095
-half an hour of your day.
+00:00:04,016 --> 00:00:08,222
+looking for a spot, while operators track spaces and revenue
 
 3
-00:00:05,095 --> 00:00:08,622
-Drivers circle the same block again and again,
+00:00:08,222 --> 00:00:09,272
+on paper.
 
 4
-00:00:08,622 --> 00:00:11,848
-and almost every payment is still in cash.
+00:00:09,333 --> 00:00:14,433
+Cash only, no real-time availability, and six manual processes.
 
 5
-00:00:12,619 --> 00:00:14,986
-For the operators it is worse:
+00:00:14,433 --> 00:00:17,283
+We built one platform to replace them all.
 
 6
-00:00:14,986 --> 00:00:19,492
-availability is tracked on paper, and revenue is estimated
+00:00:17,733 --> 00:00:19,859
+We are a team of six students,
 
 7
-00:00:19,492 --> 00:00:21,401
-at the end of the month.
+00:00:19,859 --> 00:00:23,562
+and SmartPark is our project: one PHP MVC application
 
 8
-00:00:22,164 --> 00:00:25,864
-SmartPark solves both sides with a single web platform.
+00:00:23,562 --> 00:00:26,648
+with a driver front office and an admin back
 
 9
-00:00:25,864 --> 00:00:28,888
-Drivers find a spot, book it, pay online,
+00:00:26,648 --> 00:00:27,698
+office.
 
 10
-00:00:28,888 --> 00:00:32,848
-and manage their vehicles, subscriptions and services.
-
-11
-00:00:32,848 --> 00:00:36,530
-Administrators run everything from one back office.
-
-12
-00:00:37,301 --> 00:00:39,221
+00:00:27,633 --> 00:00:29,246
 Let's sign in as a driver.
 
+11
+00:00:29,246 --> 00:00:31,284
+We type our email and password,
+
+12
+00:00:31,284 --> 00:00:33,959
+and the session opens our personal space.
+
 13
-00:00:40,006 --> 00:00:44,213
-This is the user space: every service of the platform
+00:00:34,400 --> 00:00:37,743
+Here is the search page: a live map of every
 
 14
-00:00:44,213 --> 00:00:47,252
-in one place, behind a single account.
+00:00:37,743 --> 00:00:41,234
+parking in Tunis, with availability, distance,
 
 15
-00:00:48,039 --> 00:00:49,497
-I start with a search.
+00:00:41,234 --> 00:00:43,388
+price and charging stations.
 
 16
-00:00:49,497 --> 00:00:53,863
-Each parking shows its address, its opening hours, the price,
+00:00:43,800 --> 00:00:47,667
+We choose Parking Lafayette, pick a free place on the grid,
 
 17
-00:00:53,863 --> 00:00:56,046
-and the number of free places.
+00:00:47,667 --> 00:00:49,923
+set our arrival time and duration,
 
 18
-00:00:56,816 --> 00:00:59,641
-I pick a parking, then a date and a time
+00:00:49,923 --> 00:00:52,050
+and the total updates instantly.
 
 19
-00:00:59,641 --> 00:01:00,791
-slot.
+00:00:52,467 --> 00:00:54,854
+We pay by card, type the details,
 
 20
-00:01:00,054 --> 00:01:02,649
-The price is calculated before I confirm.
+00:00:54,854 --> 00:00:55,904
+and confirm.
 
 21
-00:01:03,433 --> 00:01:07,545
-Once I confirm, the reservation is created and a parking
+00:00:55,767 --> 00:00:59,728
+The reservation is saved and a QR ticket is generated
 
 22
-00:01:07,545 --> 00:01:11,657
-ticket is generated automatically, with its own QR code.
+00:00:59,728 --> 00:01:00,829
+automatically.
 
 23
-00:01:12,426 --> 00:01:15,091
-I can also open a monthly subscription,
+00:01:01,267 --> 00:01:04,491
+In the Services module, drivers add a car wash,
 
 24
-00:01:15,091 --> 00:01:19,088
-register my vehicle and its documents, or send a complaint.
+00:01:04,491 --> 00:01:07,179
+maintenance or charging to their visit.
 
 25
-00:01:19,859 --> 00:01:24,047
-The agent verifies the documents, and the subscription renews
+00:01:07,180 --> 00:01:10,242
+We pick the service, the time slot and the parking.
 
 26
-00:01:24,047 --> 00:01:26,073
-without leaving the platform.
+00:01:10,667 --> 00:01:14,173
+In the back office, we manage the catalogue and create
 
 27
-00:01:26,836 --> 00:01:30,175
-A complaint lands directly in the back office,
+00:01:14,173 --> 00:01:15,223
+a new service.
 
 28
-00:01:30,175 --> 00:01:32,520
-with its status and its history.
+00:01:15,130 --> 00:01:19,743
+Validation requires a whole-number price in dinars and a duration
 
 29
-00:01:33,285 --> 00:01:35,762
-Now the part I personally built:
+00:01:19,743 --> 00:01:20,793
+with its unit.
 
 30
-00:01:35,762 --> 00:01:37,338
-the Services module.
+00:01:21,700 --> 00:01:24,700
+Every service booking is stored with its user account
 
 31
-00:01:37,338 --> 00:01:40,907
-On the front office, a driver browses the catalogue,
+00:01:24,700 --> 00:01:26,477
+and appears in the back office,
 
 32
-00:01:40,907 --> 00:01:43,937
-picks a car wash, and books it for a precise
+00:01:26,477 --> 00:01:29,088
+where the administrator can edit or delete it.
 
 33
-00:01:43,937 --> 00:01:45,087
-date and time.
+00:01:29,500 --> 00:01:33,342
+The Reservation and Payment module tracks every booking,
 
 34
-00:01:45,734 --> 00:01:49,375
-On the back office, the administrator creates,
+00:01:33,342 --> 00:01:37,319
+while refund requests arrive here to be accepted, refused,
 
 35
-00:01:49,375 --> 00:01:54,332
-edits and deletes services, with validation and CSRF protection
+00:01:37,319 --> 00:01:38,600
+or marked as paid.
 
 36
-00:01:54,332 --> 00:01:55,494
-on every form.
+00:01:39,033 --> 00:01:43,557
+The Subscription module offers monthly, quarterly and yearly plans,
 
 37
-00:01:56,263 --> 00:02:00,311
-Every reservation is listed, filtered and followed in real
+00:01:43,557 --> 00:01:46,550
+with a back-office view and a full event log
 
 38
-00:02:00,311 --> 00:02:03,604
-time, so the operator knows what has been sold.
+00:01:46,550 --> 00:01:48,146
+for every subscription.
 
 39
-00:02:04,368 --> 00:02:06,750
-Validation runs twice.
+00:01:48,567 --> 00:01:51,824
+In Vehicles, a driver registers a car with its plate,
 
 40
-00:02:06,750 --> 00:02:09,685
-First in the browser, for instant feedback.
+00:01:51,824 --> 00:01:55,686
+brand, type and role, then attaches documents such as insurance
 
 41
-00:02:10,457 --> 00:02:13,169
-Then on the server, which is the only one
+00:01:55,686 --> 00:01:58,642
+and technical inspection with their expiry date.
 
 42
-00:02:13,169 --> 00:02:14,319
-that counts.
+00:01:59,867 --> 00:02:03,216
+The Parking module manages capacities with strict rules:
 
 43
-00:02:14,794 --> 00:02:16,755
-Access is controlled by role.
+00:02:03,216 --> 00:02:05,037
+no digits in the parking name,
 
 44
-00:02:16,755 --> 00:02:19,229
-A driver who tries to open an admin page
+00:02:05,037 --> 00:02:07,917
+and a whole number between one and five hundred.
 
 45
-00:02:19,229 --> 00:02:22,788
-is sent back, because the guard is enforced on the server.
+00:02:10,233 --> 00:02:14,013
+The Reviews and Complaints module keeps every driver report
 
 46
-00:02:23,571 --> 00:02:27,844
-Under the hood, six modules share one application:
+00:02:14,013 --> 00:02:16,281
+linked to its parking and priority,
 
 47
-00:02:27,844 --> 00:02:31,112
-a common MVC kernel, one MySQL schema,
+00:02:16,281 --> 00:02:18,233
+tracked from open to resolved.
 
 48
-00:02:31,112 --> 00:02:35,804
-PDO prepared statements, and role-based access control.
+00:02:18,667 --> 00:02:22,987
+On the dashboard, we follow users, module activity, analytics,
 
 49
-00:02:36,572 --> 00:02:41,037
-If MySQL is unavailable, the platform switches to a JSON
+00:02:22,987 --> 00:02:27,171
+real-time notifications, and the agent console that scans QR
 
 50
-00:02:41,037 --> 00:02:44,484
-fallback, so the demonstration never stops.
+00:02:27,171 --> 00:02:28,817
+tickets at the barrier.
 
 51
-00:02:45,253 --> 00:02:48,450
-SmartPark: park smarter, not harder.
+00:02:29,733 --> 00:02:33,651
+Security is enforced on the server: bcrypt passwords,
 
 52
-00:02:48,450 --> 00:02:49,782
-Thank you for watching.
+00:02:33,651 --> 00:02:38,003
+CSRF tokens, and role guards that stop drivers from opening
+
+53
+00:02:38,003 --> 00:02:39,053
+admin pages.
+
+54
+00:02:39,367 --> 00:02:42,917
+Under the hood, six modules share one MVC core,
+
+55
+00:02:42,917 --> 00:02:47,800
+MySQL with PDO prepared statements, client and server validation,
+
+56
+00:02:47,800 --> 00:02:51,129
+and a JSON fallback if the database is down.
+
+57
+00:02:51,567 --> 00:02:54,742
+SmartPark: six modules, one platform.
+
+58
+00:02:54,742 --> 00:02:56,730
+Park smarter, not harder.
+
+59
+00:02:56,730 --> 00:02:57,980
+Thank you for watching!
 

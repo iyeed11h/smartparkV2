@@ -114,19 +114,10 @@ class VehicleDocumentRecordModel extends ModuleCrudModel
 
     /* ------------------------------ validation ------------------------------ */
 
-    public static function validate($data, $id = null)
+    /** Validation des champs propres au document (sans le véhicule lié). */
+    public static function validateDocument($data, $id = null)
     {
         $errors = array();
-        $u = current_user();
-        $isAdmin = function_exists('has_role') && has_role(array('Admin'));
-
-        $vehicleId = trim(isset($data['vehicle_id']) ? (string) $data['vehicle_id'] : '');
-        $vehicle = $vehicleId !== '' ? VehicleRecordModel::find($vehicleId) : null;
-        if (!$vehicle) {
-            $errors[] = 'Choisissez un véhicule valide.';
-        } elseif (!$isAdmin && (string) $vehicle['user_id'] !== (string) ($u ? $u['id'] : '')) {
-            $errors[] = 'Ce véhicule n’appartient pas à votre compte.';
-        }
 
         $type = trim(isset($data['type_document']) ? (string) $data['type_document'] : '');
         if (!in_array($type, self::types(), true)) {
@@ -156,6 +147,31 @@ class VehicleDocumentRecordModel extends ModuleCrudModel
             $errors[] = 'La date d’expiration est invalide.';
         }
 
+        $valide = isset($data['valide']) ? (string) $data['valide'] : '';
+        if (!in_array($valide, array('Oui', 'Non'), true)) {
+            $errors[] = 'Indiquez si le document est valide (Oui / Non).';
+        }
+
+        return $errors;
+    }
+
+    public static function validate($data, $id = null)
+    {
+        $errors = array();
+        $u = current_user();
+        $isAdmin = function_exists('has_role') && has_role(array('Admin'));
+
+        $vehicleId = trim(isset($data['vehicle_id']) ? (string) $data['vehicle_id'] : '');
+        $vehicle = $vehicleId !== '' ? VehicleRecordModel::find($vehicleId) : null;
+        if (!$vehicle) {
+            $errors[] = 'Choisissez un véhicule valide.';
+        } elseif (!$isAdmin && (string) $vehicle['user_id'] !== (string) ($u ? $u['id'] : '')) {
+            $errors[] = 'Ce véhicule n’appartient pas à votre compte.';
+        }
+
+        $errors = array_merge($errors, self::validateDocument($data, $id));
+
+        $type = trim(isset($data['type_document']) ? (string) $data['type_document'] : '');
         if ($vehicle && in_array($type, self::types(), true)) {
             foreach (self::all() as $row) {
                 if ((string) $row['vehicle_id'] === (string) $vehicle['id']
@@ -165,11 +181,6 @@ class VehicleDocumentRecordModel extends ModuleCrudModel
                     break;
                 }
             }
-        }
-
-        $valide = isset($data['valide']) ? (string) $data['valide'] : '';
-        if (!in_array($valide, array('Oui', 'Non'), true)) {
-            $errors[] = 'Indiquez si le document est valide (Oui / Non).';
         }
 
         return $errors;

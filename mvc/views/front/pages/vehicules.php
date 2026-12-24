@@ -67,11 +67,15 @@ foreach ($vehicles as $vehicle) {
         <div class="flex gap8 wrap">
           <a class="btn outline sm" href="<?= e(url('vehicule/manage')) ?>&id=<?= e($vehicle['id']) ?>">Modifier</a>
           <a class="btn ghost sm" href="<?= e(url('vehicule-documents/manage')) ?>&vehicle_id=<?= e($vehicle['id']) ?>">Documents (<?= (int) $vehicle['doc_total'] ?>)</a>
-          <form method="post" action="<?= e(url('vehicule/delete')) ?>" class="inline-form" data-confirm="Supprimer ce véhicule ?">
-            <?= csrf_field() ?>
-            <input type="hidden" name="id" value="<?= e($vehicle['id']) ?>">
-            <button class="btn danger sm" type="submit">Supprimer</button>
-          </form>
+          <?php if ($vehicle['role'] === 'Principal'): ?>
+            <span class="tiny muted" title="Le véhicule principal ne peut pas être supprimé">🔒 Principal non supprimable</span>
+          <?php else: ?>
+            <form method="post" action="<?= e(url('vehicule/delete')) ?>" class="inline-form" data-confirm="Supprimer ce véhicule ?">
+              <?= csrf_field() ?>
+              <input type="hidden" name="id" value="<?= e($vehicle['id']) ?>">
+              <button class="btn danger sm" type="submit">Supprimer</button>
+            </form>
+          <?php endif; ?>
         </div>
       </div>
     <?php endforeach; ?>
